@@ -2,7 +2,8 @@
 
 <img src="image/openjdk-logo.png" alt="OpenJDK" width="240"/>
 
-## <span style="color:hsl(2,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(2,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🏗️ [Project Structure](#project-structure)
 2. 🔨 [Build & Run](#build--run)
@@ -15,7 +16,7 @@ A comprehensive, test-driven learning repository covering every major Java langu
 ---
 
 <a id="project-structure"></a>
-## <span style="color:hsl(139,80%,58%)">1. 🏗️ Project Structure</span>
+## <span style="color:hsl(139,80%,58%)">1. 🏗️ <a name="h-01-project-structure"><img src="images/icons/heading/README/01-project-structure.svg" height="36" align="middle" alt="Project Structure"></a></span>
 
 ```
 learning-java/
@@ -34,7 +35,7 @@ learning-java/
 ```
 
 <a id="build--run"></a>
-## <span style="color:hsl(277,80%,58%)">2. 🔨 Build & Run</span>
+## <span style="color:hsl(277,80%,58%)">2. 🔨 <a name="h-02-build-run"><img src="images/icons/heading/README/02-build-run.svg" height="36" align="middle" alt="Build &amp; Run"></a></span>
 
 ```bash
 # Run all tests (all modules)
@@ -54,7 +55,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 ---
 
 <a id="feature-coverage"></a>
-## <span style="color:hsl(54,80%,50%)">3. 🧪 Feature Coverage</span>
+## <span style="color:hsl(54,80%,50%)">3. 🧪 <a name="h-03-feature-coverage"><img src="images/icons/heading/README/03-feature-coverage.svg" height="36" align="middle" alt="Feature Coverage"></a></span>
 
 ---
 
@@ -363,7 +364,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 ---
 
 <a id="java-version-quick-reference"></a>
-## <span style="color:hsl(192,80%,58%)">4. 📚 Java Version Quick Reference</span>
+## <span style="color:hsl(192,80%,58%)">4. 📚 <a name="h-04-java-version-quick-reference"><img src="images/icons/heading/README/04-java-version-quick-reference.svg" height="36" align="middle" alt="Java Version Quick Reference"></a></span>
 
 | Version     | Release  | Type    | Key Features                                                                                                                                                    |
 |-------------|----------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -390,7 +391,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 ---
 
 <a id="design-decisions"></a>
-## <span style="color:hsl(329,80%,58%)">5. 🏗️ Design Decisions</span>
+## <span style="color:hsl(329,80%,58%)">5. 🏗️ <a name="h-05-design-decisions"><img src="images/icons/heading/README/05-design-decisions.svg" height="36" align="middle" alt="Design Decisions"></a></span>
 
 <ul>
 

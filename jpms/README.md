@@ -26,7 +26,8 @@ is never `exports`ed — it's reachable inside the module but invisible
 (compile *and* reflection) to `jpms-app` or anything else. That's the
 strong-encapsulation half of JPMS; services are the loose-coupling half.
 
-## <span style="color:hsl(2,80%,58%)">Build</span>
+<a id="build"></a>
+## <span style="color:hsl(2,80%,58%)"><a name="h-00-build"><img src="images/icons/heading/README/00-build.svg" height="36" align="middle" alt="Build"></a></span>
 
 From the repository root, build the three modules (`-am` also builds the
 api and service modules the app depends on, and the parent poms):
@@ -37,7 +38,8 @@ mvn -pl jpms/app -am package
 
 A plain `mvn verify` at the root builds them too, along with the other modules.
 
-## <span style="color:hsl(139,80%,58%)">Run</span>
+<a id="run"></a>
+## <span style="color:hsl(139,80%,58%)"><a name="h-00-run"><img src="images/icons/heading/README/00-run.svg" height="36" align="middle" alt="Run"></a></span>
 
 From the `jpms` directory:
 
@@ -53,7 +55,8 @@ Expected output:
 [Spanish] Hola, YourName!
 ```
 
-## <span style="color:hsl(277,80%,58%)">Inspect the module graph</span>
+<a id="inspect-the-module-graph"></a>
+## <span style="color:hsl(277,80%,58%)"><a name="h-00-inspect-the-module-graph"><img src="images/icons/heading/README/00-inspect-the-module-graph.svg" height="36" align="middle" alt="Inspect the module graph"></a></span>
 
 ```bash
 java --module-path api/target/jpms-api-1.0-SNAPSHOT.jar:service/target/jpms-service-1.0-SNAPSHOT.jar \
