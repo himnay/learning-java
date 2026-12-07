@@ -59,7 +59,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 8 (March 2014) — The Functional Revolution
+### <span style="color:hsl(20,80%,58%)">Java 8 (March 2014) — The Functional Revolution</span>
 
 | Test Class                                       | Features Covered                                                                                                                                                                           |
 |--------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -105,7 +105,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 9 (September 2017) — Modules & Factory Methods
+### <span style="color:hsl(80,80%,50%)">Java 9 (September 2017) — Modules & Factory Methods</span>
 
 | Test Class                            | Features Covered                                                                                                                      |
 |---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
@@ -126,7 +126,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 10 (March 2018) — `var` & Collection Copies
+### <span style="color:hsl(300,70%,60%)">Java 10 (March 2018) — `var` & Collection Copies</span>
 
 | Test Class                     | Features Covered                                                                                                            |
 |--------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
@@ -145,7 +145,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 11 (September 2018, LTS) — String & Files API
+### <span style="color:hsl(165,80%,45%)">Java 11 (September 2018, LTS) — String & Files API</span>
 
 | Test Class                | Features Covered                                                                                                                                                                   |
 |---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -165,7 +165,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 12 (March 2019) — Teeing & String Utilities
+### <span style="color:hsl(45,80%,50%)">Java 12 (March 2019) — Teeing & String Utilities</span>
 
 | Test Class                  | Features Covered                                                                                                                              |
 |-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -183,7 +183,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 14 (March 2020) — Switch Expressions & Records Preview
+### <span style="color:hsl(260,60%,65%)">Java 14 (March 2020) — Switch Expressions & Records Preview</span>
 
 | Test Class                             | Features Covered                                                              |
 |----------------------------------------|-------------------------------------------------------------------------------|
@@ -202,7 +202,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 15 (September 2020) — Text Blocks Standard
+### <span style="color:hsl(120,60%,45%)">Java 15 (September 2020) — Text Blocks Standard</span>
 
 | Test Class              | Features Covered                                                                                                                                         |
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -219,7 +219,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 16 (March 2021) — Records & Pattern Matching Standard
+### <span style="color:hsl(30,80%,55%)">Java 16 (March 2021) — Records & Pattern Matching Standard</span>
 
 | Test Class                      | Features Covered                                                                                                                                   |
 |---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -238,7 +238,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 17 (September 2021, LTS) — Sealed Classes & Enhanced Random
+### <span style="color:hsl(340,70%,60%)">Java 17 (September 2021, LTS) — Sealed Classes & Enhanced Random</span>
 
 | Test Class                   | Features Covered                                                                                                                                                                                     |
 |------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -256,7 +256,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 21 (September 2023, LTS) — Virtual Threads & Pattern Matching Complete
+### <span style="color:hsl(0,70%,60%)">Java 21 (September 2023, LTS) — Virtual Threads & Pattern Matching Complete</span>
 
 | Test Class                         | Features Covered                                                                                                                                              |
 |------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -277,7 +277,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 22 (March 2024) — Unnamed Variables & Foreign Functions
+### <span style="color:hsl(20,80%,58%)">Java 22 (March 2024) — Unnamed Variables & Foreign Functions</span>
 
 | Test Class                    | Features Covered                                                         |
 |-------------------------------|--------------------------------------------------------------------------|
@@ -293,7 +293,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 23 (September 2024) — Scoped Values & Structured Concurrency
+### <span style="color:hsl(80,80%,50%)">Java 23 (September 2024) — Scoped Values & Structured Concurrency</span>
 
 | Test Class                         | Features Covered                                                                                                                                                                                                  |
 |------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -311,7 +311,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 24 (March 2025) — Stream Gatherers Standard
+### <span style="color:hsl(300,70%,60%)">Java 24 (March 2025) — Stream Gatherers Standard</span>
 
 | Test Class                   | Features Covered                                                                                                                                            |
 |------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -328,7 +328,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 25 (September 2025, LTS) — Stable Values & Finalized APIs
+### <span style="color:hsl(165,80%,45%)">Java 25 (September 2025, LTS) — Stable Values & Finalized APIs</span>
 
 | Test Class                  | Features Covered                                                                                                                                                       |
 |-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -345,7 +345,7 @@ structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new feat
 
 ---
 
-### Java 26 (March 2026) — Module Imports & Further Refinements
+### <span style="color:hsl(45,80%,50%)">Java 26 (March 2026) — Module Imports & Further Refinements</span>
 
 | Test Class                  | Features Covered                                                                                        |
 |-----------------------------|---------------------------------------------------------------------------------------------------------|
