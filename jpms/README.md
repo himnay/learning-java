@@ -1,6 +1,6 @@
 # <span style="color:hsl(224,80%,58%)">JPMS example (Java Platform Module System)</span>
 
-Three modules, one Maven reactor, no shared classpath:
+This example answers one question: how can an application use an implementation it doesn't know? It has three modules, which run on the module path instead of the class path:
 
 ```
 jpms-api      module com.org.jpms.api      exports com.org.jpms.api          (Greeter interface)
@@ -22,9 +22,9 @@ flowchart LR
 ```
 
 `com.org.jpms.service.internal` holds a public class (`GreetingFormatter`) that
-is never `exports`ed — it's reachable inside the module but invisible
-(compile *and* reflection) to `jpms-app` or anything else. That's the
-strong-encapsulation half of JPMS; services are the loose-coupling half.
+is never `exports`ed. Code inside the module can use it. Any other module, `jpms-app` included, can neither
+compile against it nor call it through reflection. So JPMS gives you two things here: strong
+encapsulation hides the internals, and services keep the modules loosely coupled.
 
 <a id="build"></a>
 ## <span style="color:hsl(2,80%,58%)"><a name="h-00-build"><img src="images/icons/heading/README/00-build.svg" height="36" align="middle" alt="Build"></a></span>
@@ -66,8 +66,8 @@ java --module-path api/target/jpms-api-1.0-SNAPSHOT.jar:service/target/jpms-serv
 (The module path needs the JAR names spelled out: a `*.jar` glob inside a
 colon-separated path is not expanded by the shell, and Java does not expand it either.)
 
-Shows `contains com.org.jpms.service.internal` (not `exports`) — proof
-the package is compiled in but sealed off from other modules.
+The output lists the hidden package as `contains com.org.jpms.service.internal`, not as `exports`:
+it is in the module, but closed to other modules.
 
 <!-- Library classes mentioned above, linked to their source at the versions this project builds with. -->
 

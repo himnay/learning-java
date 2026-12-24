@@ -20,7 +20,6 @@ public class Q10_NthToLast {
     }
 
     // Two-pointer approach - O(n)
-    /** Finds nth to last. */
     public static Node findNthToLast(Node head, int n) {
         if (head == null || n < 1) return null;
         Node fast = head, slow = head;
@@ -35,27 +34,26 @@ public class Q10_NthToLast {
         return slow;
     }
 
-    // Recursive approach - returns index from end
-    private static int[] counter = {0};
-    private static Node result = null;
-
-    /** Finds nth to last recursive. */
-    public static void findNthToLastRecursive(Node head, int n) {
-        if (head == null) return;
-        findNthToLastRecursive(head.next, n);
-        counter[0]++;
-        if (counter[0] == n) result = head;
+    // Recursive approach: go to the end first, then count nodes on the way back.
+    // O(n) time, but also O(n) call stack, so a very long list overflows it.
+    public static Node findNthToLastRecursive(Node head, int n) {
+        return findFromEnd(head, n, new int[]{0});
     }
 
-    /** Application entry point. */
+    // seenFromEnd is an array so that every call shares the same counter
+    private static Node findFromEnd(Node node, int n, int[] seenFromEnd) {
+        if (node == null) return null;
+        Node found = findFromEnd(node.next, n, seenFromEnd);
+        seenFromEnd[0]++;
+        return seenFromEnd[0] == n ? node : found;
+    }
+
     public static void main(String[] args) {
         Node head = buildList(9, 2, 1, 6, 5, 4, 5, 7, 2, 1);
         Node p = findNthToLast(head, 6);
         System.out.println(p != null ? p.data : "list too short");
 
-        counter[0] = 0;
-        result = null;
-        findNthToLastRecursive(head, 6);
+        Node result = findNthToLastRecursive(head, 6);
         System.out.println(result != null ? result.data : "list too short");
     }
 }

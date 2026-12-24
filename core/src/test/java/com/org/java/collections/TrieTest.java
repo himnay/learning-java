@@ -141,11 +141,11 @@ class TrieTest {
             String[] words = {"apple", "app", "apply", "bat", "ball"};
             for (String w : words) trie.insert(w);
             // collect words with prefix "app"
-            int count = countWithPrefix(trie.root, "app", 0);
+            int count = countWithPrefix(trie.root, "app");
             assertEquals(3, count); // app, apple, apply
         }
 
-        private int countWithPrefix(TrieNode root, String prefix, int depth) {
+        private int countWithPrefix(TrieNode root, String prefix) {
             TrieNode cur = root;
             for (char c : prefix.toCharArray()) {
                 int idx = c - 'a';

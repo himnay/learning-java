@@ -71,8 +71,8 @@ class BinarySearchTest {
 
     // ─────────────────────────────────────────────────────────────
     @Nested
-    @DisplayName("Binary Search on Answer  →  O(log(range) * n)")
-    class SearchOnAnswer {
+    @DisplayName("Binary search without a fully sorted array or an exact target  →  O(log n)")
+    class Variations {
 
         @Test
         @DisplayName("Minimum in rotated sorted array  →  O(log n)")

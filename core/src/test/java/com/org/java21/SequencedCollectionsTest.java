@@ -1,4 +1,3 @@
-// FILE 10: src/test/java/com/org/java21/SequencedCollectionsTest.java
 package com.org.java21;
 
 import org.junit.jupiter.api.DisplayName;

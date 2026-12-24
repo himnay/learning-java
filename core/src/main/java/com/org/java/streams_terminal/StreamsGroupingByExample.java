@@ -3,131 +3,103 @@ package com.org.java.streams_terminal;
 import com.org.java.data.Student;
 import com.org.java.data.StudentDataBase;
 
-import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 import static java.util.stream.Collectors.*;
 
+/** groupingBy takes up to three arguments: the key, the kind of map, and what to do with the students of each key. */
 public class StreamsGroupingByExample {
 
-    /** Handles grouping by gender. */
+    /** One argument: the key. Each group is a List. */
     public static void groupingByGender(){
 
         Map<String,List<Student>> studentMap =  StudentDataBase.getAllStudents()
                 .stream()
-                .collect(Collectors.groupingBy(Student::getGender));
+                .collect(groupingBy(Student::getGender));
 
-        Stream.of(studentMap).forEach(System.out::println);
+        System.out.println("by gender : " + studentMap);
     }
 
-    /** Handles customized grouping by. */
+    /** The key can be computed. */
     public  static void customizedGroupingBy(){
 
         Map<String,List<Student>> studentMap =  StudentDataBase.getAllStudents()
                 .stream()
-                .collect(Collectors.groupingBy(student -> student.getGpa()>= 3.8 ?  "OUTSTANDING" : "AVERAGE"));
+                .collect(groupingBy(student -> student.getGpa()>= 3.8 ?  "OUTSTANDING" : "AVERAGE"));
 
-        Stream.of(studentMap).forEach(System.out::println);
+        System.out.println("by computed key : " + studentMap);
     }
 
-    /**
-     * Grouping by Two parameters
-     */
+    /** Two arguments: the second collector works inside each group. Here it groups again. */
     public  static void twoLevelGrouping(){
 
         Map<Integer,  Map<String,List<Student>>> studentMap =  StudentDataBase.getAllStudents().stream()
                 .collect(groupingBy(Student::getGradeLevel,
                         groupingBy(student -> student.getGpa()>= 3.8 ?  "OUTSTANDING" : "AVERAGE")));
 
-        Stream.of(studentMap).forEach(System.out::println);
-
+        System.out.println("by grade, then by gpa : " + studentMap);
     }
 
-    /**
-     * Grouping by Two parameters
-     */
-    public  static void twoLevelGrouping_2(){
+    /** The second collector can be any collector. Here it adds up the notebooks per name. */
+    public  static void sumPerGroup(){
 
         Map<String,Integer> nameNoteBooksMap = StudentDataBase.getAllStudents().stream()
                 .collect(groupingBy(Student::getName,
-                        summingInt(Student::getNoteBooks)));// second argument can be of any type of collector
+                        summingInt(Student::getNoteBooks)));
 
-        System.out.println(nameNoteBooksMap);
+        System.out.println("notebooks per name : " + nameNoteBooksMap);
     }
 
-    /**
-     * Grouping by Two parameters
-     */
-    public  static void twoLevelGrouping_3(){
-
-        Map<String,Set<Student>> nameNoteBooksMap = StudentDataBase.getAllStudents().stream()
-                .collect(groupingBy(Student::getName,
-                        toSet()));// second argument can be of any type of collector
-
-        System.out.println(nameNoteBooksMap);
-    }
-
-
-    /** Handles three argument grouping by. */
+    /** Three arguments: the middle one creates the map. LinkedHashMap keeps the order in which names first appear. */
     public static void threeArgumentGroupingBy(){
 
         LinkedHashMap<String,Set<Student>> studentMap = StudentDataBase.getAllStudents().stream()
                 .collect(groupingBy(Student::getName,LinkedHashMap::new,
                         toSet()));
 
-        System.out.println(" studentMap : " + studentMap);
+        System.out.println("in order of appearance : " + studentMap);
     }
 
-
-    /** Handles calculte top gpa studentin each grade. */
-    public  static void calculteTopGpaStudentinEachGrade(){
+    /** maxBy returns an Optional, although a group is never empty. collectingAndThen unwraps it. */
+    public  static void topGpaStudentInEachGrade(){
 
         Map<Integer, Optional<Student>> studentMapOptional =  StudentDataBase.getAllStudents().stream()
-                .collect(groupingBy(Student::getGradeLevel,maxBy(Comparator.comparingDouble(Student::getGpa))
-                ));
+                .collect(groupingBy(Student::getGradeLevel,
+                        maxBy(Comparator.comparingDouble(Student::getGpa))));
 
-        Stream.of(studentMapOptional).forEach(System.out::println);
-
+        System.out.println("top gpa, still Optional : " + studentMapOptional);
 
         Map<Integer, Student> studentMap =  StudentDataBase.getAllStudents().stream()
                 .collect(groupingBy(Student::getGradeLevel,
-                        collectingAndThen(maxBy(Comparator.comparingDouble(Student::getGpa))
-                        ,Optional::get
-                )));
+                        collectingAndThen(maxBy(Comparator.comparingDouble(Student::getGpa)),
+                                Optional::get)));
 
-        Stream.of(studentMap).forEach(System.out::println);
+        System.out.println("top gpa : " + studentMap);
     }
 
-    /** Handles calculteleast gpa studentin each grade. */
-    public  static void calculteleastGpaStudentinEachGrade(){
-
-        Map<Integer, Optional<Student>> studentMapOptional =  StudentDataBase.getAllStudents().stream()
-                .collect(groupingBy(Student::getGradeLevel,minBy(Comparator.comparingDouble(Student::getGpa))
-                ));
-
-        Stream.of(studentMapOptional).forEach(System.out::println);
-
+    public  static void leastGpaStudentInEachGrade(){
 
         Map<Integer, Student> studentMap =  StudentDataBase.getAllStudents().stream()
                 .collect(groupingBy(Student::getGradeLevel,
-                        collectingAndThen(minBy(Comparator.comparingDouble(Student::getGpa))
-                                ,Optional::get
-                        )));
+                        collectingAndThen(minBy(Comparator.comparingDouble(Student::getGpa)),
+                                Optional::get)));
 
-        Stream.of(studentMap).forEach(System.out::println);
+        System.out.println("least gpa : " + studentMap);
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
-        //groupingByGender();
-        //groupByGrade();
+        groupingByGender();
+        customizedGroupingBy();
         twoLevelGrouping();
-        //twoLevelGrouping_2();
-        //twoLevelGrouping_3();
-        //calculteTopGpaStudentinEachGrade();
-        //calculteleastGpaStudentinEachGrade();
-       // threeArgumentGroupingBy();
+        sumPerGroup();
+        threeArgumentGroupingBy();
+        topGpaStudentInEachGrade();
+        leastGpaStudentInEachGrade();
     }
 }

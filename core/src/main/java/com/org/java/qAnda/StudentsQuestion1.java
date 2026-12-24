@@ -1,35 +1,32 @@
 package com.org.java.qAnda;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
-import static java.util.stream.Collectors.*;
+import static java.util.stream.Collectors.counting;
+import static java.util.stream.Collectors.groupingBy;
 
+/** Question: which word occurs most often in a list, and which least often? */
 public class StudentsQuestion1 {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         List<String> words = Arrays.asList("Zohne", "Redy", "Zohne", "Redy", "Stome","Redy");
 
-        System.out.println(words.stream()
-                .collect(groupingBy(s->s,counting()))
-        .entrySet().stream().max(((o1, o2) -> o1.getValue() > o2.getValue() ? 1 : -1)).get().getKey());
-
-        System.out.println(words.stream()
-                .collect(groupingBy(s->s,counting()))
-                .entrySet().stream().min(((o1, o2) -> o1.getValue() > o2.getValue() ? 1 : -1)).get().getKey());
-
-
-
-        Map<String, Long> frequentChars = words.stream()
+        // Step 1: count each word
+        Map<String, Long> countByWord = words.stream()
                 .collect(groupingBy(Function.identity(),counting()));
+        System.out.println(countByWord);
 
+        // Step 2: compare the map entries by their count
+        String mostFrequent = countByWord.entrySet().stream()
+                .max(Map.Entry.comparingByValue()).orElseThrow().getKey();
+        System.out.println("most frequent : " + mostFrequent); // Redy
 
-        System.out.println(frequentChars);
-
-
+        String leastFrequent = countByWord.entrySet().stream()
+                .min(Map.Entry.comparingByValue()).orElseThrow().getKey();
+        System.out.println("least frequent : " + leastFrequent); // Stome
     }
-
-
 }

@@ -1,331 +1,101 @@
-// FILE 18: src/test/java/com/org/java26/Java26FeaturesTest.java
 package com.org.java26;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import module java.base;
+import java.net.http.HttpClient;
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests for Java 26 features (with --enable-preview).
- *
- * Java 26 is a non-LTS release targeting mid-2025. Key tracked JEPs:
- *   - JEP 494: Module Import Declarations (3rd preview → standard)
- *   - JEP 492: Flexible Constructor Bodies (3rd preview)
- *   - JEP 488: Primitive Types in Patterns (2nd preview)
- *   - JEP 491: Synchronize Virtual Threads without Pinning (standard)
- *   - Various Stream / String / API consolidations
- *
- * Because Java 26 was not released at the model knowledge cutoff,
- * these tests exercise the direction of the platform:
- *   (a) APIs confirmed to be available (accumulated from Java 21–25)
- *   (b) Flexible constructor bodies (tested via a well-formed class)
- *   (c) Primitive-type patterns (available since Java 25 preview)
- *   (d) Virtual thread pinning improvements (observable behaviour)
+ * APIs added in Java 26. LazyConstant and List.ofLazy are preview APIs, in Java 27 too, so they need
+ * --enable-preview. The others are final.
  */
-@DisplayName("Java 26 Features (--enable-preview)")
+@DisplayName("Java 26 Features")
 class Java26FeaturesTest {
 
-    // ===========================================================================
-    // 1. Flexible Constructor Bodies (JEP 513 — standard since Java 25, preview in 22–24)
-    //
-    // Prior to flexible constructor bodies, ANY code before super()/this() in a
-    // constructor was a compile error. JEP 492 allows statements that do NOT
-    // access 'this' or instance members to appear before the super() call.
-    //
-    // We test this by defining a class whose constructor performs validation
-    // BEFORE delegating to the superclass — previously only possible with
-    // a static helper method.
-    // ===========================================================================
+    // ---------------------------------------------------------------------------
+    // Lazy constants (preview): computed on first use, at most once, then never changed.
+    // They replace hand-written lazy initialisation with double-checked locking.
+    // ---------------------------------------------------------------------------
 
-    static class PositiveInt {
-        final int value;
+    @Test
+    @DisplayName("LazyConstant (preview) runs its function on the first get() and only then")
+    void lazyConstantIsComputedOnce() {
+        AtomicInteger calls = new AtomicInteger();
+        LazyConstant<String> config = LazyConstant.of(() -> "loaded " + calls.incrementAndGet());
 
-        PositiveInt(int value) {
-            // Flexible constructor body: validation before super() (Object)
-            if (value <= 0) {
-                throw new IllegalArgumentException("value must be positive, got: " + value);
-            }
-            this.value = value;  // Object's implicit super() is called automatically
-        }
-    }
-
-    static class ValidatedRange extends PositiveInt {
-        final int max;
-
-        ValidatedRange(int min, int max) {
-            // Statements before super() that don't access 'this':
-            if (min >= max) {
-                throw new IllegalArgumentException(
-                        "min (%d) must be < max (%d)".formatted(min, max));
-            }
-            super(min);
-            this.max = max;
-        }
+        assertEquals(0, calls.get()); // creating it computes nothing
+        assertEquals("loaded 1", config.get());
+        assertEquals("loaded 1", config.get());
+        assertEquals(1, calls.get());
     }
 
     @Test
-    @DisplayName("Flexible constructor body: validation before super() rejects invalid input")
-    void flexibleConstructorBodyValidatesBeforeSuper() {
-        assertThrows(IllegalArgumentException.class, () -> new PositiveInt(-1));
-        assertThrows(IllegalArgumentException.class, () -> new PositiveInt(0));
-    }
+    @DisplayName("LazyConstant (preview) computes once even when many threads ask at the same time")
+    void lazyConstantIsThreadSafe() throws InterruptedException {
+        AtomicInteger calls = new AtomicInteger();
+        LazyConstant<Integer> constant = LazyConstant.of(calls::incrementAndGet);
 
-    @Test
-    @DisplayName("Flexible constructor body: valid input creates the object correctly")
-    void flexibleConstructorBodyAcceptsValidInput() {
-        PositiveInt p = new PositiveInt(5);
-        assertEquals(5, p.value);
-    }
-
-    @Test
-    @DisplayName("Flexible constructor body in subclass: validation runs before super()")
-    void flexibleConstructorBodyInSubclass() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new ValidatedRange(10, 5));  // min >= max
-        assertThrows(IllegalArgumentException.class,
-                () -> new ValidatedRange(5, 5));   // min == max
-    }
-
-    @Test
-    @DisplayName("Flexible constructor body in subclass: valid range is accepted")
-    void flexibleConstructorBodySubclassValid() {
-        ValidatedRange r = new ValidatedRange(1, 100);
-        assertEquals(1, r.value);
-        assertEquals(100, r.max);
-    }
-
-    // ===========================================================================
-    // 2. Primitive types in patterns (JEP 455 — preview since Java 23, still preview in
-    //    Java 26 and 27, so it needs --enable-preview)
-    // ===========================================================================
-
-    @Test
-    @DisplayName("Primitive pattern 'instanceof int i' unwraps a boxed Integer")
-    void primitivePatternInstanceofInt() {
-        Object obj = 2024;
-        if (obj instanceof int i) {
-            assertEquals(2024, i);
-        } else {
-            fail("Expected int pattern to match");
-        }
-    }
-
-    @Test
-    @DisplayName("Primitive pattern in switch over Object selects int arm")
-    void primitivePatternSwitchInt() {
-        Object obj = 26;
-        String result = switch (obj) {
-            case int i    -> "java " + i;
-            case String s -> "string: " + s;
-            default       -> "other";
-        };
-        assertEquals("java 26", result);
-    }
-
-    @Test
-    @DisplayName("Primitive pattern: guarded int pattern checks value range")
-    void primitivePatternGuardedInt() {
-        Object obj = 100;
-        String bucket = switch (obj) {
-            case int i when i < 0   -> "negative";
-            case int i when i < 50  -> "low";
-            case int i when i < 150 -> "medium";
-            case int i              -> "high";
-            default                 -> "not int";
-        };
-        assertEquals("medium", bucket);
-    }
-
-    @Test
-    @DisplayName("Primitive pattern 'instanceof float f' unwraps a boxed Float")
-    void primitivePatternFloat() {
-        Object obj = 3.14f;
-        if (obj instanceof float f) {
-            assertEquals(3.14f, f, 1e-5f);
-        } else {
-            fail("Expected float pattern to match");
-        }
-    }
-
-    // ===========================================================================
-    // 3. Virtual thread improvements (JEP 491 — Synchronize Virtual Threads
-    //    without Pinning, standard in Java 24; consolidated in Java 26)
-    //
-    //    Java 24 removed the restriction that caused virtual threads to pin
-    //    their carrier when executing inside a synchronized block/method.
-    //    We verify that virtual threads can execute synchronized code without
-    //    blocking extra carrier threads.
-    // ===========================================================================
-
-    @Test
-    @DisplayName("Virtual thread executes synchronized block without pinning carrier")
-    void virtualThreadSynchronizedBlock() throws Exception {
-        Object lock = new Object();
-        AtomicInteger counter = new AtomicInteger(0);
-        int taskCount = 100;
-        List<Thread> threads = new ArrayList<>();
-
-        for (int i = 0; i < taskCount; i++) {
-            Thread vt = Thread.ofVirtual().start(() -> {
-                synchronized (lock) {
-                    counter.incrementAndGet();
-                }
-            });
-            threads.add(vt);
-        }
-
-        for (Thread t : threads) t.join();
-        assertEquals(taskCount, counter.get(),
-                "All virtual threads must execute the synchronized block exactly once");
-    }
-
-    @Test
-    @DisplayName("Synchronized method on virtual thread completes without deadlock")
-    void virtualThreadSynchronizedMethod() throws Exception {
-        class Counter {
-            private int count = 0;
-            synchronized void increment() { count++; }
-            synchronized int get() { return count; }
-        }
-
-        Counter c = new Counter();
-        int n = 50;
-        List<Thread> threads = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            threads.add(Thread.ofVirtual().start(c::increment));
-        }
-        for (Thread t : threads) t.join();
-        assertEquals(n, c.get());
-    }
-
-    // ===========================================================================
-    // 4. Module import declarations (JEP 511 — standard since Java 25)
-    //    A compile-time feature: this file has no java.util.* / java.util.concurrent.*
-    //    imports, only 'import module java.base;', so List, Optional, Stream,
-    //    AtomicInteger and every other JDK type below resolve through that one line.
-    // ===========================================================================
-
-    @Test
-    @DisplayName("import module java.base brings in List, Optional and Stream without per-package imports")
-    void javaBaseApis() {
-        // Collections
-        var list = List.of("a", "b", "c");
-        assertEquals(3, list.size());
-
-        // Optional
-        var opt = Optional.of("present");
-        assertTrue(opt.isPresent());
-
-        // Stream
-        long count = Stream.of(1, 2, 3, 4, 5).filter(n -> n % 2 == 0).count();
-        assertEquals(2, count);
-
-        // String
-        assertEquals("HELLO", "hello".toUpperCase());
-    }
-
-    // ===========================================================================
-    // 5. Sequenced Collections (standard since Java 21, fully consolidated)
-    // ===========================================================================
-
-    @Test
-    @DisplayName("LinkedHashMap.reversed() provides reverse-insertion-order view")
-    void linkedHashMapReversedView() {
-        LinkedHashMap<String, Integer> map = new LinkedHashMap<>();
-        map.put("one",   1);
-        map.put("two",   2);
-        map.put("three", 3);
-
-        SequencedMap<String, Integer> rev = map.reversed();
-        assertEquals("three", rev.firstEntry().getKey());
-        assertEquals("one",   rev.lastEntry().getKey());
-    }
-
-    // ===========================================================================
-    // 6. Stream Gatherers (standard in Java 24, available in Java 26)
-    // ===========================================================================
-
-    @Test
-    @DisplayName("Stream.gather(Gatherers.windowFixed(2)) partitions into pairs")
-    void streamGathererWindowFixed() {
-        var windows = Stream.of(1, 2, 3, 4)
-                .gather(java.util.stream.Gatherers.windowFixed(2))
+        List<Thread> threads = java.util.stream.IntStream.range(0, 100)
+                .mapToObj(_ -> Thread.startVirtualThread(constant::get))
                 .toList();
-        assertEquals(2, windows.size());
-        assertEquals(List.of(1, 2), windows.get(0));
-        assertEquals(List.of(3, 4), windows.get(1));
+        for (Thread t : threads) t.join();
+
+        assertEquals(1, calls.get());
     }
 
-    // ===========================================================================
-    // 7. ScopedValue (standard in Java 25, available in Java 26)
-    // ===========================================================================
-
-    private static final ScopedValue<String> CONTEXT = ScopedValue.newInstance();
-
     @Test
-    @DisplayName("ScopedValue.where().run() provides bound value in scope")
-    void scopedValueBinding() {
-        ScopedValue.where(CONTEXT, "java26").run(() ->
-                assertEquals("java26", CONTEXT.get())
-        );
-        assertFalse(CONTEXT.isBound(), "Must be unbound after scope exits");
+    @DisplayName("List.ofLazy (preview) computes each element when it is first read")
+    void lazyListComputesPerElement() {
+        AtomicInteger calls = new AtomicInteger();
+        List<Integer> squares = List.ofLazy(10, i -> {
+            calls.incrementAndGet();
+            return i * i;
+        });
+
+        assertEquals(10, squares.size());
+        assertEquals(49, squares.get(7));
+        assertEquals(1, calls.get()); // only element 7 was computed
     }
 
-    // ===========================================================================
-    // 8. StructuredTaskScope (still a preview API in Java 25, 26 and 27)
-    // ===========================================================================
+    // ---------------------------------------------------------------------------
+    // Small final API additions
+    // ---------------------------------------------------------------------------
 
     @Test
-    @DisplayName("StructuredTaskScope with allSuccessfulOrThrow joiner works in Java 26")
-    void structuredTaskScopeWorks() throws Exception {
-        try (var scope = StructuredTaskScope.open(
-                StructuredTaskScope.Joiner.<Object>allSuccessfulOrThrow())) {
-            var t1 = scope.<Object>fork(() -> "hello");
-            var t2 = scope.<Object>fork(() -> 26);
-            scope.join(); // returns List<Object> when all succeed
-            assertEquals("hello", t1.get());
-            assertEquals(26,      t2.get());
+    @DisplayName("UUID.ofEpochMillis creates a version 7 UUID that starts with the timestamp")
+    void uuidVersion7() {
+        long timestamp = 1_700_000_000_000L;
+        UUID id = UUID.ofEpochMillis(timestamp);
+        assertEquals(7, id.version());
+        assertEquals(timestamp, id.getMostSignificantBits() >>> 16); // the first 48 bits
+
+        // so ids sort by creation time, which keeps database index inserts at the end
+        UUID later = UUID.ofEpochMillis(timestamp + 1);
+        assertTrue(id.toString().compareTo(later.toString()) < 0);
+    }
+
+    @Test
+    @DisplayName("Comparator.max and min pick one of two values")
+    void comparatorMaxAndMin() {
+        Comparator<String> byLength = Comparator.comparingInt(String::length);
+        assertEquals("three", byLength.max("one", "three"));
+        assertEquals("one", byLength.min("one", "three"));
+        assertEquals("one", byLength.max("one", "two")); // equal: the first argument wins
+    }
+
+    @Test
+    @DisplayName("HttpClient can speak HTTP/3, but only when asked to")
+    void http3IsOptIn() {
+        try (HttpClient byDefault = HttpClient.newHttpClient();
+             HttpClient http3 = HttpClient.newBuilder().version(HttpClient.Version.HTTP_3).build()) {
+            assertEquals(HttpClient.Version.HTTP_2, byDefault.version());
+            assertEquals(HttpClient.Version.HTTP_3, http3.version());
         }
-    }
-
-    // ===========================================================================
-    // 9. Math.clamp (standard since Java 21, consolidated in Java 26)
-    // ===========================================================================
-
-    @Test
-    @DisplayName("Math.clamp clamping behaviour covers int, long, and double")
-    void mathClampConsolidated() {
-        assertEquals(5,    Math.clamp(5,    1, 10));
-        assertEquals(1,    Math.clamp(-3,   1, 10));
-        assertEquals(10,   Math.clamp(99,   1, 10));
-
-        assertEquals(50L,  Math.clamp(50L,  0L, 100L));
-        assertEquals(0L,   Math.clamp(-1L,  0L, 100L));
-
-        assertEquals(0.5,  Math.clamp(0.5,  0.0, 1.0), 1e-12);
-        assertEquals(0.0,  Math.clamp(-1.0, 0.0, 1.0), 1e-12);
-    }
-
-    // ===========================================================================
-    // 10. String API — accumulated Java 21–26 features
-    // ===========================================================================
-
-    @Test
-    @DisplayName("String.formatted() (Java 14) continues to work in Java 26")
-    void stringFormatted() {
-        assertEquals("Java 26", "Java %d".formatted(26));
-    }
-
-    @Test
-    @DisplayName("Text blocks (Java 15) continue to work in Java 26")
-    void textBlocksWork() {
-        String json = """
-                {"version": 26}
-                """;
-        assertTrue(json.contains("\"version\": 26"));
-        assertTrue(json.endsWith("\n"));
     }
 }

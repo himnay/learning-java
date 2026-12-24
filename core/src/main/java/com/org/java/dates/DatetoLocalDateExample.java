@@ -7,7 +7,6 @@ import java.util.Date;
 
 public class DatetoLocalDateExample {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         /**
@@ -18,7 +17,7 @@ public class DatetoLocalDateExample {
         System.out.println("converted Local Date : "+ date.toInstant().atZone(ZoneId.of("America/Chicago")).toLocalDate());
 
         LocalDate localDate = LocalDate.now();
-        Date date1 = new Date().from(localDate.atTime(LocalTime.now()).atZone(ZoneId.systemDefault()).toInstant());
+        Date date1 = Date.from(localDate.atTime(LocalTime.now()).atZone(ZoneId.systemDefault()).toInstant());
         System.out.println("java.util.date is : " + date1);
 
 

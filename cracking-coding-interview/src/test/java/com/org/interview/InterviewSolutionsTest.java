@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -13,9 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Known-answer checks for a sample of the solutions. The module used to carry only an empty
- * {@code @SpringBootTest} whose application class had been deleted, so it tested nothing and
- * failed the build.
+ * Known-answer checks for a sample of the solutions, not for all 47.
  */
 class InterviewSolutionsTest {
 
@@ -176,6 +176,68 @@ class InterviewSolutionsTest {
             assertThat(to[0] - from[0] + to[1] - from[1]).as("one step down or right").isEqualTo(1);
             assertThat(Q35_RobotPaths.grid[to[0] - 1][to[1] - 1]).as("open cell").isTrue();
         }
+    }
+
+    @Test
+    void insertion_putsMIntoNBetweenTheTwoPositions() {
+        assertThat(Q28_Insertion.updateBits(1 << 10, 0b10101, 2, 6)).isEqualTo(0b10001010100);
+        assertThat(Q28_Insertion.updateBits(-1, 0, 0, 31)).as("the whole number is replaced").isZero();
+        assertThat(Q28_Insertion.updateBits(-1, 0, 28, 31)).as("the top four bits are cleared").isEqualTo(0x0FFFFFFF);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0", "1", "21", "1024", "-1", "-2147483648"})
+    void insertion_toBinaryStringMatchesTheJdk(int n) {
+        assertThat(Q28_Insertion.toBinaryString(n)).isEqualTo(Integer.toBinaryString(n));
+    }
+
+    @Test
+    void bitsToConvert_countsDifferingBits() {
+        assertThat(Q31_BitsToConvert.bitsToConvert(31, 14)).isEqualTo(2);
+        assertThat(Q31_BitsToConvert.bitsToConvert(7, 14)).isEqualTo(2);
+        assertThat(Q31_BitsToConvert.bitsToConvert(0, -1)).isEqualTo(32);
+    }
+
+    @Test
+    void nthToLast_bothApproachesAgree() {
+        var head = Q10_NthToLast.buildList(9, 2, 1, 6, 5, 4);
+        for (int n = 1; n <= 6; n++) {
+            assertThat(Q10_NthToLast.findNthToLastRecursive(head, n)).isSameAs(Q10_NthToLast.findNthToLast(head, n));
+        }
+        assertThat(Q10_NthToLast.findNthToLastRecursive(head, 7)).isNull();
+    }
+
+    @Test
+    void emptyStacksAreRejectedWithAClearError() {
+        var flexible = new Q14_ThreeStacks.ThreeStacksFlexible(1);
+        assertThatThrownBy(() -> flexible.pop(0)).isInstanceOf(IllegalStateException.class);
+        flexible.push(0, 1);
+        assertThatThrownBy(() -> flexible.push(1, 2)).isInstanceOf(IllegalStateException.class);
+
+        var set = new Q16_SetOfStacks.SetOfStacks(1, 1);
+        assertThatThrownBy(set::pop).isInstanceOf(IllegalStateException.class);
+        set.push(1);
+        assertThatThrownBy(() -> set.push(2)).isInstanceOf(IllegalStateException.class);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"0,0", "1,1", "3,7", "5,31"}) // 2^n - 1 moves
+    void towersOfHanoi_bothApproachesPrintTheSameMoves(int disks, int moves) {
+        String iterative = printed(() -> Q17_TowersOfHanoi.hanoiIterative(disks, 'A', 'B', 'C'));
+        assertThat(iterative.lines()).hasSize(moves);
+        assertThat(iterative).isEqualTo(printed(() -> Q17_TowersOfHanoi.hanoiRecursive(disks, 'A', 'B', 'C')));
+    }
+
+    private static String printed(Runnable code) {
+        PrintStream original = System.out;
+        ByteArrayOutputStream captured = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(captured, true));
+        try {
+            code.run();
+        } finally {
+            System.setOut(original);
+        }
+        return captured.toString();
     }
 
     private static List<Integer> values(Q9_RemoveDuplicates.Node head) {

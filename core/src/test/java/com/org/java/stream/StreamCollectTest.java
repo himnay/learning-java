@@ -18,10 +18,7 @@ class StreamCollectTest {
         String result = getAllStudents().stream()
                 .map(Student::getName)
                 .collect(Collectors.joining(", ", "[ ", " ]"));
-        assertTrue(result.startsWith("[ "));
-        assertTrue(result.endsWith(" ]"));
-        assertTrue(result.contains("Adam"));
-        assertTrue(result.contains("Emily"));
+        assertEquals("[ Adam, Jenny, Emily, Dave, Sophia, James, Adam ]", result);
     }
 
     @Test
@@ -69,8 +66,8 @@ class StreamCollectTest {
     void groupingByGender_separatesMaleAndFemale() {
         Map<String, List<Student>> grouped = getAllStudents().stream()
                 .collect(groupingBy(Student::getGender));
-        assertTrue(grouped.containsKey("male"));
-        assertTrue(grouped.containsKey("female"));
+        assertEquals(4, grouped.get("male").size());
+        assertEquals(3, grouped.get("female").size());
         assertTrue(grouped.get("male").stream().allMatch(s -> "male".equals(s.getGender())));
         assertTrue(grouped.get("female").stream().allMatch(s -> "female".equals(s.getGender())));
     }
@@ -118,11 +115,11 @@ class StreamCollectTest {
     }
 
     @Test
-    void partitioningByToSet_deduplicatesPartitions() {
+    void partitioningByToSet_collectsEachPartitionIntoASet() {
         Predicate<Student> highGpa = s -> s.getGpa() >= 3.9;
         Map<Boolean, Set<Student>> partitioned = getAllStudents().stream()
                 .collect(partitioningBy(highGpa, toSet()));
-        assertNotNull(partitioned.get(true));
-        assertNotNull(partitioned.get(false));
+        assertEquals(3, partitioned.get(true).size());
+        assertEquals(4, partitioned.get(false).size()); // both Adams stay: Student does not override equals
     }
 }

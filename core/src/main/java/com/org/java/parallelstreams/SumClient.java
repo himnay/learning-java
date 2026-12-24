@@ -4,15 +4,20 @@ import java.util.stream.IntStream;
 
 public class SumClient {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
+        // Wrong way: many threads update one shared field. total += input is read, add, write,
+        // so two threads can read the same total and one update is lost.
         Sum sum=new Sum();
-
         IntStream.rangeClosed(1,1000)
                 .parallel()
-                .forEach(sum::performSum); //result is : 500500
+                .forEach(sum::performSum);
+        System.out.println("shared mutable field : " + sum.getTotal() + " (often less than 500500, varies per run)");
 
-        System.out.println(sum.getTotal());
+        // Right way: no shared state. Each thread sums its own part and the stream combines the parts.
+        int total = IntStream.rangeClosed(1,1000)
+                .parallel()
+                .sum();
+        System.out.println("sum() : " + total); // always 500500
     }
 }

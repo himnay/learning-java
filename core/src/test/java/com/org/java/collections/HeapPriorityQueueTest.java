@@ -107,7 +107,9 @@ class HeapPriorityQueueTest {
                 maxHeap.offer(new int[]{Math.abs(n - target), n});
                 if (maxHeap.size() > k) maxHeap.poll();
             }
-            assertEquals(2, maxHeap.size());
+            // 3 is at distance 0; 2 and 4 tie at distance 1 and the smaller number wins
+            List<Integer> closest = maxHeap.stream().map(e -> e[1]).sorted().toList();
+            assertEquals(List.of(2, 3), closest);
         }
 
         @Test

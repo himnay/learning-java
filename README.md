@@ -2,473 +2,346 @@
 
 <img src="image/openjdk-logo.png" alt="OpenJDK" width="240"/>
 
+This repository explains Java by running it. Each class shows one idea, and it comes in one of two forms:
+
+- An **example** has a `main` method. Run it and read what it prints.
+- A **test** states a rule in its name and proves it with an assertion. If the rule were wrong, the build would fail.
+
+| You want to…                                              | Go to                                                              |
+|-----------------------------------------------------------|--------------------------------------------------------------------|
+| learn lambdas, streams, `Optional`, dates from the start  | [3. Java 8 topics](#java-8-topics)                                 |
+| understand threads, locks and virtual threads             | [4. Concurrency](#concurrency)                                     |
+| see what a newer release added                            | [5. Java 9 to 26](#feature-coverage)                               |
+| look up the cost of a data structure or algorithm         | [6. Algorithms and complexity](#algorithms-and-complexity)         |
+| practise interview questions                              | [7. Interview questions](#interview-questions)                     |
+| see a modular application                                 | [the JPMS example](jpms/README.md)                                 |
+
 <a id="table-of-contents"></a>
 ## <span style="color:hsl(2,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 🏗️ [Project Structure](#project-structure)
 2. 🔨 [Build & Run](#build--run)
-3. 🧪 [Feature Coverage](#feature-coverage)
-4. 📚 [Java Version Quick Reference](#java-version-quick-reference)
-5. 🏗️ [Design Decisions](#design-decisions)
-
-A comprehensive, test-driven learning repository covering every major Java language and API feature from **Java 8 (2014)** through **Java 26 (2026)**. Each concept is expressed as a JUnit 6 (Jupiter) test with meaningful assertions — no bare [`System.out.println`][System].
-
----
+3. 🌱 [Java 8 topics](#java-8-topics)
+4. 🧵 [Concurrency](#concurrency)
+5. 🧪 [Java 9 to 26, release by release](#feature-coverage)
+6. 📐 [Algorithms and complexity](#algorithms-and-complexity)
+7. 💼 [Interview questions](#interview-questions)
+8. 📚 [Java Version Quick Reference](#java-version-quick-reference)
+9. 🧭 [Design Decisions](#design-decisions)
 
 <a id="project-structure"></a>
 ## <span style="color:hsl(139,80%,58%)">1. 🏗️ <a name="h-01-project-structure"><img src="images/icons/heading/README/01-project-structure.svg" height="36" align="middle" alt="Project Structure"></a></span>
 
 ```
 learning-java/
-├── pom.xml                         ← Aggregator: Java 27, --enable-preview, JUnit 6 (as of 2026)
-├── core/                           ← Java 8 → 26 feature tests
-│   ├── src/main/java/com/org/java/ ← Shared model classes (Student, StudentDataBase, etc.)
+├── pom.xml                          ← parent of core and jpms: JDK 27, --enable-preview, JUnit 6 (as of 2026)
+├── core/
+│   ├── src/main/java/com/org/java/  ← Java 8 examples, one package per topic, each with a main method
+│   │   └── data/                    ← Student and StudentDataBase: the sample data most examples use
 │   └── src/test/java/com/org/
-│       ├── java/                   ← Java 8 features
-│       ├── java9/ … java17/        ← one package per release (9–12, 14–17)
-│       ├── java21/                 ← Java 21 (LTS) features
-│       ├── java22/ … java24/
-│       ├── java25/                 ← Java 25 (LTS) features
-│       └── java26/                 ← Java 26 features
-├── cracking-coding-interview/      ← 47 standalone solutions (Q1…Q47, each with a main) + known-answer tests
-└── jpms/                           ← JPMS multi-module example (api / service / app) — see jpms/README.md
+│       ├── java/                    ← Java 8 tests by topic, plus concurrency and algorithms
+│       └── java9/ … java26/         ← one package per release
+├── cracking-coding-interview/       ← 47 solutions, Q1 to Q47, each with a main method, and one test class
+└── jpms/                            ← a small application made of three modules
 ```
 
 <a id="build--run"></a>
 ## <span style="color:hsl(277,80%,58%)">2. 🔨 <a name="h-02-build-run"><img src="images/icons/heading/README/02-build-run.svg" height="36" align="middle" alt="Build &amp; Run"></a></span>
 
+You need **JDK 27** and Maven 3.9 or newer (as of 2026). The JDK must be exactly 27: the project uses preview features, and the compiler only accepts them for its own release.
+
 ```bash
-# Run all tests (all modules)
+# Build everything and run all tests
 mvn verify
 
-# Run tests for a specific Java version
-mvn test -pl core -Dtest="com.org.java21.*"
+# Run one test class, or all tests of one Java release
+mvn test -pl core -Dtest=LockTest
+mvn test -pl core -Dtest='com/org/java21/*'
 
-# Compile only
+# Compile, then run one example
 mvn compile
+java -cp core/target/classes com.org.java.streams.StreamsMapExample
+java -cp cracking-coding-interview/target/classes com.org.interview.Q28_Insertion
 ```
 
-**Requirements:** JDK 27 (preview features are compiled for exactly 27, so an older or newer JDK won't run them), Maven 3.9+.
-The build moved from JDK 26 to 27 in September 2026, with the preview APIs updated to their JDK 27 form (for example
-structured concurrency's `allUntil` and `ExecutionException`). JDK 27's new features are not covered by dedicated tests yet.
+A **preview feature** is finished enough to try but can still change or disappear, so Java makes you switch it on with `--enable-preview`. The build does this for the tests. The examples don't use preview features and run without it. Section 5 marks every preview feature in this repository.
 
----
+<a id="java-8-topics"></a>
+## <span style="color:hsl(54,80%,50%)">3. 🌱 <a name="h-03-java-8-topics"><img src="images/icons/heading/README/03-java-8-topics.svg" height="36" align="middle" alt="Java 8 topics"></a></span>
+
+Java 8 made it possible to pass behaviour around as a value. The topics below build on each other, so read them in this order.
+
+| Topic | The idea | Run | Test |
+|-------|----------|-----|------|
+| **From loops to streams** | Say what you want instead of how to loop | [ImperativeVsDeclarativeExample1](core/src/main/java/com/org/java/imperativevsdeclarative/ImperativeVsDeclarativeExample1.java), [ImperativeVsDeclarativeExample2](core/src/main/java/com/org/java/imperativevsdeclarative/ImperativeVsDeclarativeExample2.java) | |
+| **Lambda** | A function without a name, used where an interface with one abstract method is expected | [RunnableLambdaExample](core/src/main/java/com/org/java/lambda/RunnableLambdaExample.java), [ComparatorLambda](core/src/main/java/com/org/java/lambda/ComparatorLambda.java) | |
+| **Lambda scope** | A lambda can read a local variable only if it never changes | [LambdaVariable1](core/src/main/java/com/org/java/lambda/LambdaVariable1.java), [LambdaVariable2](core/src/main/java/com/org/java/lambda/LambdaVariable2.java) | [LambdaRestrictionTest](core/src/test/java/com/org/java/lambda/LambdaRestrictionTest.java) |
+| **Exceptions in lambdas** | The standard interfaces don't allow checked exceptions, so wrap them | [LambdaExceptionHandlingExample](core/src/main/java/com/org/java/lambda/LambdaExceptionHandlingExample.java) | [CheckedFunctionsTest](core/src/test/java/com/org/java/misc/CheckedFunctionsTest.java) |
+| **Predicate** | Takes a value, answers yes or no | [PredicateExample](core/src/main/java/com/org/java/functionalInterfaces/PredicateExample.java), [PredicateStudentExample](core/src/main/java/com/org/java/functionalInterfaces/PredicateStudentExample.java), [BiPredicateExample](core/src/main/java/com/org/java/functionalInterfaces/BiPredicateExample.java), [PrimitivePredicateExample](core/src/main/java/com/org/java/functionalInterfaces/PrimitivePredicateExample.java) | [PredicatesTest](core/src/test/java/com/org/java/functionalInterface/PredicatesTest.java), [PredicatesBiTest](core/src/test/java/com/org/java/functionalInterface/PredicatesBiTest.java) |
+| **Consumer** | Takes a value, returns nothing | [ConsumerExample](core/src/main/java/com/org/java/functionalInterfaces/ConsumerExample.java), [BiConsumerExample](core/src/main/java/com/org/java/functionalInterfaces/BiConsumerExample.java), [PredicateAndConsumerExample](core/src/main/java/com/org/java/functionalInterfaces/PredicateAndConsumerExample.java), [PrimitiveConsumerExample](core/src/main/java/com/org/java/functionalInterfaces/PrimitiveConsumerExample.java) | [ConsumerBiTest](core/src/test/java/com/org/java/functionalInterface/ConsumerBiTest.java) |
+| **Function** | Takes a value, returns another | [FunctionExample](core/src/main/java/com/org/java/functionalInterfaces/FunctionExample.java), [FunctionExample1](core/src/main/java/com/org/java/functionalInterfaces/FunctionExample1.java), [FunctionStudentExample](core/src/main/java/com/org/java/functionalInterfaces/FunctionStudentExample.java), [BiFunctionExample](core/src/main/java/com/org/java/functionalInterfaces/BiFunctionExample.java) | [FunctionsTest](core/src/test/java/com/org/java/functionalInterface/FunctionsTest.java), [FunctionBiTest](core/src/test/java/com/org/java/functionalInterface/FunctionBiTest.java) |
+| **Operator** | A function whose input and output have the same type | [UnaryOperatorExample](core/src/main/java/com/org/java/functionalInterfaces/UnaryOperatorExample.java), [BinaryOperatorExample](core/src/main/java/com/org/java/functionalInterfaces/BinaryOperatorExample.java) | [FunctionUnaryOperatorTest](core/src/test/java/com/org/java/functionalInterface/FunctionUnaryOperatorTest.java), [FunctionBinaryOperatorTest](core/src/test/java/com/org/java/functionalInterface/FunctionBinaryOperatorTest.java) |
+| **Supplier** | Takes nothing, returns a value | [SupplierExample](core/src/main/java/com/org/java/functionalInterfaces/SupplierExample.java) | [SuppliersTest](core/src/test/java/com/org/java/functionalInterface/SuppliersTest.java) |
+| **Method reference** | A shorter lambda that only calls one existing method | [FunctionMethodReferenceExample](core/src/main/java/com/org/java/methodreferences/FunctionMethodReferenceExample.java), [ConsumerMethodReferenceExample](core/src/main/java/com/org/java/methodreferences/ConsumerMethodReferenceExample.java), [RefactorMethodReferenceExample](core/src/main/java/com/org/java/methodreferences/RefactorMethodReferenceExample.java) | [MethodReferenceTest](core/src/test/java/com/org/java/methodReference/MethodReferenceTest.java), [StaticMethodReferenceTest](core/src/test/java/com/org/java/methodReference/StaticMethodReferenceTest.java) |
+| **Constructor reference** | `Student::new` as a function | [SupplierMethodReferenceExample](core/src/main/java/com/org/java/methodreferences/SupplierMethodReferenceExample.java), [ConstructorReferenceExample](core/src/main/java/com/org/java/constructorreference/ConstructorReferenceExample.java) | [MethodReferenceTest](core/src/test/java/com/org/java/methodReference/MethodReferenceTest.java) |
+| **Streams: first look** | A stream is a one-time pass over elements, a collection stores them | [CollectionsvsStreams](core/src/main/java/com/org/java/streams/CollectionsvsStreams.java), [StreamsExample](core/src/main/java/com/org/java/streams/StreamsExample.java) | [StreamExampleTest](core/src/test/java/com/org/java/stream/StreamExampleTest.java) |
+| **Streams: transform** | `filter`, `map`, `flatMap`, `sorted`, `limit`, `skip` | [StreamsFilterExample](core/src/main/java/com/org/java/streams/StreamsFilterExample.java), [StreamsMapExample](core/src/main/java/com/org/java/streams/StreamsMapExample.java), [StreamFlatMapExample](core/src/main/java/com/org/java/streams/StreamFlatMapExample.java), [StreamsComparatorExample](core/src/main/java/com/org/java/streams/StreamsComparatorExample.java), [StreamsLimitSkipExample](core/src/main/java/com/org/java/streams/StreamsLimitSkipExample.java) | [StreamExampleTest](core/src/test/java/com/org/java/stream/StreamExampleTest.java) |
+| **Streams: get one result** | `reduce`, `max`, `min`, `anyMatch`, `findFirst` | [StreamReduceExample](core/src/main/java/com/org/java/streams/StreamReduceExample.java), [StreamsFilterMapReduceExample](core/src/main/java/com/org/java/streams/StreamsFilterMapReduceExample.java), [StreamsMaxMinExample](core/src/main/java/com/org/java/streams/StreamsMaxMinExample.java), [StreamsMatchExample](core/src/main/java/com/org/java/streams/StreamsMatchExample.java), [StreamsFindAnyFirstExample](core/src/main/java/com/org/java/streams/StreamsFindAnyFirstExample.java) | [StreamExampleTest](core/src/test/java/com/org/java/stream/StreamExampleTest.java) |
+| **Streams: create** | `Stream.of`, `iterate`, `generate` | [StreamsOfGenerateIterateExample](core/src/main/java/com/org/java/streams/StreamsOfGenerateIterateExample.java) | [StreamFactoryTest](core/src/test/java/com/org/java/stream/StreamFactoryTest.java) |
+| **Collectors** | Join, count, sum, group or partition the elements | [StreamsJoiningExample](core/src/main/java/com/org/java/streams_terminal/StreamsJoiningExample.java), [StreamsCountingExample](core/src/main/java/com/org/java/streams_terminal/StreamsCountingExample.java), [StreamsMappingExample](core/src/main/java/com/org/java/streams_terminal/StreamsMappingExample.java), [StreamsMinByMaxByExample](core/src/main/java/com/org/java/streams_terminal/StreamsMinByMaxByExample.java), [StreamsSumAvgExample](core/src/main/java/com/org/java/streams_terminal/StreamsSumAvgExample.java), [StreamsGroupingByExample](core/src/main/java/com/org/java/streams_terminal/StreamsGroupingByExample.java), [StreamsPartitioningExample](core/src/main/java/com/org/java/streams_terminal/StreamsPartitioningExample.java) | [StreamCollectTest](core/src/test/java/com/org/java/stream/StreamCollectTest.java) |
+| **Numeric streams** | `IntStream`, `LongStream` and `DoubleStream` avoid boxing | [NumericStreamsExample](core/src/main/java/com/org/java/numericstreams/NumericStreamsExample.java), [NumericStreamRangesExample](core/src/main/java/com/org/java/numericstreams/NumericStreamRangesExample.java), [NumericStreamAggregateExample](core/src/main/java/com/org/java/numericstreams/NumericStreamAggregateExample.java), [NumericStreamBoxingUnboxingExample](core/src/main/java/com/org/java/numericstreams/NumericStreamBoxingUnboxingExample.java), [NumericStreamMapExample](core/src/main/java/com/org/java/numericstreams/NumericStreamMapExample.java), [NumericStreamAsExample](core/src/main/java/com/org/java/numericstreams/NumericStreamAsExample.java) | [StreamNumericTest](core/src/test/java/com/org/java/stream/StreamNumericTest.java) |
+| **Parallel streams** | Split the work over threads; safe only without shared mutable state | [SumClient](core/src/main/java/com/org/java/parallelstreams/SumClient.java), [ParallelStreamExample](core/src/main/java/com/org/java/parallelstreams/ParallelStreamExample.java), [ParallelStreamExample1](core/src/main/java/com/org/java/parallelstreams/ParallelStreamExample1.java), [ParallelStreamsBoxedExample](core/src/main/java/com/org/java/parallelstreams/ParallelStreamsBoxedExample.java) | [ParallelStreamsTest](core/src/test/java/com/org/java/dateTime/ParallelStreamsTest.java) |
+| **Stream practice** | Exercises and small questions | [StreamsExercises](core/src/main/java/com/org/java/streams/StreamsExercises.java), [StudentsQuestion1](core/src/main/java/com/org/java/qAnda/StudentsQuestion1.java), [StudentsQuestion2](core/src/main/java/com/org/java/qAnda/StudentsQuestion2.java) | |
+| **Optional** | A return type that says "there may be no value" | [OptionalExample](core/src/main/java/com/org/java/optional/OptionalExample.java), [OptionalOfEmptyNullableExample](core/src/main/java/com/org/java/optional/OptionalOfEmptyNullableExample.java), [OptionalPresentExample](core/src/main/java/com/org/java/optional/OptionalPresentExample.java), [OptionalOrElseExample](core/src/main/java/com/org/java/optional/OptionalOrElseExample.java), [OptionalMapFlatMapExample](core/src/main/java/com/org/java/optional/OptionalMapFlatMapExample.java) | [OptionalExampleTest](core/src/test/java/com/org/java/optional/OptionalExampleTest.java) |
+| **Default methods** | An interface can add a method without breaking the classes that implement it | [DefaultMethodsExample1](core/src/main/java/com/org/java/defaults/DefaultMethodsExample1.java), [DefaultMethodExample2](core/src/main/java/com/org/java/defaults/DefaultMethodExample2.java), [MultiplierClient](core/src/main/java/com/org/java/defaults/MultiplierClient.java) | [DefaultInterfaceTest](core/src/test/java/com/org/java/defaultInterface/DefaultInterfaceTest.java) |
+| **Default method conflicts** | The class wins, then the most specific interface, otherwise you must choose | [Client123](core/src/main/java/com/org/java/defaults/Client123.java), [Client14](core/src/main/java/com/org/java/defaults/Client14.java) | [DefaultInterfaceTest](core/src/test/java/com/org/java/defaultInterface/DefaultInterfaceTest.java) |
+| **Dates without a zone** | `LocalDate`, `LocalTime` and `LocalDateTime` never change; `plus` and `with` return a new one | [NewDateTimeExample](core/src/main/java/com/org/java/dates/NewDateTimeExample.java), [LocalDateExample](core/src/main/java/com/org/java/dates/LocalDateExample.java), [LocalTimeExample](core/src/main/java/com/org/java/dates/LocalTimeExample.java), [LocalDateTimeExample](core/src/main/java/com/org/java/dates/LocalDateTimeExample.java) | [LocalDateTest](core/src/test/java/com/org/java/dateTime/LocalDateTest.java), [LocalTimeTest](core/src/test/java/com/org/java/dateTime/LocalTimeTest.java), [LocalDateTimeTest](core/src/test/java/com/org/java/dateTime/LocalDateTimeTest.java) |
+| **Differences** | `Period` counts calendar days, months and years; `Duration` counts seconds | [ComparingDatesPeriodExample](core/src/main/java/com/org/java/dates/ComparingDatesPeriodExample.java), [ComparingTimesDurationExample](core/src/main/java/com/org/java/dates/ComparingTimesDurationExample.java) | |
+| **Time zones** | An `Instant` is a moment, and a zone turns it into a local date and time | [InstantExample](core/src/main/java/com/org/java/dates/InstantExample.java), [ZonedDateTimeExample](core/src/main/java/com/org/java/dates/ZonedDateTimeExample.java) | |
+| **Formatting and the old `Date`** | Patterns, and converting to and from `java.util.Date` | [FormattingLocalDateExample](core/src/main/java/com/org/java/dates/FormattingLocalDateExample.java), [FormattingLocalTimeExample](core/src/main/java/com/org/java/dates/FormattingLocalTimeExample.java), [FormattingLocalDateTimeExample](core/src/main/java/com/org/java/dates/FormattingLocalDateTimeExample.java), [DatetoLocalDateExample](core/src/main/java/com/org/java/dates/DatetoLocalDateExample.java) | [DateConversionTest](core/src/test/java/com/org/java/dateTime/DateConversionTest.java) |
+| **Smaller additions** | New methods on `List`, `Map`, `String`, `Math` and `Files`; repeatable annotations | [ArrayListEnhancements](core/src/main/java/com/org/java/collections/ArrayListEnhancements.java) | [MapsTest](core/src/test/java/com/org/java/misc/MapsTest.java), [StringTest](core/src/test/java/com/org/java/misc/StringTest.java), [MathTest](core/src/test/java/com/org/java/misc/MathTest.java), [FilesTest](core/src/test/java/com/org/java/misc/FilesTest.java), [AnnotationsTest](core/src/test/java/com/org/java/misc/AnnotationsTest.java) |
+
+<a id="concurrency"></a>
+## <span style="color:hsl(192,80%,58%)">4. 🧵 <a name="h-04-concurrency"><img src="images/icons/heading/README/04-concurrency.svg" height="36" align="middle" alt="Concurrency"></a></span>
+
+The question behind all of these is the same: what happens when two threads touch the same data? Read them from top to bottom, from plain threads to structured concurrency.
+
+| Topic | The idea | Test |
+|-------|----------|------|
+| **Threads** | Start a thread and wait for it | [ThreadsTest](core/src/test/java/com/org/java/concurrent/ThreadsTest.java) |
+| **`synchronized`** | Only one thread at a time runs the block, so `count++` loses no update | [SynchronizedTest](core/src/test/java/com/org/java/concurrent/SynchronizedTest.java) |
+| **Atomics** | One variable updated safely without a lock | [AtomicTest](core/src/test/java/com/org/java/concurrent/AtomicTest.java), [LongAdderTest](core/src/test/java/com/org/java/concurrent/LongAdderTest.java), [LongAccumulatorTest](core/src/test/java/com/org/java/concurrent/LongAccumulatorTest.java) |
+| **Locks** | `tryLock` gives up instead of waiting, a read-write lock lets readers share, and `StampedLock` can read without locking | [LockTest](core/src/test/java/com/org/java/concurrent/LockTest.java) |
+| **Semaphore** | Lets a fixed number of threads in at the same time | [SemaphoreTest](core/src/test/java/com/org/java/concurrent/SemaphoreTest.java) |
+| **Concurrent map** | A map that several threads can change at once | [ConcurrentHashMapTest](core/src/test/java/com/org/java/concurrent/ConcurrentHashMapTest.java), [ConcurrencyTest](core/src/test/java/com/org/java/misc/ConcurrencyTest.java) |
+| **Executors and futures** | Hand tasks to a pool and collect the results | [ExecutorsTest](core/src/test/java/com/org/java/concurrent/ExecutorsTest.java) |
+| **`CompletableFuture`** | Describe what happens when a result arrives, instead of waiting for it | [CompletableFutureTest](core/src/test/java/com/org/java/concurrent/CompletableFutureTest.java) |
+| **Virtual threads** (Java 21) | Threads so cheap that each task gets its own. A blocked one gives its platform thread back | [VirtualThreadsTest](core/src/test/java/com/org/java21/VirtualThreadsTest.java) |
+| **Virtual threads and `synchronized`** (Java 24) | Since Java 24 this also works when a thread blocks inside `synchronized` | [SynchronizedVirtualThreadsTest](core/src/test/java/com/org/java24/SynchronizedVirtualThreadsTest.java) |
+| **Scoped values** (Java 25) | Share a value with everything called inside a block. It is gone when the block ends | [ScopedValuesTest](core/src/test/java/com/org/java23/ScopedValuesTest.java) |
+| **Structured concurrency** (preview) | Subtasks belong to a block: it ends only when all of them have finished or been cancelled | [StructuredConcurrencyTest](core/src/test/java/com/org/java23/StructuredConcurrencyTest.java) |
+
+[SumClient](core/src/main/java/com/org/java/parallelstreams/SumClient.java) shows the opposite: a deliberate lost update, next to the correct version.
 
 <a id="feature-coverage"></a>
-## <span style="color:hsl(54,80%,50%)">3. 🧪 <a name="h-03-feature-coverage"><img src="images/icons/heading/README/03-feature-coverage.svg" height="36" align="middle" alt="Feature Coverage"></a></span>
-
----
-
-### <span style="color:hsl(20,80%,58%)">Java 8 (March 2014) — The Functional Revolution</span>
-
-| Test Class                                       | Features Covered                                                                                                                                                                           |
-|--------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `stream/StreamExampleTest`                       | `filter`, `map`, `flatMap`, `reduce`, `sorted`, `distinct`, `limit`, `skip`, `peek`, `allMatch`, `anyMatch`, `noneMatch`, `findFirst`, `findAny`, `collect(toMap)`                         |
-| `stream/StreamCollectTest`                       | `joining`, `counting`, `mapping`, `minBy`, `maxBy`, `summingInt`, `averagingInt`, `groupingBy` (1/2/3-arg), `collectingAndThen`, `partitioningBy`                                          |
-| `stream/StreamFactoryTest`                       | [`Stream.of`][Stream], `Stream.iterate`, `Stream.generate`                                                                                                                                 |
-| `stream/StreamNumericTest`                       | [`IntStream`][IntStream], [`LongStream`][LongStream], [`DoubleStream`][DoubleStream], `range`, `rangeClosed`, `sum`, `min`, `max`, `average`, `count`, `boxed`, `mapToInt/Long/Double/Obj` |
-| `functionalInterface/FunctionsTest`              | [`Function<T,R>`][Function], `andThen`, `compose`, complex function chaining                                                                                                               |
-| `functionalInterface/PredicatesTest`             | [`Predicate<T>`][Predicate], `and`, `or`, `negate`, student filtering                                                                                                                      |
-| `functionalInterface/PredicatesBiTest`           | [`BiPredicate<T,U>`][BiPredicate], `and`, `or`, `negate`                                                                                                                                   |
-| `functionalInterface/ConsumerBiTest`             | [`BiConsumer<T,U>`][BiConsumer], `andThen`                                                                                                                                                 |
-| `functionalInterface/SuppliersTest`              | [`Supplier<T>`][Supplier], deferred creation                                                                                                                                               |
-| `functionalInterface/FunctionBiTest`             | [`BiFunction<T,U,R>`][BiFunction]                                                                                                                                                          |
-| `functionalInterface/FunctionBinaryOperatorTest` | [`BinaryOperator<T>`][BinaryOperator], `maxBy`, `minBy`, `andThen`                                                                                                                         |
-| `functionalInterface/FunctionUnaryOperatorTest`  | [`UnaryOperator<T>`][UnaryOperator], `andThen`, `compose`, `identity`                                                                                                                      |
-| `optional/OptionalExampleTest`                   | `ofNullable`, `isPresent`, `isEmpty`, `get`, `orElse`, `orElseGet`, `orElseThrow`, `ifPresent`, `filter`, `map`, `flatMap`                                                                 |
-| `lambda/LambdaRestrictionTest`                   | Effectively final capture, instance method calls on captured objects                                                                                                                       |
-| `methodReference/MethodReferenceTest`            | Instance method ref on type, instance method ref on instance, static method ref, constructor ref                                                                                           |
-| `methodReference/StaticMethodReferenceTest`      | Static method ref, isPrime algorithm                                                                                                                                                       |
-| `defaultInterface/DefaultInterfaceTest`          | Default methods, Comparator chaining, diamond problem resolution                                                                                                                           |
-| `dateTime/LocalDateTest`                         | [`LocalDate.of/now/ofYearDay`][LocalDate], `plus/minus`, `with`, [`TemporalAdjusters`][TemporalAdjusters], `isLeapYear`, `isAfter/isBefore`, `ChronoField/Unit`                            |
-| `dateTime/LocalTimeTest`                         | [`LocalTime.of/now`][LocalTime], `getHour/Minute`, `plus/minus`, `with`                                                                                                                    |
-| `dateTime/LocalDateTimeTest`                     | [`LocalDateTime.of/now`][LocalDateTime], `get`, `plusHours/Minutes/Weeks`                                                                                                                  |
-| `dateTime/DateConversionTest`                    | [`Date`][Date] ↔ `LocalDate`, `LocalDate` ↔ [`java.sql.Date`][Date (java.sql)]                                                                                                             |
-| `dateTime/ParallelStreamsTest`                   | `parallel()`, `parallelStream()`, correctness vs sequential                                                                                                                                |
-| `misc/MapsTest`                                  | `putIfAbsent`, `computeIfPresent/Absent`, `getOrDefault`, conditional `remove`, `merge`                                                                                                    |
-| `misc/StringTest`                                | [`String.join`][String], `chars().distinct()`, [`Pattern.asPredicate`][Pattern], `splitAsStream`                                                                                           |
-| `misc/MathTest`                                  | [`Math.addExact`][Math], `Math.toIntExact`, unsigned int arithmetic                                                                                                                        |
-| `misc/AnnotationsTest`                           | [`@Repeatable`][Repeatable], [`@Retention(RUNTIME)`][Retention], `getAnnotation`, `getAnnotationsByType`                                                                                   |
-| `misc/FilesTest`                                 | [`Files.walk`][Files], `find`, `list`, `lines`, `newBufferedReader/Writer`, `readAllLines`, `write`                                                                                        |
-| `misc/ConcurrencyTest`                           | [`ConcurrentHashMap.forEachValue`][ConcurrentHashMap], `forEach`, `search`                                                                                                                 |
-| `misc/CheckedFunctionsTest`                      | Wrapping checked exceptions in `Function`, `Predicate`, [`Consumer`][Consumer]                                                                                                             |
-| `concurrent/AtomicTest`                          | [`AtomicInteger.incrementAndGet`][AtomicInteger], `accumulateAndGet`, `updateAndGet`, `compareAndSet`                                                                                      |
-| `concurrent/LongAdderTest`                       | [`LongAdder.increment`][LongAdder], `add`, `sumThenReset`                                                                                                                                  |
-| `concurrent/LongAccumulatorTest`                 | [`LongAccumulator`][LongAccumulator], custom binary operator                                                                                                                               |
-| `concurrent/LockTest`                            | [`ReentrantLock`][ReentrantLock], `tryLock`, [`ReadWriteLock`][ReadWriteLock], [`StampedLock`][StampedLock] (read/write/optimistic/convert)                                                |
-| `concurrent/SynchronizedTest`                    | `synchronized` method, `synchronized` block                                                                                                                                                |
-| `concurrent/SemaphoreTest`                       | [`Semaphore(1)`][Semaphore] for mutual exclusion, `Semaphore(5)` for rate-limiting                                                                                                         |
-| `concurrent/ThreadsTest`                         | [`Thread`][Thread], [`Runnable`][Runnable], [`CountDownLatch`][CountDownLatch]                                                                                                             |
-| `concurrent/ExecutorsTest`                       | `newSingleThreadExecutor`, [`Future.get`][Future], [`TimeoutException`][TimeoutException], `invokeAll`, `invokeAny`, [`ScheduledExecutorService`][ScheduledExecutorService]                |
-| `concurrent/CompletableFutureTest`               | `complete`, `thenAccept`, `supplyAsync`, `thenApply`, `thenCombine`, `exceptionally`                                                                                                       |
-| `concurrent/ConcurrentHashMapTest`               | `forEach`, `search`, `searchValues`, `reduce`, `mappingCount`, `putIfAbsent`                                                                                                               |
+## <span style="color:hsl(329,80%,58%)">5. 🧪 <a name="h-05-java-9-to-26-release-by-release"><img src="images/icons/heading/README/05-java-9-to-26-release-by-release.svg" height="36" align="middle" alt="Java 9 to 26, release by release"></a></span>
 
----
+One package per release. A feature usually sits in the package of the release that made it final, and the table says so where it doesn't. **Preview** marks features that are still in preview in JDK 27.
 
-### <span style="color:hsl(80,80%,50%)">Java 9 (September 2017) — Modules & Factory Methods</span>
+### <span style="color:hsl(80,80%,50%)">Java 9 (September 2017)</span>
 
-| Test Class                            | Features Covered                                                                                                                      |
-|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| `java9/Java9CollectionsTest`          | [`List.of`][List], [`Set.of`][Set], [`Map.of`][Map], `Map.ofEntries`, `Map.entry`, `List.copyOf` — all unmodifiable                   |
-| `java9/Java9StreamTest`               | [`Stream.takeWhile`][Stream], `Stream.dropWhile`, `Stream.iterate(seed, pred, f)`, `Stream.ofNullable`                                |
-| `java9/Java9OptionalAndInterfaceTest` | [`Optional.ifPresentOrElse`][Optional], `Optional.or`, `Optional.stream`; private interface methods, private static interface methods |
+| Test | Shows |
+|------|-------|
+| [Java9CollectionsTest](core/src/test/java/com/org/java9/Java9CollectionsTest.java) | [`List.of`][List], [`Set.of`][Set], [`Map.of`][Map], `Map.ofEntries`, `Map.entry` |
+| [Java9StreamTest](core/src/test/java/com/org/java9/Java9StreamTest.java) | [`takeWhile`][Stream], `dropWhile`, `iterate` with an end condition, `ofNullable` |
+| [Java9OptionalAndInterfaceTest](core/src/test/java/com/org/java9/Java9OptionalAndInterfaceTest.java) | [`Optional.ifPresentOrElse`][Optional], `or`, `stream`; private methods in interfaces |
+| [JPMS example](jpms/README.md) | Modules: `requires`, `exports`, and services with `uses` and `provides` |
 
-**Key concepts:**
+The factory methods return unmodifiable collections and reject `null`; `Set.of` and `Map.of` also reject duplicates. `takeWhile` stops at the first element that doesn't match, while `dropWhile` skips up to that element and then passes everything on.
 
-<ul>
+### <span style="color:hsl(300,70%,60%)">Java 10 (March 2018)</span>
 
-- Collection factory methods create compact, immutable collections; duplicates or nulls throw immediately
-- `takeWhile`/`dropWhile` are lazy and ordered — they short-circuit on the first non-matching element
-- `Optional.stream()` enables flat-mapping collections of optionals
-- Private interface methods enable code sharing between default/static methods without exposing implementation
+| Test | Shows |
+|------|-------|
+| [Java10VarTest](core/src/test/java/com/org/java10/Java10VarTest.java) | `var` for local variables, in loops and with anonymous classes |
+| [Java10CollectionsTest](core/src/test/java/com/org/java10/Java10CollectionsTest.java) | `List.copyOf`, `Set.copyOf`, `Map.copyOf`, [`Collectors.toUnmodifiableList`][Collectors], [`Optional.orElseThrow()`][Optional] |
 
-</ul>
+`var` is not dynamic typing: the compiler works out the type and checks it as before. It works for local variables only, not for fields, method parameters or return types. `copyOf` takes a snapshot, so later changes to the original don't show up in the copy.
 
----
+### <span style="color:hsl(165,80%,45%)">Java 11 (September 2018, LTS)</span>
 
-### <span style="color:hsl(300,70%,60%)">Java 10 (March 2018) — `var` & Collection Copies</span>
+| Test | Shows |
+|------|-------|
+| [Java11StringTest](core/src/test/java/com/org/java11/Java11StringTest.java) | [`isBlank`][String], `strip`, `lines`, `repeat` |
+| [Java11ApiTest](core/src/test/java/com/org/java11/Java11ApiTest.java) | [`Files.readString`][Files], `writeString`, [`Path.of`][Path], [`Predicate.not`][Predicate], [`Optional.isEmpty`][Optional], [`Collection.toArray`][Collection] with a generator |
 
-| Test Class                     | Features Covered                                                                                                            |
-|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| `java10/Java10VarTest`         | `var` in local declarations, for-each, traditional for, stream pipelines, anonymous classes                                 |
-| `java10/Java10CollectionsTest` | `List/Set/Map.copyOf`, [`Collectors.toUnmodifiableList/Set/Map`][Collectors], [`Optional.orElseThrow()`][Optional] (no-arg) |
+`strip` removes whitespace as [`Character.isWhitespace`][Character] defines it, for example the em space `\u2003`. The older `trim` only removes characters up to U+0020. Neither removes the no-break space `\u00A0`, because Java doesn't count it as whitespace.
 
-**Key concepts:**
+### <span style="color:hsl(45,80%,50%)">Java 12 (March 2019)</span>
 
-<ul>
+| Test | Shows |
+|------|-------|
+| [Java12FeaturesTest](core/src/test/java/com/org/java12/Java12FeaturesTest.java) | [`String.indent`][String], `transform`, [`Collectors.teeing`][Collectors], [`Files.mismatch`][Files] |
 
-- `var` infers the **static type** at compile time — it is not dynamic typing; the compiler still enforces type safety
-- `var` only works for local variables (not fields, method params, or return types)
-- `copyOf` methods create a snapshot — mutations to the original are not reflected in the copy
+`teeing` feeds one stream into two collectors and merges their results, so you get two answers, such as minimum and maximum, from one pass. `indent` always ends a non-empty text with a newline.
 
-</ul>
+### <span style="color:hsl(260,60%,65%)">Java 14 (March 2020)</span>
 
----
+| Test | Shows |
+|------|-------|
+| [SwitchExpressionsTest](core/src/test/java/com/org/java14/SwitchExpressionsTest.java) | `switch` that returns a value, `->`, `yield`, several labels per case |
+| [PatternMatchingInstanceofTest](core/src/test/java/com/org/java14/PatternMatchingInstanceofTest.java) | `obj instanceof String s`: test and cast in one step (preview in 14, final in 16) |
+| [StringFormattedTest](core/src/test/java/com/org/java14/StringFormattedTest.java) | Helpful `NullPointerException` messages; also [`String.formatted`][String], which became final in Java 15 |
 
-### <span style="color:hsl(165,80%,45%)">Java 11 (September 2018, LTS) — String & Files API</span>
+An arrow case never falls through to the next one. A `switch` used as an expression must cover every possible value. The variable in `instanceof String s` is in scope wherever the match is certain, which can be after the `if`.
 
-| Test Class                | Features Covered                                                                                                                                                                   |
-|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java11/Java11StringTest` | `isBlank`, `strip`/`stripLeading`/`stripTrailing`, `lines()`, `repeat(n)`                                                                                                          |
-| `java11/Java11ApiTest`    | [`Files.readString`][Files], `Files.writeString`, [`Path.of`][Path], [`Predicate.not`][Predicate], [`Optional.isEmpty`][Optional], [`Collection.toArray(IntFunction)`][Collection] |
+### <span style="color:hsl(120,60%,45%)">Java 15 (September 2020)</span>
 
-**Key concepts:**
+| Test | Shows |
+|------|-------|
+| [TextBlocksTest](core/src/test/java/com/org/java15/TextBlocksTest.java) | Text blocks `"""…"""`, `\` and `\s`, `stripIndent`, `translateEscapes` |
 
-<ul>
+The compiler removes the indentation that all lines share. The position of the closing `"""` counts too, so you can use it to keep some indentation. `\` at the end of a line joins it with the next one, and `\s` keeps a trailing space.
 
-- `strip` removes Unicode whitespace as defined by [`Character.isWhitespace`][Character] (e.g., the em space `\u2003`), while `trim` only removes characters ≤ U+0020. Neither removes the no-break space `\u00A0`, which Java does not count as whitespace
-- `lines()` returns a [`Stream<String>`][Stream] — lazy and efficient for large files
-- `Predicate.not(String::isBlank)` is a cleaner alternative to `s -> !s.isBlank()`
-- `Files.readString`/`writeString` eliminate boilerplate for simple file operations
+### <span style="color:hsl(30,80%,55%)">Java 16 (March 2021)</span>
 
-</ul>
+| Test | Shows |
+|------|-------|
+| [RecordsTest](core/src/test/java/com/org/java16/RecordsTest.java) | Records: generated accessors, `equals`, `hashCode` and `toString`; checks in the compact constructor |
+| [StreamEnhancementsTest](core/src/test/java/com/org/java16/StreamEnhancementsTest.java) | [`Stream.toList`][Stream], `mapMulti` |
 
----
+A record is a class that only carries data. Its fields are final and it can't extend another class, but it can implement interfaces. `Stream.toList()` always returns an unmodifiable list, while `Collectors.toList()` promises nothing about that.
 
-### <span style="color:hsl(45,80%,50%)">Java 12 (March 2019) — Teeing & String Utilities</span>
+### <span style="color:hsl(340,70%,60%)">Java 17 (September 2021, LTS)</span>
 
-| Test Class                  | Features Covered                                                                                                                              |
-|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `java12/Java12FeaturesTest` | [`String.indent(n)`][String], `String.transform(fn)`, [`Collectors.teeing`][Collectors], [`Files.mismatch`][Files], switch expression preview |
+| Test | Shows |
+|------|-------|
+| [SealedClassesTest](core/src/test/java/com/org/java17/SealedClassesTest.java) | `sealed` and `permits`, `final` and `non-sealed` subtypes, a `switch` that needs no `default` |
+| [RandomGeneratorTest](core/src/test/java/com/org/java17/RandomGeneratorTest.java) | [`RandomGenerator`][RandomGenerator], choosing an algorithm with [`RandomGeneratorFactory`][RandomGeneratorFactory], seeds, jumping ahead |
 
-**Key concepts:**
+A sealed type lists the classes that may extend it. Because the compiler knows them all, it can check that a `switch` handles each one. The `switch` over types itself only became final in Java 21.
 
-<ul>
+### <span style="color:hsl(0,70%,60%)">Java 21 (September 2023, LTS)</span>
 
-- `Collectors.teeing` processes a stream in two collectors simultaneously then merges results — ideal for computing two aggregates in one pass
-- `String.transform` enables fluent pipeline chaining on strings
-- `String.indent(n)` always ensures a trailing newline
+| Test | Shows |
+|------|-------|
+| [VirtualThreadsTest](core/src/test/java/com/org/java21/VirtualThreadsTest.java) | [`Thread.ofVirtual`][Thread], [`Executors.newVirtualThreadPerTaskExecutor`][Executors], many blocked threads on few platform threads |
+| [PatternMatchingSwitchTest](core/src/test/java/com/org/java21/PatternMatchingSwitchTest.java) | `switch` over types, guards with `when`, `case null` |
+| [RecordPatternsTest](core/src/test/java/com/org/java21/RecordPatternsTest.java) | Taking a record apart: `obj instanceof Point(int x, int y)` |
+| [SequencedCollectionsTest](core/src/test/java/com/org/java21/SequencedCollectionsTest.java) | [`getFirst`][SequencedCollection], `getLast`, `reversed` on lists, deques and [linked maps][SequencedMap] |
+| [MathClampTest](core/src/test/java/com/org/java21/MathClampTest.java) | [`Math.clamp`][Math] keeps a value inside a range |
 
-</ul>
+### <span style="color:hsl(20,80%,58%)">Java 22 (March 2024)</span>
 
----
+| Test | Shows |
+|------|-------|
+| [UnnamedVariablesTest](core/src/test/java/com/org/java22/UnnamedVariablesTest.java) | `_` for a variable you must declare but don't need, in `catch`, loops, lambdas and patterns |
 
-### <span style="color:hsl(260,60%,65%)">Java 14 (March 2020) — Switch Expressions & Records Preview</span>
+### <span style="color:hsl(80,80%,50%)">Java 23 (September 2024)</span>
 
-| Test Class                             | Features Covered                                                              |
-|----------------------------------------|-------------------------------------------------------------------------------|
-| `java14/SwitchExpressionsTest`         | Arrow switch `->`, `yield` in blocks, multi-label cases, switch as expression |
-| `java14/PatternMatchingInstanceofTest` | `instanceof` pattern variable, negation with `&&`, combined conditions        |
-| `java14/StringFormattedTest`           | [`String.formatted(args)`][String] as instance alternative to `String.format` |
+| Test | Shows |
+|------|-------|
+| [PrimitivePatternsTest](core/src/test/java/com/org/java23/PrimitivePatternsTest.java) | **Preview.** Primitive types in patterns: `case int i`, and `x instanceof byte b` as a check that nothing is lost |
+| [StructuredConcurrencyTest](core/src/test/java/com/org/java23/StructuredConcurrencyTest.java) | **Preview**, first in Java 21. [`StructuredTaskScope.open`][StructuredTaskScope] with its joiners, in the JDK 27 form |
+| [ScopedValuesTest](core/src/test/java/com/org/java23/ScopedValuesTest.java) | First a preview in Java 21, final since Java 25. [`ScopedValue.where(…).run(…)`][ScopedValue], nesting, inheritance by subtasks |
 
-**Key concepts:**
+A scoped value replaces many uses of [`ThreadLocal`][ThreadLocal]. It can't be changed and it can't be forgotten, because the binding ends with the block. Subtasks forked in a `StructuredTaskScope` inherit it. Threads you start yourself don't.
 
-<ul>
+### <span style="color:hsl(300,70%,60%)">Java 24 (March 2025)</span>
 
-- Switch expressions eliminate fall-through bugs; arrow branches are exhaustive and use `yield` for multi-statement results
-- Pattern variables from `instanceof` are scoped to the branch where they are matched
+| Test | Shows |
+|------|-------|
+| [StreamGatherersTest](core/src/test/java/com/org/java24/StreamGatherersTest.java) | [`Stream.gather`][Stream] with the built-in [`Gatherers`][Gatherers] `windowFixed`, `windowSliding`, `scan`, `fold`, `mapConcurrent`, and a [`Gatherer`][Gatherer] of your own |
+| [SynchronizedVirtualThreadsTest](core/src/test/java/com/org/java24/SynchronizedVirtualThreadsTest.java) | Virtual threads that block inside `synchronized` no longer hold on to their platform thread |
 
-</ul>
+A gatherer is to the middle of a stream what a collector is to its end: you can add your own step. It has up to four parts: create the state, handle one element, combine states when running in parallel, and finish.
 
----
+### <span style="color:hsl(165,80%,45%)">Java 25 (September 2025, LTS)</span>
 
-### <span style="color:hsl(120,60%,45%)">Java 15 (September 2020) — Text Blocks Standard</span>
+| Test | Shows |
+|------|-------|
+| [Java25FeaturesTest](core/src/test/java/com/org/java25/Java25FeaturesTest.java) | Statements before `super(…)`, and `import module java.base` |
 
-| Test Class              | Features Covered                                                                                                                                         |
-|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java15/TextBlocksTest` | `"""..."""` multiline strings, incidental whitespace stripping, `\` line continuation, `\s` trailing space marker, `stripIndent()`, `translateEscapes()` |
+Code before `super(…)` can check arguments or set fields, but it can't use the object yet. One module import replaces the imports of every package that the module exports.
 
-**Key concepts:**
+### <span style="color:hsl(45,80%,50%)">Java 26 (March 2026)</span>
 
-<ul>
+| Test | Shows |
+|------|-------|
+| [Java26FeaturesTest](core/src/test/java/com/org/java26/Java26FeaturesTest.java) | **Preview:** `LazyConstant` and `List.ofLazy`. Final: `UUID.ofEpochMillis`, `Comparator.max` and `min`, HTTP/3 in `HttpClient` |
 
-- The compiler determines the common indentation of all non-empty lines and strips it — the closing `"""` position sets the minimum indentation
-- `\` at end of line joins lines without a newline in the result; `\s` forces a trailing space to be preserved
+A lazy constant is computed on first use, at most once, even when several threads ask at the same time. HTTP/3 is used only if you ask for it; the default stays HTTP/2.
 
-</ul>
+Java 27 has no test package yet. The build runs on it, and [section 8](#java-version-quick-reference) lists what it added.
 
----
+<a id="algorithms-and-complexity"></a>
+## <span style="color:hsl(20,80%,58%)">6. 📐 <a name="h-06-algorithms-and-complexity"><img src="images/icons/heading/README/06-algorithms-and-complexity.svg" height="36" align="middle" alt="Algorithms and complexity"></a></span>
 
-### <span style="color:hsl(30,80%,55%)">Java 16 (March 2021) — Records & Pattern Matching Standard</span>
+Each test names its cost in big-O notation, and most classes group their tests by that cost. Read a class from top to bottom and you have a cheat sheet.
 
-| Test Class                      | Features Covered                                                                                                                                   |
-|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java16/RecordsTest`            | Record declaration, auto-generated accessor/equals/hashCode/toString, compact constructor, canonical constructor override, implementing interfaces |
-| `java16/StreamEnhancementsTest` | [`Stream.toList()`][Stream] (unmodifiable), `Stream.mapMulti()`                                                                                    |
+| Kind | Tests |
+|------|-------|
+| **Data structures** | [ArrayComplexityTest](core/src/test/java/com/org/java/collections/ArrayComplexityTest.java), [StringComplexityTest](core/src/test/java/com/org/java/collections/StringComplexityTest.java), [LinkedListComplexityTest](core/src/test/java/com/org/java/collections/LinkedListComplexityTest.java), [StackComplexityTest](core/src/test/java/com/org/java/collections/StackComplexityTest.java), [QueueComplexityTest](core/src/test/java/com/org/java/collections/QueueComplexityTest.java), [HashingComplexityTest](core/src/test/java/com/org/java/collections/HashingComplexityTest.java), [HeapPriorityQueueTest](core/src/test/java/com/org/java/collections/HeapPriorityQueueTest.java), [TreeComplexityTest](core/src/test/java/com/org/java/collections/TreeComplexityTest.java), [TrieTest](core/src/test/java/com/org/java/collections/TrieTest.java), [GraphTest](core/src/test/java/com/org/java/collections/GraphTest.java) |
+| **Scanning a sequence** | [TwoPointerTest](core/src/test/java/com/org/java/collections/TwoPointerTest.java), [SlidingWindowTest](core/src/test/java/com/org/java/collections/SlidingWindowTest.java), [BinarySearchTest](core/src/test/java/com/org/java/collections/BinarySearchTest.java), [IntervalsTest](core/src/test/java/com/org/java/collections/IntervalsTest.java) |
+| **Trying possibilities** | [RecursionTest](core/src/test/java/com/org/java/collections/RecursionTest.java), [BacktrackingTest](core/src/test/java/com/org/java/collections/BacktrackingTest.java), [GreedyTest](core/src/test/java/com/org/java/collections/GreedyTest.java), [DynamicProgramming1DTest](core/src/test/java/com/org/java/collections/DynamicProgramming1DTest.java), [DynamicProgramming2DTest](core/src/test/java/com/org/java/collections/DynamicProgramming2DTest.java) |
+| **Bits** | [BitManipulationTest](core/src/test/java/com/org/java/collections/BitManipulationTest.java) |
 
-**Key concepts:**
+<a id="interview-questions"></a>
+## <span style="color:hsl(165,80%,58%)">7. 💼 <a name="h-07-interview-questions"><img src="images/icons/heading/README/07-interview-questions.svg" height="36" align="middle" alt="Interview questions"></a></span>
 
-<ul>
+47 solutions to questions from *Cracking the Coding Interview*, written mostly without library classes so that the algorithm stays visible. The question is the comment at the top of each class. ✅ means that [InterviewSolutionsTest](cracking-coding-interview/src/test/java/com/org/interview/InterviewSolutionsTest.java) checks the result; the others only have a `main` method.
 
-- Records are **transparent carriers** for immutable data; they cannot extend classes (only implement interfaces)
-- The compact constructor validates but does not need to assign — assignment is done implicitly
-- `Stream.toList()` is slightly more efficient than `collect(Collectors.toList())` and always returns an unmodifiable list
-
-</ul>
-
----
-
-### <span style="color:hsl(340,70%,60%)">Java 17 (September 2021, LTS) — Sealed Classes & Enhanced Random</span>
-
-| Test Class                   | Features Covered                                                                                                                                                                                     |
-|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java17/SealedClassesTest`   | `sealed interface`, `permits`, `final`/`non-sealed` subtypes, pattern matching switch with sealed types (exhaustive)                                                                                 |
-| `java17/RandomGeneratorTest` | [`RandomGenerator`][RandomGenerator] interface, [`RandomGeneratorFactory`][RandomGeneratorFactory], `nextInt(bound)`, `nextDouble`, `ints()/longs()/doubles()` streams, jumping with `copyAndJump()` |
-
-**Key concepts:**
-
-<ul>
-
-- Sealed types restrict which classes can implement/extend a type — the compiler can verify exhaustiveness in switch expressions
-- `RandomGenerator` is an interface; use `RandomGeneratorFactory.of("Xoshiro256PlusPlus")` to select algorithm; legacy [`Random`][Random]/[`ThreadLocalRandom`][ThreadLocalRandom]/[`SecureRandom`][SecureRandom] implement it
-
-</ul>
-
----
-
-### <span style="color:hsl(0,70%,60%)">Java 21 (September 2023, LTS) — Virtual Threads & Pattern Matching Complete</span>
-
-| Test Class                         | Features Covered                                                                                                                                              |
-|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java21/VirtualThreadsTest`        | [`Thread.ofVirtual().start()`][Thread], `Thread.ofVirtual().factory()`, [`Executors.newVirtualThreadPerTaskExecutor()`][Executors], `Thread.isVirtual()`      |
-| `java21/SequencedCollectionsTest`  | [`SequencedCollection.getFirst/getLast`][SequencedCollection], `addFirst/addLast`, `reversed()`, [`SequencedMap.firstEntry/lastEntry/reversed`][SequencedMap] |
-| `java21/RecordPatternsTest`        | Deconstructing records in `instanceof`, nested record patterns, record patterns in switch                                                                     |
-| `java21/PatternMatchingSwitchTest` | Type patterns in switch, guarded patterns (`when`), `null` in switch, exhaustiveness with sealed types                                                        |
-
-**Key concepts:**
-
-<ul>
-
-- Virtual threads are **lightweight JVM-managed threads** (not OS threads); you can create millions; blocking I/O automatically unmounts without pinning a platform thread
-- Sequenced collections add a stable notion of first/last element to [`List`][List], [`Deque`][Deque], [`LinkedHashSet`][LinkedHashSet], [`LinkedHashMap`][LinkedHashMap] etc.
-- Record patterns allow destructuring in one step: `if (obj instanceof Point(int x, int y))` extracts both components
-
-</ul>
-
----
-
-### <span style="color:hsl(20,80%,58%)">Java 22 (March 2024) — Unnamed Variables & Foreign Functions</span>
-
-| Test Class                    | Features Covered                                                         |
-|-------------------------------|--------------------------------------------------------------------------|
-| `java22/UnnamedVariablesTest` | `_` in catch, enhanced-for, try-with-resources, lambda, pattern matching |
-
-**Key concepts:**
-
-<ul>
-
-- `_` signals intentional non-use of a variable — the compiler enforces it cannot be read; improves clarity and eliminates "unused variable" warnings
-
-</ul>
-
----
-
-### <span style="color:hsl(80,80%,50%)">Java 23 (September 2024) — Scoped Values & Structured Concurrency</span>
-
-| Test Class                         | Features Covered                                                                                                                                                                                                  |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java23/ScopedValuesTest`          | [`ScopedValue.newInstance()`][ScopedValue], `ScopedValue.where(...).run(...)`, nested scopes, inheritance by structured-concurrency subtasks                                                                      |
-| `java23/StructuredConcurrencyTest` | [`StructuredTaskScope.open(Joiner)`][StructuredTaskScope] with `allSuccessfulOrThrow`, `anySuccessfulOrThrow`, `awaitAllSuccessfulOrThrow`, `allUntil`; `fork`, `join`, `ExecutionException` (JDK 27 preview API) |
-
-**Key concepts:**
-
-<ul>
-
-- `ScopedValue` is the modern, safe replacement for [`ThreadLocal`][ThreadLocal]: values are bound for a specific scope and are automatically unbound; subtasks forked in a `StructuredTaskScope` inherit them (plain child threads and executor tasks do not); no memory leak risk
-- `StructuredTaskScope` ensures all forked subtasks complete (or are cancelled) before the scope closes — structured concurrency makes concurrent code read like sequential code
-
-</ul>
-
----
-
-### <span style="color:hsl(300,70%,60%)">Java 24 (March 2025) — Stream Gatherers Standard</span>
-
-| Test Class                   | Features Covered                                                                                                                                            |
-|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java24/StreamGatherersTest` | [`Stream.gather()`][Stream], built-in [`Gatherers.windowFixed`][Gatherers], `windowSliding`, `scan`, `fold`, `mapConcurrent`; custom [`Gatherer`][Gatherer] |
-
-**Key concepts:**
-
-<ul>
-
-- Stream gatherers are a flexible intermediate operation beyond what `filter`/`map`/`flatMap` support: sliding windows, running totals, stateful transformations
-- `Gatherer` has four parts: initializer (state), integrator (process element), combiner (parallel merge), finisher (emit remaining)
-
-</ul>
-
----
-
-### <span style="color:hsl(165,80%,45%)">Java 25 (September 2025, LTS) — Stable Values & Finalized APIs</span>
-
-| Test Class                  | Features Covered                                                                                                                                                       |
-|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `java25/Java25FeaturesTest` | Primitive types in patterns (`instanceof int i`, `switch` on primitive wrappers with type pattern), structured concurrency (still preview) and finalized scoped values |
-
-**Key concepts:**
-
-<ul>
-
-- Primitive type patterns allow matching and binding on unboxed primitives — no NullPointerException risk since primitives cannot be null
-- Java 25 is an LTS release: virtual threads, records, sealed classes, pattern matching, text blocks and scoped values are production-stable. Structured concurrency and primitive patterns are still preview features (they need `--enable-preview`, even on JDK 27)
-
-</ul>
-
----
-
-### <span style="color:hsl(45,80%,50%)">Java 26 (March 2026) — Module Imports & Further Refinements</span>
-
-| Test Class                  | Features Covered                                                                                        |
-|-----------------------------|---------------------------------------------------------------------------------------------------------|
-| `java26/Java26FeaturesTest` | Module import declarations (`import module java.base`), flexible constructor bodies, latest refinements |
-
-**Key concepts:**
-
-<ul>
-
-- Module imports (`import module M`) bulk-import all exported packages of a module — useful for learning/scripting scenarios
-- Flexible constructor bodies allow statements before `super()`/`this()` calls as long as they don't reference the instance being initialized
-- Both features were already standard in Java 25, and Java 26 left them unchanged. What Java 26 itself added is in the version table below
-
-</ul>
-
----
+| Topic | Solutions |
+|-------|-----------|
+| **Strings and arrays** | [Q1 Unique characters](cracking-coding-interview/src/main/java/com/org/interview/Q1_UniqueCharacters.java) ✅, [Q2 Reverse string](cracking-coding-interview/src/main/java/com/org/interview/Q2_ReverseString.java), [Q3 Remove duplicates](cracking-coding-interview/src/main/java/com/org/interview/Q3_RemoveDuplicates.java), [Q4 Anagram](cracking-coding-interview/src/main/java/com/org/interview/Q4_Anagram.java) ✅, [Q5 Replace spaces](cracking-coding-interview/src/main/java/com/org/interview/Q5_ReplaceSpaces.java), [Q6 Rotate matrix](cracking-coding-interview/src/main/java/com/org/interview/Q6_RotateMatrix.java) ✅, [Q7 Zero matrix](cracking-coding-interview/src/main/java/com/org/interview/Q7_ZeroMatrix.java), [Q8 String rotation](cracking-coding-interview/src/main/java/com/org/interview/Q8_StringRotation.java) ✅ |
+| **Linked lists** | [Q9 Remove duplicates](cracking-coding-interview/src/main/java/com/org/interview/Q9_RemoveDuplicates.java) ✅, [Q10 Nth to last](cracking-coding-interview/src/main/java/com/org/interview/Q10_NthToLast.java) ✅, [Q11 Delete middle node](cracking-coding-interview/src/main/java/com/org/interview/Q11_DeleteMiddleNode.java), [Q12 Add numbers](cracking-coding-interview/src/main/java/com/org/interview/Q12_AddNumbers.java), [Q13 Circular linked list](cracking-coding-interview/src/main/java/com/org/interview/Q13_CircularLinkedList.java) |
+| **Stacks and queues** | [Q14 Three stacks](cracking-coding-interview/src/main/java/com/org/interview/Q14_ThreeStacks.java) ✅, [Q15 Stack with min](cracking-coding-interview/src/main/java/com/org/interview/Q15_StackWithMin.java), [Q16 Set of stacks](cracking-coding-interview/src/main/java/com/org/interview/Q16_SetOfStacks.java) ✅, [Q17 Towers of Hanoi](cracking-coding-interview/src/main/java/com/org/interview/Q17_TowersOfHanoi.java) ✅, [Q18 Queue with stacks](cracking-coding-interview/src/main/java/com/org/interview/Q18_QueueWithStacks.java) ✅, [Q19 Sort stack](cracking-coding-interview/src/main/java/com/org/interview/Q19_SortStack.java) ✅ |
+| **Trees and graphs** | [Q20 Check balanced](cracking-coding-interview/src/main/java/com/org/interview/Q20_CheckBalanced.java), [Q21 Route between nodes](cracking-coding-interview/src/main/java/com/org/interview/Q21_RouteBetweenNodes.java), [Q22 Minimal tree](cracking-coding-interview/src/main/java/com/org/interview/Q22_MinimalTree.java), [Q23 List of depths](cracking-coding-interview/src/main/java/com/org/interview/Q23_ListOfDepths.java) ✅, [Q24 Inorder successor](cracking-coding-interview/src/main/java/com/org/interview/Q24_InorderSuccessor.java) ✅, [Q25 First common ancestor](cracking-coding-interview/src/main/java/com/org/interview/Q25_FirstCommonAncestor.java), [Q26 Check subtree](cracking-coding-interview/src/main/java/com/org/interview/Q26_CheckSubtree.java), [Q27 Paths with sum](cracking-coding-interview/src/main/java/com/org/interview/Q27_PathsWithSum.java) |
+| **Bits** | [Q28 Insertion](cracking-coding-interview/src/main/java/com/org/interview/Q28_Insertion.java) ✅, [Q29 Binary to string](cracking-coding-interview/src/main/java/com/org/interview/Q29_BinaryToString.java) ✅, [Q30 Next number](cracking-coding-interview/src/main/java/com/org/interview/Q30_NextNumber.java) ✅, [Q31 Bits to convert](cracking-coding-interview/src/main/java/com/org/interview/Q31_BitsToConvert.java) ✅, [Q32 Pairwise swap](cracking-coding-interview/src/main/java/com/org/interview/Q32_PairwiseSwap.java), [Q33 Missing number](cracking-coding-interview/src/main/java/com/org/interview/Q33_MissingNumber.java) |
+| **Recursion and dynamic programming** | [Q34 Fibonacci](cracking-coding-interview/src/main/java/com/org/interview/Q34_Fibonacci.java) ✅, [Q35 Robot paths](cracking-coding-interview/src/main/java/com/org/interview/Q35_RobotPaths.java) ✅, [Q36 Subsets](cracking-coding-interview/src/main/java/com/org/interview/Q36_Subsets.java), [Q37 Permutations](cracking-coding-interview/src/main/java/com/org/interview/Q37_Permutations.java), [Q38 Parentheses](cracking-coding-interview/src/main/java/com/org/interview/Q38_Parentheses.java), [Q39 Paint fill](cracking-coding-interview/src/main/java/com/org/interview/Q39_PaintFill.java), [Q40 Coin change](cracking-coding-interview/src/main/java/com/org/interview/Q40_CoinChange.java) ✅, [Q41 Eight queens](cracking-coding-interview/src/main/java/com/org/interview/Q41_EightQueens.java) |
+| **Sorting and searching** | [Q42 Merge sorted](cracking-coding-interview/src/main/java/com/org/interview/Q42_MergeSorted.java), [Q43 Anagram sort](cracking-coding-interview/src/main/java/com/org/interview/Q43_AnagramSort.java), [Q44 Rotated array search](cracking-coding-interview/src/main/java/com/org/interview/Q44_RotatedArraySearch.java), [Q45 Sparse search](cracking-coding-interview/src/main/java/com/org/interview/Q45_SparseSearch.java), [Q46 Sorted matrix search](cracking-coding-interview/src/main/java/com/org/interview/Q46_SortedMatrixSearch.java), [Q47 Circus tower](cracking-coding-interview/src/main/java/com/org/interview/Q47_CircusTower.java) |
 
 <a id="java-version-quick-reference"></a>
-## <span style="color:hsl(192,80%,58%)">4. 📚 <a name="h-04-java-version-quick-reference"><img src="images/icons/heading/README/04-java-version-quick-reference.svg" height="36" align="middle" alt="Java Version Quick Reference"></a></span>
+## <span style="color:hsl(192,80%,58%)">8. 📚 <a name="h-08-java-version-quick-reference"><img src="images/icons/heading/README/08-java-version-quick-reference.svg" height="36" align="middle" alt="Java Version Quick Reference"></a></span>
 
-| Version     | Release  | Type    | Key Features                                                                                                                                                    |
-|-------------|----------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Java 8**  | Mar 2014 | LTS     | Lambdas, streams, Optional, default methods, date/time API, CompletableFuture                                                                                   |
-| **Java 9**  | Sep 2017 |         | Modules (JPMS), collection factory methods, Stream enhancements, private interface methods                                                                      |
-| **Java 10** | Mar 2018 |         | `var` (local variable type inference), `copyOf`, `toUnmodifiableList/Set/Map`                                                                                   |
-| **Java 11** | Sep 2018 | **LTS** | String methods (`strip`, `isBlank`, `lines`, `repeat`), [`Files.readString/writeString`][Files], [`Predicate.not`][Predicate], HTTP Client                      |
-| **Java 12** | Mar 2019 |         | [`Collectors.teeing`][Collectors], [`String.indent/transform`][String], `Files.mismatch`, switch expressions (preview)                                          |
-| **Java 13** | Sep 2019 |         | Text blocks (preview), switch expressions (preview 2)                                                                                                           |
-| **Java 14** | Mar 2020 |         | Switch expressions (standard), `instanceof` pattern matching (preview), Records (preview), `String.formatted`                                                   |
-| **Java 15** | Sep 2020 |         | Text blocks (standard), Sealed classes (preview), `String.stripIndent/translateEscapes`                                                                         |
-| **Java 16** | Mar 2021 |         | Records (standard), `instanceof` pattern matching (standard), [`Stream.toList()`][Stream], `Stream.mapMulti()`                                                  |
-| **Java 17** | Sep 2021 | **LTS** | Sealed classes (standard), Pattern matching for switch (preview), Enhanced Random generators                                                                    |
-| **Java 18** | Mar 2022 |         | UTF-8 by default, Simple web server (`jwebserver`), Code snippets in Javadoc                                                                                    |
-| **Java 19** | Sep 2022 |         | Virtual threads (preview), Structured concurrency (incubator), Record patterns (preview)                                                                        |
-| **Java 20** | Mar 2023 |         | Scoped values (incubator), Virtual threads (preview 2), Record patterns (preview 2)                                                                             |
-| **Java 21** | Sep 2023 | **LTS** | Virtual threads (standard), Sequenced collections, Record patterns (standard), Pattern matching switch (standard)                                               |
-| **Java 22** | Mar 2024 |         | Unnamed variables `_` (standard), Stream gatherers (preview), Foreign Function & Memory API (standard)                                                          |
-| **Java 23** | Sep 2024 |         | Structured concurrency (preview), Scoped values (preview), Primitive types in patterns (preview), Markdown Javadoc                                              |
-| **Java 24** | Mar 2025 |         | Stream gatherers (standard), Class-File API (standard), Scoped values & Structured concurrency (preview 4)                                                      |
-| **Java 25** | Sep 2025 | **LTS** | Scoped values, Module import declarations, Flexible constructor bodies (standard); Structured concurrency, Primitive types in patterns, Stable values (preview) |
-| **Java 26** | Mar 2026 |         | HTTP/3 in the HTTP client (standard); Lazy constants (preview, formerly Stable values); Structured concurrency and Primitive types in patterns still preview    |
+As of 2026. *Incubator* and *preview* features need a flag to use; everything else is final.
 
----
+| Version | Release | Main features |
+|---------|---------|---------------|
+| **Java 8** (LTS) | Mar 2014 | Lambdas, streams, `Optional`, default methods, date/time API, `CompletableFuture` |
+| **Java 9** | Sep 2017 | Modules (JPMS), collection factory methods, more stream methods, private interface methods |
+| **Java 10** | Mar 2018 | `var`, `copyOf`, `toUnmodifiableList/Set/Map` |
+| **Java 11** (LTS) | Sep 2018 | `strip`, `isBlank`, `lines`, `repeat`, `Files.readString/writeString`, `Predicate.not`, HTTP client |
+| **Java 12** | Mar 2019 | `Collectors.teeing`, `String.indent/transform`, `Files.mismatch`. Preview: switch expressions |
+| **Java 13** | Sep 2019 | Preview: text blocks, switch expressions |
+| **Java 14** | Mar 2020 | Switch expressions, helpful `NullPointerException` messages. Preview: `instanceof` patterns, records, text blocks |
+| **Java 15** | Sep 2020 | Text blocks, `String.formatted/stripIndent/translateEscapes`. Preview: sealed classes |
+| **Java 16** | Mar 2021 | Records, `instanceof` patterns, `Stream.toList`, `Stream.mapMulti` |
+| **Java 17** (LTS) | Sep 2021 | Sealed classes, new random number generators. Preview: patterns in `switch` |
+| **Java 18** | Mar 2022 | UTF-8 by default, simple web server (`jwebserver`), code snippets in Javadoc |
+| **Java 19** | Sep 2022 | Preview: virtual threads, record patterns. Incubator: structured concurrency |
+| **Java 20** | Mar 2023 | Preview: virtual threads, record patterns. Incubator: scoped values, structured concurrency |
+| **Java 21** (LTS) | Sep 2023 | Virtual threads, sequenced collections, record patterns, patterns in `switch`, `Math.clamp`. Preview: scoped values, structured concurrency |
+| **Java 22** | Mar 2024 | Unnamed variables `_`, foreign function and memory API. Preview: stream gatherers |
+| **Java 23** | Sep 2024 | Markdown in Javadoc. Preview: primitive types in patterns, module imports |
+| **Java 24** | Mar 2025 | Stream gatherers, class-file API, no pinning in `synchronized` |
+| **Java 25** (LTS) | Sep 2025 | Scoped values, module imports, statements before `super()`. Preview: stable values |
+| **Java 26** | Mar 2026 | HTTP/3 in the HTTP client, `UUID.ofEpochMillis`. Preview: lazy constants, the new name for stable values |
+| **Java 27** | Sep 2026 | Compact object headers on by default, `String.encodedLength`. Still in preview: structured concurrency, primitive types in patterns, lazy constants |
 
 <a id="design-decisions"></a>
-## <span style="color:hsl(329,80%,58%)">5. 🏗️ <a name="h-05-design-decisions"><img src="images/icons/heading/README/05-design-decisions.svg" height="36" align="middle" alt="Design Decisions"></a></span>
+## <span style="color:hsl(329,80%,58%)">9. 🧭 <a name="h-09-design-decisions"><img src="images/icons/heading/README/09-design-decisions.svg" height="36" align="middle" alt="Design Decisions"></a></span>
 
-<ul>
-
-- **Tests as documentation**: every concept lives in a [`@Test`][Test] method whose name, and in most classes a [`@DisplayName`][DisplayName], states the rule being demonstrated
-- **Assertions over println**: every test asserts a concrete outcome — the test suite is the specification
-- **Nested types**: Records, sealed classes, and helper interfaces are defined as `static` nested types inside test classes to keep related code co-located
-- **No mocks**: tests use real JDK APIs; for I/O tests, JUnit's [`@TempDir`][TempDir] provides isolated temporary directories
-- **Preview features**: the project compiles with `--enable-preview` to cover features in their preview phase alongside finalized ones
-
-</ul>
+- **Tests are the specification.** The name of a test, and in most classes its [`@DisplayName`][DisplayName], states the rule. The assertion proves it.
+- **Wrong ways are labelled.** Some examples fail or lose data on purpose. They say so in a comment next to the line, and show the right way too.
+- **Helper types live in the test.** Records, sealed types and small interfaces are nested in the class that uses them, so one file tells the whole story.
+- **No mocks.** Tests call the real JDK. File tests use JUnit's [`@TempDir`][TempDir].
 
 <!-- Library classes mentioned above, linked to their source at the versions this project builds with. -->
 
-[AtomicInteger]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/atomic/AtomicInteger.java
-[BiConsumer]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/BiConsumer.java
-[BiFunction]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/BiFunction.java
-[BinaryOperator]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/BinaryOperator.java
-[BiPredicate]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/BiPredicate.java
 [Character]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Character.java
 [Collection]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Collection.java
 [Collectors]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/Collectors.java
-[ConcurrentHashMap]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java
-[Consumer]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/Consumer.java
-[CountDownLatch]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/CountDownLatch.java
-[Date]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Date.java
-[Date (java.sql)]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.sql/share/classes/java/sql/Date.java
-[Deque]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Deque.java
 [DisplayName]: https://github.com/junit-team/junit-framework/blob/r6.1.3/junit-jupiter-api/src/main/java/org/junit/jupiter/api/DisplayName.java
-[DoubleStream]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/DoubleStream.java
 [Executors]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/Executors.java
 [Files]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/nio/file/Files.java
-[Function]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/Function.java
-[Future]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/Future.java
 [Gatherer]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/Gatherer.java
 [Gatherers]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/Gatherers.java
-[IntStream]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/IntStream.java
-[LinkedHashMap]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/LinkedHashMap.java
-[LinkedHashSet]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/LinkedHashSet.java
 [List]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/List.java
-[LocalDate]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/time/LocalDate.java
-[LocalDateTime]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/time/LocalDateTime.java
-[LocalTime]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/time/LocalTime.java
-[LongAccumulator]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/atomic/LongAccumulator.java
-[LongAdder]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/atomic/LongAdder.java
-[LongStream]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/LongStream.java
 [Map]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Map.java
 [Math]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Math.java
 [Optional]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Optional.java
 [Path]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/nio/file/Path.java
-[Pattern]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/regex/Pattern.java
 [Predicate]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/Predicate.java
-[Random]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Random.java
 [RandomGenerator]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/random/RandomGenerator.java
 [RandomGeneratorFactory]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/random/RandomGeneratorFactory.java
-[ReadWriteLock]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/locks/ReadWriteLock.java
-[ReentrantLock]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/locks/ReentrantLock.java
-[Repeatable]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/annotation/Repeatable.java
-[Retention]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/annotation/Retention.java
-[Runnable]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Runnable.java
-[ScheduledExecutorService]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/ScheduledExecutorService.java
 [ScopedValue]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/ScopedValue.java
-[SecureRandom]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/security/SecureRandom.java
-[Semaphore]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/Semaphore.java
 [SequencedCollection]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/SequencedCollection.java
 [SequencedMap]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/SequencedMap.java
 [Set]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/Set.java
-[StampedLock]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/locks/StampedLock.java
 [Stream]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/stream/Stream.java
 [String]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/String.java
 [StructuredTaskScope]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/StructuredTaskScope.java
-[Supplier]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/Supplier.java
-[System]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/System.java
 [TempDir]: https://github.com/junit-team/junit-framework/blob/r6.1.3/junit-jupiter-api/src/main/java/org/junit/jupiter/api/io/TempDir.java
-[TemporalAdjusters]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/time/temporal/TemporalAdjusters.java
-[Test]: https://github.com/junit-team/junit-framework/blob/r6.1.3/junit-jupiter-api/src/main/java/org/junit/jupiter/api/Test.java
 [Thread]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/Thread.java
 [ThreadLocal]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/lang/ThreadLocal.java
-[ThreadLocalRandom]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/ThreadLocalRandom.java
-[TimeoutException]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/concurrent/TimeoutException.java
-[UnaryOperator]: https://github.com/openjdk/jdk/blob/jdk-27-ga/src/java.base/share/classes/java/util/function/UnaryOperator.java

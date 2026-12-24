@@ -19,17 +19,6 @@ class RecursionTest {
     class LinearRecursion {
 
         @Test
-        @DisplayName("Fibonacci (naive)  →  O(2^n)  (exponential — shown for contrast)")
-        void fibNaive() {
-            assertEquals(55, fibNaive(10));
-        }
-
-        private int fibNaive(int n) {
-            if (n <= 1) return n;
-            return fibNaive(n - 1) + fibNaive(n - 2);  // O(2^n)
-        }
-
-        @Test
         @DisplayName("Factorial  →  O(n) time, O(n) call stack space")
         void factorial() {
             assertEquals(120, factorial(5));
@@ -54,7 +43,7 @@ class RecursionTest {
         }
 
         @Test
-        @DisplayName("Reverse string recursively  →  O(n)")
+        @DisplayName("Reverse string recursively  →  O(n) calls, but O(n²) time: each substring copies the rest")
         void reverseString() {
             assertEquals("olleh", reverse("hello"));
         }
@@ -91,6 +80,12 @@ class RecursionTest {
             while (i <= mid - lo) a[k++] = tmp[i++];
             while (j <= hi - lo)  a[k++] = tmp[j++];
         }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    @Nested
+    @DisplayName("O(log n) — Halving recursion: one call on half the input")
+    class HalvingRecursion {
 
         @Test
         @DisplayName("Binary search recursive  →  T(n) = T(n/2) + O(1)  →  O(log n)")
@@ -128,7 +123,18 @@ class RecursionTest {
     class ExponentialRecursion {
 
         @Test
-        @DisplayName("All subsets of array  →  O(2^n) time and space")
+        @DisplayName("Fibonacci (naive)  →  O(2^n)")
+        void fibNaive() {
+            assertEquals(55, fibNaive(10));
+        }
+
+        private int fibNaive(int n) {
+            if (n <= 1) return n;
+            return fibNaive(n - 1) + fibNaive(n - 2);  // O(2^n)
+        }
+
+        @Test
+        @DisplayName("All subsets of array  →  2^n subsets, O(n * 2^n) time and space to copy them")
         void allSubsets() {
             List<List<Integer>> result = new ArrayList<>();
             generateSubsets(new int[]{1, 2, 3}, 0, new ArrayList<>(), result);

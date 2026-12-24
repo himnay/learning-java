@@ -1,4 +1,3 @@
-// FILE 12: src/test/java/com/org/java21/PatternMatchingSwitchTest.java
 package com.org.java21;
 
 import org.junit.jupiter.api.DisplayName;

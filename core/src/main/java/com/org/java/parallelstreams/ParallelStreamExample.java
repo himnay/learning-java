@@ -1,52 +1,47 @@
 package com.org.java.parallelstreams;
 
-import java.util.function.Supplier;
-import java.util.stream.IntStream;
+import java.util.function.LongSupplier;
+import java.util.stream.LongStream;
 
 public class ParallelStreamExample {
 
-    /** Checks performance result. */
-    public static long checkPerformanceResult(Supplier<Integer> sum , int numberOfTimes){
+    /** Runs the sum numberOfTimes times and returns the elapsed milliseconds. */
+    public static long checkPerformanceResult(LongSupplier sum, int numberOfTimes){
 
         long start = System.currentTimeMillis();
         for(int i=0;i<numberOfTimes;i++){
-            sum.get();
+            sum.getAsLong();
         }
 
         long end = System.currentTimeMillis();
         return end-start;
     }
 
-    /** Returns the sum_sequential_stream. */
-    public static int sum_sequential_stream(){
+    /** The sum is 500000500000, which does not fit in an int, so this uses LongStream. */
+    public static long sum_sequential_stream(){
 
-        int total = IntStream.rangeClosed(1,1000000)
+        return LongStream.rangeClosed(1,1000000)
                 .sum();
-        return total;
-
     }
 
-    /** Returns the sum_parallel_stream. */
-    public static int sum_parallel_stream(){
+    public static long sum_parallel_stream(){
 
-        int total = IntStream.rangeClosed(1,1000000)
-                  .parallel() // splits the data in to multiple parts //775057
-                    .sum();//performs the sum of the individual parts and consolidate the result.
-        return total;
+        return LongStream.rangeClosed(1,1000000)
+                .parallel() // splits the data into multiple parts
+                .sum(); // sums each part, then adds the partial sums
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
-        System.out.println(Runtime.getRuntime().availableProcessors());
+        System.out.println("processors : " + Runtime.getRuntime().availableProcessors());
+        System.out.println("sequential sum : " + sum_sequential_stream());
+        System.out.println("parallel sum : " + sum_parallel_stream());
 
+        // Rough timing only: no JVM warm-up. On small, cheap work the parallel version can easily be slower.
         long sequentialDuration = checkPerformanceResult(ParallelStreamExample::sum_sequential_stream,20);
-        System.out.println("sequentialDuration in MilliSeconds: " + sequentialDuration);
-        //System.out.println("sequentialDuration in MilliSecs : " + TimeUnit.NANOSECONDS.toMillis(sequentialDuration));
-        long parallelDuration =checkPerformanceResult(ParallelStreamExample::sum_parallel_stream,20);
+        System.out.println("sequentialDuration in milliseconds : " + sequentialDuration);
 
-        System.out.println("parallelDuration in MilliSeconds: " + parallelDuration);
-      //  System.out.println("parallelDuration in MilliSecs : " + TimeUnit.NANOSECONDS.toMillis(parallelDuration));
-
+        long parallelDuration = checkPerformanceResult(ParallelStreamExample::sum_parallel_stream,20);
+        System.out.println("parallelDuration in milliseconds : " + parallelDuration);
     }
 }

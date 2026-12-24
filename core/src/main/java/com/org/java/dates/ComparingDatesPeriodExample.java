@@ -5,7 +5,6 @@ import java.time.Period;
 
 public class ComparingDatesPeriodExample {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         LocalDate  localDate = LocalDate.of(2018,01,01);
@@ -15,17 +14,15 @@ public class ComparingDatesPeriodExample {
          * until - Period
          */
         Period period = localDate.until(localDate1);
-        System.out.println("getDays : " + period.getDays()); // results in 30 days performs (31-1)
-        System.out.println("getMonths : " + period.getMonths()); // results in 0 days (12-01)
+        System.out.println("getDays : " + period.getDays()); // 30, the days left over after the 11 whole months
+        System.out.println("getMonths : " + period.getMonths()); // 11, from 1 January to 1 December
 
         Period period1 = Period.ofDays(10);
         System.out.println("getDays : " + period1.getDays());
         Period period2 = Period.ofYears(20);
         System.out.println("getYears : " + period2.getYears());
         System.out.println("toTotalMonths : " + period2.toTotalMonths());
-        System.out.println("getDays : " + period2.getDays());
-
-
+        System.out.println("getDays : " + period2.getDays()); // 0: a Period keeps years, months and days apart
 
         Period period3 = Period.between(localDate, localDate1);
         System.out.println("getDays : " +period3.getDays());

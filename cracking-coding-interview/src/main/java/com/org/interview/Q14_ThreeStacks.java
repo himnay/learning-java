@@ -34,7 +34,9 @@ public class Q14_ThreeStacks {
         }
     }
 
-    // Approach 2: Flexible space - nodes with back-pointer index
+    // Approach 2: Flexible space - each entry remembers the index of the one below it, so the three
+    // stacks can grow through each other. Simplification: slots of popped entries are not reused,
+    // so the array is full after totalSize pushes. Reusing them would need a list of free slots.
     static class ThreeStacksFlexible {
         private static class Entry {
             int val, prevIdx;
@@ -52,18 +54,22 @@ public class Q14_ThreeStacks {
         }
 
         void push(int stackNum, int val) {
+            if (cur == buf.length) throw new IllegalStateException("no space left");
             buf[cur] = new Entry(val, top[stackNum]);
             top[stackNum] = cur++;
         }
 
-        void pop(int stackNum) { top[stackNum] = buf[top[stackNum]].prevIdx; }
+        void pop(int stackNum) { requireNonEmpty(stackNum); top[stackNum] = buf[top[stackNum]].prevIdx; }
 
-        int peek(int stackNum) { return buf[top[stackNum]].val; }
+        int peek(int stackNum) { requireNonEmpty(stackNum); return buf[top[stackNum]].val; }
 
         boolean isEmpty(int stackNum) { return top[stackNum] == -1; }
+
+        private void requireNonEmpty(int stackNum) {
+            if (isEmpty(stackNum)) throw new IllegalStateException("stack " + stackNum + " is empty");
+        }
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         ThreeStacksFlexible mystack = new ThreeStacksFlexible(900);
         for (int i = 0; i < 10; i++) mystack.push(0, i);

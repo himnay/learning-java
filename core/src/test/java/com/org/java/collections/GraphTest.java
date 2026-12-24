@@ -38,8 +38,7 @@ class GraphTest {
                     if (!visited[nb]) { visited[nb] = true; queue.offer(nb); }
                 }
             }
-            assertEquals(6, order.size());
-            assertEquals(0, order.get(0));
+            assertEquals(List.of(0, 1, 2, 3, 4, 5), order); // level by level
         }
 
         @Test
@@ -56,7 +55,7 @@ class GraphTest {
                 visited[node] = true; order.add(node);
                 for (int nb : adj.get(node)) if (!visited[nb]) stack.push(nb);
             }
-            assertEquals(5, order.size());
+            assertEquals(List.of(0, 2, 4, 1, 3), order); // the stack takes the last pushed neighbour first
         }
 
         @Test
@@ -143,6 +142,9 @@ class GraphTest {
                 for (int nb : adj.get(node)) if (--inDegree[nb] == 0) queue.offer(nb);
             }
             assertEquals(n, order.size()); // all nodes processed = no cycle
+            for (int[] e : edges) {
+                assertTrue(order.indexOf(e[0]) < order.indexOf(e[1]), e[0] + " must come before " + e[1]);
+            }
         }
 
         @Test

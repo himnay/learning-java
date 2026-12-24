@@ -2,6 +2,7 @@ package com.org.java.concurrent;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.*;
@@ -87,23 +88,25 @@ class LockTest {
     }
 
     @Test
-    void stampedLock_write_thenRead() {
+    void stampedLock_readerWaitsForTheWriter() throws Exception {
         StampedLock lock = new StampedLock();
         Map<String, String> map = new HashMap<>();
-        ExecutorService executor = Executors.newFixedThreadPool(2);
+        ExecutorService executor = Executors.newSingleThreadExecutor();
 
-        executor.submit(() -> {
-            long stamp = lock.writeLock();
-            try { map.put("foo", "bar"); } finally { lock.unlockWrite(stamp); }
-        });
+        Future<String> reader;
+        long writeStamp = lock.writeLock();
+        try {
+            reader = executor.submit(() -> {
+                long stamp = lock.readLock(); // blocks while the write lock is held
+                try { return map.get("foo"); } finally { lock.unlockRead(stamp); }
+            });
+            map.put("foo", "bar");
+        } finally {
+            lock.unlockWrite(writeStamp);
+        }
 
-        executor.submit(() -> {
-            long stamp = lock.readLock();
-            try { assertNotNull(map); } finally { lock.unlockRead(stamp); }
-        });
-
+        assertEquals("bar", reader.get(5, TimeUnit.SECONDS)); // the reader can only see the finished write
         ConcurrentUtils.stop(executor);
-        assertEquals("bar", map.get("foo"));
     }
 
     @Test
@@ -117,23 +120,54 @@ class LockTest {
         assertFalse(lock.validate(stamp));     // a write happened: re-read under a real read lock
     }
 
-    @Test
-    void stampedLock_tryConvertToWrite_updatesValue() {
-        StampedLock lock = new StampedLock();
-        int[] count = {0};
-
+    /**
+     * Sets count to 23 if it is still 0: reads under a read lock, then upgrades to a write lock.
+     * The upgrade fails (returns 0) when another thread also holds a read lock. StampedLock is not
+     * reentrant, so our own read lock must be released first: calling writeLock() while still holding
+     * it waits for ourselves, forever. After the gap another thread may have written, so check again.
+     */
+    private static void setIfZero(StampedLock lock, int[] count) {
         long stamp = lock.readLock();
         try {
-            if (count[0] == 0) {
-                stamp = lock.tryConvertToWriteLock(stamp);
-                if (stamp == 0L) {
+            while (count[0] == 0) {
+                long writeStamp = lock.tryConvertToWriteLock(stamp);
+                if (writeStamp != 0L) {
+                    stamp = writeStamp;
+                    count[0] = 23;
+                } else {
+                    lock.unlockRead(stamp);
                     stamp = lock.writeLock();
                 }
-                count[0] = 23;
             }
         } finally {
             lock.unlock(stamp);
         }
+    }
+
+    @Test
+    void stampedLock_tryConvertToWrite_updatesValue() {
+        StampedLock lock = new StampedLock();
+        int[] count = {0};
+        setIfZero(lock, count); // no other reader, so the upgrade works at once
+        assertEquals(23, count[0]);
+        assertFalse(lock.isReadLocked() || lock.isWriteLocked());
+    }
+
+    @Test
+    void stampedLock_tryConvertToWrite_waitsForAnotherReaderWithoutDeadlock() throws Exception {
+        StampedLock lock = new StampedLock();
+        int[] count = {0};
+
+        long otherReader = lock.readLock(); // makes the upgrade fail
+        Thread updater = Thread.ofPlatform().daemon().start(() -> setIfZero(lock, count));
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (updater.getState() != Thread.State.WAITING && System.nanoTime() < deadline) {
+            Thread.sleep(1); // until the updater is parked in writeLock()
+        }
+        assertEquals(Thread.State.WAITING, updater.getState());
+        lock.unlockRead(otherReader);
+
+        assertTrue(updater.join(Duration.ofSeconds(5)), "updater is stuck waiting for its own read lock");
         assertEquals(23, count[0]);
     }
 }

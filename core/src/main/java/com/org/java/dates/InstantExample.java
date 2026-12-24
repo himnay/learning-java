@@ -4,28 +4,21 @@ import java.time.*;
 
 public class InstantExample {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
-        Instant instant = Instant.now(); // Represents the date and time in unix timestamp in a machine readable format.
+        Instant instant = Instant.now(); // a point on the UTC time line, meant for machines
         System.out.println(instant);
 
-        // Interface1 day has 86400 seconds.
-        // What is EPOCH ? -> equal to Jan. 1st 1970
-        System.out.println("getEpochSecond  : " +instant.getEpochSecond()); //Jan. 1st 1970 -> 0 seconds
-        //it does not support any of the methods which represents the time in human readable format.
+        // The epoch is 1970-01-01T00:00:00Z. One day has 86400 seconds.
+        System.out.println("getEpochSecond  : " +instant.getEpochSecond()); // seconds since the epoch
+        // Instant has no getYear() or getMonth(): convert it with atZone(...) first.
 
         Instant instant1  =Instant.ofEpochMilli(0);
-        System.out.println("instant1 : " + instant1);
+        System.out.println("instant1 : " + instant1); // 1970-01-01T00:00:00Z
 
         Instant instant2 = Instant.now();
 
         Duration duration = Duration.between(instant,instant2);
         System.out.println("getNano : " + duration.getNano());
-
-
-
-
-
     }
 }

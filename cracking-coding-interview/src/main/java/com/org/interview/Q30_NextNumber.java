@@ -4,16 +4,6 @@ package com.org.interview;
 // the same number of 1 bits in their binary representation.
 public class Q30_NextNumber {
 
-    /** Counts ones. */
-    public static int countOnes(int x) {
-        x = (x & 0x55555555) + ((x >> 1) & 0x55555555);
-        x = (x & 0x33333333) + ((x >> 2) & 0x33333333);
-        x = (x & 0x0f0f0f0f) + ((x >> 4) & 0x0f0f0f0f);
-        x = (x & 0x00ff00ff) + ((x >> 8) & 0x00ff00ff);
-        x = (x & 0x0000ffff) + ((x >> 16) & 0x0000ffff);
-        return x;
-    }
-
     // Next larger number with the same number of 1s, or -1 if there is none (n must be positive).
     // Flip the rightmost non-trailing 0 to 1, then pack the 1s to its right as low as possible.
     // c0 = trailing 0s and c1 = the block of 1s just left of them, so p = c0 + c1 is that 0's position.
@@ -52,7 +42,6 @@ public class Q30_NextNumber {
         return n;
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         int a = 948;
         System.out.println("Original:  " + Integer.toBinaryString(a) + " (" + a + ")");

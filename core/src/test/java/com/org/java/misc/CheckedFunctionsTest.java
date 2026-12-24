@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CheckedFunctionsTest {
 
     @Test
-    void function_wrapsCheckedExceptionAsRuntime() {
+    void function_returnsTheResultWhenNothingIsThrown() {
         Function<String, Integer> parseInt = CheckedFunctions.function(Integer::parseInt);
         assertEquals(42, parseInt.apply("42"));
     }

@@ -1,4 +1,3 @@
-// FILE 5: src/test/java/com/org/java16/RecordsTest.java
 package com.org.java16;
 
 import org.junit.jupiter.api.DisplayName;

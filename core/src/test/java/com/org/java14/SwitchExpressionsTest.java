@@ -1,4 +1,3 @@
-// FILE 1: src/test/java/com/org/java14/SwitchExpressionsTest.java
 package com.org.java14;
 
 import org.junit.jupiter.api.DisplayName;

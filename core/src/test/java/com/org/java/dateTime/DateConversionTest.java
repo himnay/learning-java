@@ -2,6 +2,7 @@ package com.org.java.dateTime;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
@@ -12,13 +13,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class DateConversionTest {
 
     @Test
-    void dateToLocalDate_preservesYearMonthDay() {
-        Date date = new Date();
-        LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-        LocalDate today = LocalDate.now();
-        assertEquals(today.getYear(),       localDate.getYear());
-        assertEquals(today.getMonthValue(), localDate.getMonthValue());
-        assertEquals(today.getDayOfMonth(), localDate.getDayOfMonth());
+    void dateToLocalDate_dependsOnTheZone() {
+        // A Date is a moment on the time line. Which calendar day it is depends on the zone.
+        Date date = Date.from(Instant.parse("2020-06-15T23:30:00Z"));
+        assertEquals(LocalDate.of(2020, 6, 15), date.toInstant().atZone(ZoneId.of("UTC")).toLocalDate());
+        assertEquals(LocalDate.of(2020, 6, 16), date.toInstant().atZone(ZoneId.of("Asia/Tokyo")).toLocalDate());
     }
 
     @Test

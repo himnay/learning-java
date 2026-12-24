@@ -8,41 +8,30 @@ import java.util.Optional;
 
 public class OptionalMapFlatMapExample {
 
-    /** Handles optional flat map. */
-    public static void optionalFlatMap(){
-      Optional<Student> studentOptional =  StudentDataBase.getOptionalStudent();
-      if(studentOptional.isPresent()){
-          Optional<Bike> bikeOptional= studentOptional.
-                  flatMap(Student::getBike); //
-          System.out.println("bikeOptional : " + bikeOptional);
-      }
-    }
-
-    /** Handles optional map. */
+    /** getName returns a plain String, so map wraps it: Optional of String. */
     public static void optionalMap(){
-        Optional<Student> studentOptional =  StudentDataBase.getOptionalStudent();
-
-        if(studentOptional.isPresent()){
-            Optional<String> nameOptional= studentOptional.
-                    map(Student::getName); //
-            System.out.println("nameOptional : " + nameOptional);
-        }
+        Optional<String> nameOptional = StudentDataBase.getOptionalStudent()
+                .map(Student::getName);
+        System.out.println("nameOptional : " + nameOptional);
     }
 
-    /** Handles optional filter. */
+    /** getBike already returns an Optional. map would give an Optional of an Optional; flatMap keeps one level. */
+    public static void optionalFlatMap(){
+        Optional<Bike> bikeOptional = StudentDataBase.getOptionalStudent()
+                .flatMap(Student::getBike);
+        System.out.println("bikeOptional : " + bikeOptional);
+    }
+
+    /** filter keeps the value only if it passes the test, otherwise the result is empty. */
     public static void optionalFilter(){
-
-        Optional<Student> studentOptional = StudentDataBase.getOptionalStudent()
-                .filter(student -> student.getGpa()>=4.3);
-
-        studentOptional.ifPresent(student -> System.out.println(student));
-
+        Optional<Student> student = StudentDataBase.getOptionalStudent();
+        System.out.println("gpa >= 3.5 : " + student.filter(s -> s.getGpa()>=3.5).map(Student::getName));
+        System.out.println("gpa >= 4.3 : " + student.filter(s -> s.getGpa()>=4.3).map(Student::getName));
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
-        optionalFlatMap();
         optionalMap();
+        optionalFlatMap();
         optionalFilter();
     }
 }

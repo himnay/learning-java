@@ -14,7 +14,7 @@ import static java.util.stream.Collectors.toSet;
 
 public class StreamsPartitioningExample {
 
-    /** Handles partitioning by_1. */
+    /** One argument: each half is a List. */
     public static void partitioningBy_1(){
 
         Predicate<Student> gpaPredicate = (student) -> student.getGpa()>=3.8;
@@ -27,7 +27,7 @@ public class StreamsPartitioningExample {
 
     }
 
-    /** Handles partitioning by_2. */
+    /** A second collector decides what each half is collected into; here a Set. */
     public static void partitioningBy_2(){
 
         Predicate<Student> gpaPredicate = (student) -> student.getGpa()>=3.8;
@@ -41,20 +41,20 @@ public class StreamsPartitioningExample {
     }
 
 
-    /** Handles partitioning by_3. */
+    /** Each half becomes a map of name to activities. Two students are called Adam, so toMap needs a merge
+     *  function; without one it throws IllegalStateException: Duplicate key Adam. */
     public static void partitioningBy_3(){
 
         Predicate<Student> gpaPredicate = (student) -> student.getGpa()>=3.8;
 
         Map<Boolean,Map<String, List<String>>> studentMap = StudentDataBase.getAllStudents()
                 .stream()
-                .collect(partitioningBy(gpaPredicate,toMap(Student::getName,Student::getActivities)));
+                .collect(partitioningBy(gpaPredicate,toMap(Student::getName,Student::getActivities,(first,second) -> first)));
 
         System.out.println("studentMap : " + studentMap);
 
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         partitioningBy_1();
         partitioningBy_2();

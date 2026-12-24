@@ -10,7 +10,6 @@ public class StreamsFindAnyFirstExample {
     private StreamsFindAnyFirstExample() {
     }
 
-    /** Finds any. */
     private static Optional<Student> findAny(){
 
         return StudentDataBase.getAllStudents().stream()
@@ -18,7 +17,6 @@ public class StreamsFindAnyFirstExample {
                 .findAny();
     }
 
-    /** Finds first. */
     private static Optional<Student> findFirst(){
 
         return StudentDataBase.getAllStudents().stream()
@@ -26,23 +24,22 @@ public class StreamsFindAnyFirstExample {
                 .findFirst();
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         Optional<Student> findAnyStudent = findAny();
         if(findAnyStudent.isPresent()){
-            System.out.println("Student is :" + findAnyStudent.get());
+            System.out.println("findAny :" + findAnyStudent.get());
         }else{
             System.out.println("No Student Found");
         }
 
         Optional<Student> findFirst = findFirst();
         if(findFirst.isPresent()){
-            System.out.println("Student is :" + findFirst.get());
+            System.out.println("findFirst :" + findFirst.get());
         }else{
             System.out.println("No Student Found");
         }
-        //it will make a lot of different during parallel stream
-
+        // On a sequential stream both usually return the same student. On a parallel stream findAny may return
+        // any match, while findFirst must still return the first one in order.
     }
 }

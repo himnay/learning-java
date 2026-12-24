@@ -7,19 +7,16 @@ public class Q35_RobotPaths {
 
     // Count all paths by plain recursion - exponential time, no memoization. The closed form is
     // C(m+n-2, m-1): every path is an arrangement of m-1 moves down and n-1 moves right.
-    /** Counts paths. */
     public static long countPaths(int m, int n) {
         if (m == 1 || n == 1) return 1;
         return countPaths(m - 1, n) + countPaths(m, n - 1);
     }
 
-    // Count paths on grid with obstacles (0=blocked, 1=open)
-    private static int M, N;
-    static boolean[][] grid;          // package-private for the tests
-    private static int[][] path;
-    static int pathLen;
+    static boolean[][] grid;          // true = open, false = blocked
+    static int pathLen;               // number of cells on the path that findPath found
 
-    /** Finds path. */
+    // Finds one path on a grid with obstacles, searching backwards from (m,n) to (1,1).
+    // Exponential in the worst case; remembering dead-end cells would make it O(m*n).
     public static boolean findPath(int m, int n, int[][] route, int len) {
         if (m <= 0 || n <= 0 || !grid[m - 1][n - 1]) return false;
         if (m == 1 && n == 1) {
@@ -35,22 +32,20 @@ public class Q35_RobotPaths {
         return false;
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         System.out.println("Count paths 3x3: " + countPaths(3, 3)); // 6
         System.out.println("Count paths 4x4: " + countPaths(4, 4)); // 20
 
         // Find one path on a 4x4 grid with obstacles
-        M = 4; N = 4;
+        int m = 4, n = 4;
         grid = new boolean[][]{
             {true,  true,  true,  true},
             {true,  false, true,  true},
             {true,  true,  true,  false},
             {true,  true,  true,  true}
         };
-        path = new int[M + N][2];
-        pathLen = 0;
-        boolean found = findPath(M, N, path, 0);
+        int[][] path = new int[m + n][2];
+        boolean found = findPath(m, n, path, 0);
         if (found) {
             System.out.print("Path found: ");
             for (int i = pathLen - 1; i >= 0; i--)

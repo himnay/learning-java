@@ -4,13 +4,12 @@ import java.util.Comparator;
 
 public class ComparatorLambda {
 
-    /** Compares two integers. */
+    /** A method can take the comparison itself as a parameter. */
     public static int compareTwoIntegers(Comparator<Integer> comparator, int a, int b){
 
         return comparator.compare(a,b);
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         /**
@@ -19,35 +18,28 @@ public class ComparatorLambda {
         Comparator<Integer> comparator  = new Comparator<Integer>() {
             @Override
             public int compare(Integer o1, Integer o2) {
-                return o1.compareTo(o2); // 0 -> if both are equal
-                                        // 1 -> if o1 > o2
-                                        //-1 -> if o1<o2
+                return o1.compareTo(o2); // zero if equal, positive if o1 > o2, negative if o1 < o2
             }
         };
 
-        System.out.println(comparator.compare(1,2));
+        System.out.println("anonymous class, compare(1,2) : " + comparator.compare(1,2));
 
         /**
-         * In JAVA 8
+         * In JAVA 8: the parameter types can be written or left to the compiler
          */
-        Comparator<Integer> comparatorLambda = (Integer  a,Integer b) -> a.compareTo(b);
-        Comparator<Integer> comparatorLambda1 = (a,b) -> a.compareTo(b);
+        Comparator<Integer> withTypes = (Integer  a,Integer b) -> a.compareTo(b);
+        Comparator<Integer> withoutTypes = (a,b) -> a.compareTo(b);
 
-        System.out.println(comparatorLambda.compare(1,2));
-
+        System.out.println("lambda with types, compare(1,2) : " + withTypes.compare(1,2));
+        System.out.println("lambda without types, compare(1,2) : " + withoutTypes.compare(1,2));
+        System.out.println("passed to a method, compare(3,2) : " + compareTwoIntegers(withoutTypes,3,2));
 
         /**
-         * Comparator chaining happens only when the first comparators result is zero.
+         * thenComparing is asked only when the first comparator returns zero.
          */
-        System.out.println("Result of chaining comparator is with equal inputs : " + comparatorLambda1.thenComparing(comparatorLambda1).compare(2,2));
-
-        System.out.println("Result of chaining comparator is with not equal inputs: " + comparatorLambda1.thenComparing(comparatorLambda1).compare(3,2));
-
-
-        System.out.println(comparatorLambda1.compare(1,2));
-
-        System.out.println("The greatest integer is : " + compareTwoIntegers(comparatorLambda,1,2));
-
-
+        Comparator<String> byLength = (a,b) -> Integer.compare(a.length(), b.length());
+        Comparator<String> byLengthThenAlphabet = byLength.thenComparing(Comparator.naturalOrder());
+        System.out.println("same length, so the alphabet decides : " + byLengthThenAlphabet.compare("bat","ant"));
+        System.out.println("different length, so the length decides : " + byLengthThenAlphabet.compare("bat","ants"));
     }
 }

@@ -85,7 +85,7 @@ class TreeComplexityTest {
             TreeNode root = buildBST(4, 2, 6, 1, 3, 5, 7);
             List<Integer> result = new ArrayList<>();
             preOrder(root, result);
-            assertEquals(4, result.get(0)); // root first
+            assertEquals(List.of(4, 2, 1, 3, 6, 5, 7), result); // root first
         }
 
         private void preOrder(TreeNode node, List<Integer> result) {
@@ -101,7 +101,7 @@ class TreeComplexityTest {
             TreeNode root = buildBST(4, 2, 6, 1, 3, 5, 7);
             List<Integer> result = new ArrayList<>();
             postOrder(root, result);
-            assertEquals(4, result.get(result.size() - 1)); // root last
+            assertEquals(List.of(1, 3, 2, 5, 7, 6, 4), result); // root last
         }
 
         private void postOrder(TreeNode node, List<Integer> result) {
@@ -124,8 +124,7 @@ class TreeComplexityTest {
                 if (node.left != null) q.offer(node.left);
                 if (node.right != null) q.offer(node.right);
             }
-            assertEquals(4, result.get(0)); // level 0: root=4
-            assertEquals(7, result.size());
+            assertEquals(List.of(4, 2, 6, 1, 3, 5, 7), result); // one level after the other
         }
 
         @Test
@@ -158,6 +157,7 @@ class TreeComplexityTest {
             TreeNode t1 = buildBST(4, 2, 6);
             TreeNode t2 = buildBST(4, 2, 6);
             assertTrue(isIdentical(t1, t2));
+            assertFalse(isIdentical(t1, buildBST(2, 4, 6))); // same values, different shape
         }
 
         private boolean isIdentical(TreeNode a, TreeNode b) {
@@ -167,7 +167,7 @@ class TreeComplexityTest {
         }
 
         @Test
-        @DisplayName("Lowest Common Ancestor (LCA)  →  O(n)")
+        @DisplayName("Lowest Common Ancestor in a BST  →  O(height): O(log n) if balanced, O(n) worst")
         void lowestCommonAncestor() {
             TreeNode root = buildBST(6, 2, 8, 0, 4, 7, 9, 3, 5);
             TreeNode lca = lcaBST(root, 2, 8);

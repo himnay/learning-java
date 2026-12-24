@@ -1,4 +1,3 @@
-// FILE 15: src/test/java/com/org/java23/StructuredConcurrencyTest.java
 package com.org.java23;
 
 import org.junit.jupiter.api.DisplayName;
@@ -11,8 +10,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Structured Concurrency tests using the Java 27 preview API:
- *   StructuredTaskScope.open(Joiner)
+ * Structured concurrency: a preview API since Java 21 and still one in Java 27 (seventh preview, JEP 533),
+ * so it needs --enable-preview and can change. These tests use the Java 27 form,
+ * StructuredTaskScope.open(Joiner).
  *
  * Since Java 25 the old ShutdownOnFailure / ShutdownOnSuccess inner classes are replaced
  * by factory methods on StructuredTaskScope.Joiner. In Java 27 a failed join() throws
@@ -70,7 +70,7 @@ class StructuredConcurrencyTest {
     }
 
     @Test
-    @DisplayName("allSuccessfulOrThrow: failing subtask state is FAILED")
+    @DisplayName("allUntil(_ -> false): a failing subtask has state FAILED and keeps its exception")
     void subtaskStateFailedOnException() throws Exception {
         try (var scope = StructuredTaskScope.open(StructuredTaskScope.Joiner.<String>allUntil(_ -> false))) {
             var failing = scope.<String>fork(() -> { throw new RuntimeException("error"); });
@@ -86,18 +86,29 @@ class StructuredConcurrencyTest {
     // -----------------------------------------------------------------------
 
     @Test
-    @DisplayName("anySuccessfulOrThrow: returns the first successful result")
+    @DisplayName("anySuccessfulOrThrow: returns the first successful result and cancels the rest")
     void anySuccessfulOrThrowFirstWins() throws Exception {
+        var started = new CountDownLatch(1);
+        var slowWasInterrupted = new AtomicBoolean(false);
         try (var scope = StructuredTaskScope.open(StructuredTaskScope.Joiner.<String>anySuccessfulOrThrow())) {
-            scope.<String>fork(() -> {
-                Thread.sleep(100);
-                return "slow";
+            var slow = scope.<String>fork(() -> {
+                try {
+                    started.countDown();
+                    new CountDownLatch(1).await(); // never counted down: only cancellation ends this task
+                    return "slow";
+                } catch (InterruptedException e) {
+                    slowWasInterrupted.set(true);
+                    throw e;
+                }
             });
-            scope.<String>fork(() -> "fast");
-            String winner = scope.join();
-            assertNotNull(winner);
-            assertFalse(winner.isEmpty());
-        }
+            scope.<String>fork(() -> {
+                started.await(); // finish only once the slow task is running
+                return "fast";
+            });
+            assertEquals("fast", scope.join());
+            assertEquals(StructuredTaskScope.Subtask.State.UNAVAILABLE, slow.state()); // no result: it was cancelled
+        } // close() waits for the cancelled task to end
+        assertTrue(slowWasInterrupted.get(), "the losing task must be interrupted");
     }
 
     @Test
@@ -136,7 +147,7 @@ class StructuredConcurrencyTest {
     @Test
     @DisplayName("allUntil(_ -> false): completes even when some tasks fail")
     void awaitAllToleratesFailures() throws Exception {
-        var success = new java.util.concurrent.atomic.AtomicBoolean(false);
+        var success = new AtomicBoolean(false);
         try (var scope = StructuredTaskScope.open(StructuredTaskScope.Joiner.<String>allUntil(_ -> false))) {
             scope.<String>fork(() -> { throw new RuntimeException("boom"); });
             scope.<String>fork(() -> { success.set(true); return "ok"; });
@@ -188,15 +199,12 @@ class StructuredConcurrencyTest {
     }
 
     @Test
-    @DisplayName("Subtask running on a virtual thread completes correctly")
+    @DisplayName("fork() runs each subtask on a new virtual thread")
     void subtaskCompletesOnVirtualThread() throws Exception {
-        try (var scope = StructuredTaskScope.open(StructuredTaskScope.Joiner.<String>allSuccessfulOrThrow())) {
-            var task = scope.<String>fork(() -> {
-                Thread.sleep(1); // simulate brief I/O
-                return "io-done";
-            });
+        try (var scope = StructuredTaskScope.open(StructuredTaskScope.Joiner.<Boolean>allSuccessfulOrThrow())) {
+            var task = scope.<Boolean>fork(() -> Thread.currentThread().isVirtual());
             scope.join();
-            assertEquals("io-done", task.get());
+            assertTrue(task.get());
         }
     }
 

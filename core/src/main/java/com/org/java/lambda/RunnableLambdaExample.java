@@ -2,7 +2,6 @@ package com.org.java.lambda;
 
 public class RunnableLambdaExample {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         /**
@@ -26,12 +25,11 @@ public class RunnableLambdaExample {
         Runnable runnableLambda = () -> {System.out.println("Inside Runnable 2");};
 
         Runnable runnableLambdaMultiStatements = () -> {
-                                        System.out.println("Inside Runnable 3");
-                                        System.out.println("Inside Runnable 3");
+                                        System.out.println("Inside Runnable 3, first statement");
+                                        System.out.println("Inside Runnable 3, second statement");
         };
 
-        Runnable runnableLambdaSimple = () -> System.out.println("Inside Runnable 3");
-
+        Runnable runnableLambdaSimple = () -> System.out.println("Inside Runnable 4");
 
         new Thread(runnableLambda).start();
         new Thread(runnableLambdaMultiStatements).start();
@@ -40,12 +38,13 @@ public class RunnableLambdaExample {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                System.out.println("Inside Runnable 3");
+                System.out.println("Inside Runnable 5");
             }
         }).start();
 
-        new Thread(() -> System.out.println("Inside Runnable 4")).start();
+        new Thread(() -> System.out.println("Inside Runnable 6")).start();
 
+        // Six threads run at once, so the order of the lines can change from run to run
 
     }
 }

@@ -1,4 +1,3 @@
-// FILE 2: src/test/java/com/org/java14/PatternMatchingInstanceofTest.java
 package com.org.java14;
 
 import org.junit.jupiter.api.DisplayName;
@@ -151,11 +150,16 @@ class PatternMatchingInstanceofTest {
     // ---------------------------------------------------------------------------
 
     @Test
-    @DisplayName("Pattern variable scope is limited to the enclosing block")
-    void patternVariableScopeIsLimited() {
-        Object obj = "scoped";
-        boolean result = obj instanceof String s && !s.isEmpty();
-        assertTrue(result);
-        // 's' is not accessible here — the compiler enforces this scoping
+    @DisplayName("Pattern variable is in scope wherever the match is certain, even after the if")
+    void patternVariableScopeFollowsTheFlow() {
+        assertEquals(6, lengthOrMinusOne("scoped"));
+        assertEquals(-1, lengthOrMinusOne(42));
+    }
+
+    private static int lengthOrMinusOne(Object obj) {
+        if (!(obj instanceof String s)) {
+            return -1; // 's' is not in scope here
+        }
+        return s.length(); // in scope here: this line is only reached when obj is a String
     }
 }

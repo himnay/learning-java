@@ -2,7 +2,6 @@ package com.org.java.methodReference;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
@@ -19,11 +18,8 @@ class StaticMethodReferenceTest {
         return true;
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    public static List findPrimeNumbers(List list, Predicate predicate) {
-        List result = new ArrayList();
-        list.stream().filter(predicate).forEach(result::add);
-        return result;
+    public static List<Integer> findNumbers(List<Integer> list, Predicate<Integer> predicate) {
+        return list.stream().filter(predicate).toList();
     }
 
     @Test
@@ -37,17 +33,15 @@ class StaticMethodReferenceTest {
     }
 
     @Test
-    void findPrimeNumbers_returnsOnlyPrimes() {
+    void findNumbers_returnsOnlyPrimes() {
         List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16);
-        List<Integer> primes = findPrimeNumbers(numbers,
-                (Predicate<Integer>) n -> isPrime(n));
+        List<Integer> primes = findNumbers(numbers, StaticMethodReferenceTest::isPrime);
         assertEquals(Arrays.asList(2, 3, 5, 7, 11, 13), primes);
     }
 
     @Test
-    void findPrimeNumbers_emptyInputReturnsEmptyList() {
-        List<Integer> primes = findPrimeNumbers(List.of(),
-                (Predicate<Integer>) n -> isPrime(n));
+    void findNumbers_emptyInputReturnsEmptyList() {
+        List<Integer> primes = findNumbers(List.of(), StaticMethodReferenceTest::isPrime);
         assertTrue(primes.isEmpty());
     }
 }

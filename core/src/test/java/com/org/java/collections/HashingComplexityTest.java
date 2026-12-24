@@ -66,11 +66,13 @@ class HashingComplexityTest {
     class HashMapIterationOps {
 
         @Test
-        @DisplayName("Get all keys  →  map.keySet()  →  O(n)")
+        @DisplayName("Get all keys  →  map.keySet()  →  O(1) for the view, O(n) to iterate it")
         void keySet() {
             Map<String, Integer> map = new HashMap<>(Map.of("a", 1, "b", 2, "c", 3));
             Set<String> keys = map.keySet();
-            assertEquals(3, keys.size());
+            assertEquals(Set.of("a", "b", "c"), keys);
+            map.put("d", 4);
+            assertTrue(keys.contains("d")); // a live view of the map, not a copy
         }
 
         @Test

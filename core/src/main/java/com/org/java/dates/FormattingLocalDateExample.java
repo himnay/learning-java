@@ -2,13 +2,10 @@ package com.org.java.dates;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class FormattingLocalDateExample {
 
-
-
-
-    /** Parses local date. */
     public static void parseLocalDate(){
         /**
          * Using system defined format
@@ -24,7 +21,7 @@ public class FormattingLocalDateExample {
 
 
         /**
-         * Custom system defined format
+         * Custom format
          */
         String date1 = "2018|04|28";
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy|MM|dd");
@@ -37,17 +34,17 @@ public class FormattingLocalDateExample {
         System.out.println("localDate2 : " + localDate2);
     }
 
-    /** Formats local date. */
     public static void formatLocalDate(){
-         //DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd|MM|yyyy");
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("YYYY|MM|dd");
-        LocalDate localDate = LocalDate.now();
-        String formattedDate = localDate.format(dateTimeFormatter);
-        System.out.println("formattedDate : " + formattedDate);
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("uuuu|MM|dd");
+        LocalDate localDate = LocalDate.of(2018, 12, 31);
+        System.out.println("formattedDate : " + localDate.format(dateTimeFormatter)); // 2018|12|31
+
+        // Wrong way: YYYY is the week-based year. 31 Dec 2018 falls in week 1 of 2019, so the year is off by one.
+        DateTimeFormatter weekBasedYear = DateTimeFormatter.ofPattern("YYYY|MM|dd", Locale.US);
+        System.out.println("wrong year with YYYY : " + localDate.format(weekBasedYear)); // 2019|12|31
 
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         parseLocalDate();
         formatLocalDate();

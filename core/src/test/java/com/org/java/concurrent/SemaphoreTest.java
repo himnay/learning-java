@@ -3,60 +3,53 @@ package com.org.java.concurrent;
 import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class SemaphoreTest {
 
-    private static final int NUM_INCREMENTS = 1_000;
+    private static final int NUM_INCREMENTS = 10_000;
 
     @Test
     void semaphore1_guaranteesExclusiveAccess() {
         Semaphore semaphore = new Semaphore(1);
-        AtomicInteger count = new AtomicInteger(0);
+        int[] count = {0}; // a plain int: only the semaphore protects count++
         ExecutorService executor = Executors.newFixedThreadPool(2);
 
         IntStream.range(0, NUM_INCREMENTS).forEach(i ->
                 executor.submit(() -> {
-                    try {
-                        if (semaphore.tryAcquire(5, TimeUnit.SECONDS)) {
-                            try { count.incrementAndGet(); } finally { semaphore.release(); }
-                        }
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
+                    semaphore.acquireUninterruptibly();
+                    try { count[0]++; } finally { semaphore.release(); }
                 }));
 
         ConcurrentUtils.stop(executor);
-        assertEquals(NUM_INCREMENTS, count.get());
+        assertEquals(NUM_INCREMENTS, count[0]);
     }
 
     @Test
-    void semaphore5_allowsUpToFiveConcurrentPermits() {
+    void semaphore5_letsFiveThreadsInAndKeepsTheSixthOut() throws Exception {
         Semaphore semaphore = new Semaphore(5);
-        AtomicInteger maxConcurrent = new AtomicInteger(0);
-        AtomicInteger current = new AtomicInteger(0);
-        ExecutorService executor = Executors.newFixedThreadPool(10);
+        CountDownLatch fiveInside = new CountDownLatch(5);
+        CountDownLatch leave = new CountDownLatch(1);
+        ExecutorService executor = Executors.newFixedThreadPool(5);
 
-        IntStream.range(0, 10).forEach(i ->
+        IntStream.range(0, 5).forEach(i ->
                 executor.submit(() -> {
+                    semaphore.acquire();
                     try {
-                        if (semaphore.tryAcquire(1, TimeUnit.SECONDS)) {
-                            int c = current.incrementAndGet();
-                            maxConcurrent.updateAndGet(prev -> Math.max(prev, c));
-                            ConcurrentUtils.sleep(1); // hold permit briefly
-                            current.decrementAndGet();
-                            semaphore.release();
-                        }
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
+                        fiveInside.countDown();
+                        return leave.await(5, TimeUnit.SECONDS); // stay inside until the sixth has tried
+                    } finally {
+                        semaphore.release();
                     }
                 }));
 
+        assertTrue(fiveInside.await(5, TimeUnit.SECONDS)); // all five hold a permit at the same time
+        assertFalse(semaphore.tryAcquire());               // no permit left for a sixth
+        leave.countDown();
+        assertTrue(semaphore.tryAcquire(5, TimeUnit.SECONDS)); // one is free as soon as a thread leaves
         ConcurrentUtils.stop(executor);
-        assertTrue(maxConcurrent.get() <= 5);
     }
 
     @Test

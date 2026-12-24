@@ -28,7 +28,7 @@ public class StreamsMapExample {
         return students.stream() //Stream<Student>
                 .map(Student::getName) //Stream<String>
                 .map(String::toUpperCase) // Stream<String> -> UpperCase
-                .collect(toSet()); // returns List // terminal operation
+                .collect(toSet()); // returns Set, so the second ADAM is dropped // terminal operation
     }
 
     private static Map<String, Integer> namesLengthMap(ArrayList<String> names){
@@ -36,7 +36,6 @@ public class StreamsMapExample {
                 .collect(toMap(String::toString,String::length)); // returns Map
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         ArrayList<String> names = new ArrayList<>();

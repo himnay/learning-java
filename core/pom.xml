@@ -14,7 +14,7 @@
     <packaging>jar</packaging>
 
     <name>Core - Java Features</name>
-    <description>Java 8 through Java 26 features with unit tests</description>
+    <description>Java 8 to Java 26 features as runnable examples and unit tests, built on JDK 27</description>
 
     <dependencies>
         <dependency>

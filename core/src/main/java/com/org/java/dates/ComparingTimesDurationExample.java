@@ -2,10 +2,10 @@ package com.org.java.dates;
 
 import java.time.*;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.UnsupportedTemporalTypeException;
 
 public class ComparingTimesDurationExample {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         LocalTime localTime = LocalTime.of(7,20);
@@ -36,15 +36,17 @@ public class ComparingTimesDurationExample {
         System.out.println(duration3.toDays());
 
         /**
-         * LocalDate - not supported
+         * LocalDate has no time part, so Duration.between throws. Count days with ChronoUnit instead.
          */
 
         LocalDate localDate = LocalDate.now();
         LocalDate localDate1 = LocalDate.of(2018, 8,13);
 
-        Duration duration4 = Duration.between(localDate,localDate1);
-        System.out.println(duration4.toDays());
-
-
+        try {
+            Duration.between(localDate,localDate1);
+        } catch (UnsupportedTemporalTypeException e) {
+            System.out.println("Duration.between on LocalDate : " + e.getMessage());
+        }
+        System.out.println("days between : " + ChronoUnit.DAYS.between(localDate,localDate1)); // negative: 2018 is in the past
     }
 }

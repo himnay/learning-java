@@ -8,11 +8,11 @@ import java.util.function.Predicate;
 
 public class RefactorMethodReferenceExample {
 
-    static Predicate<Student> predicateUsingLambda = (s) -> s.getGradeLevel()>=3;
+    static Predicate<Student> predicateUsingLambda = (s) -> s.getGradeLevel()>3;
 
     static Predicate<Student> predicateUsingMetRef = RefactorMethodReferenceExample::greaterThan;
 
-
+    // Same method name: the compiler picks the overload that fits the functional interface.
     static BiPredicate<Student,Integer> predicateUsingMethodReference = RefactorMethodReferenceExample::greaterThan;
 
     static public  boolean greaterThan(Student student){
@@ -25,7 +25,6 @@ public class RefactorMethodReferenceExample {
         return student.getGradeLevel() >grade;
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         System.out.println(predicateUsingLambda.test(StudentDataBase.studentSupplier.get()));

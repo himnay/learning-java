@@ -1,4 +1,3 @@
-// FILE 3: src/test/java/com/org/java14/StringFormattedTest.java
 package com.org.java14;
 
 import org.junit.jupiter.api.DisplayName;
@@ -6,11 +5,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("String.formatted() and Helpful NPE (Java 14)")
+@DisplayName("String.formatted() (Java 15) and helpful NullPointerException messages (Java 14)")
 class StringFormattedTest {
 
     // ---------------------------------------------------------------------------
-    // String.formatted() — instance equivalent of String.format()
+    // String.formatted() — instance equivalent of String.format(). Final in Java 15, together with
+    // text blocks; a preview API in 13 and 14.
     // ---------------------------------------------------------------------------
 
     @Test

@@ -1,4 +1,3 @@
-// FILE 13: src/test/java/com/org/java22/UnnamedVariablesTest.java
 package com.org.java22;
 
 import org.junit.jupiter.api.DisplayName;

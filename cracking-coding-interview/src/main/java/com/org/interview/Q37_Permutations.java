@@ -3,11 +3,7 @@ package com.org.interview;
 // Q8.4 Write a method to compute all permutations of a string.
 public class Q37_Permutations {
 
-    private static String[] result;
-    private static int resultLen;
-
     // Insert character at every position in each existing permutation
-    /** Returns the permute. */
     public static String[] permute(String s) {
         if (s.isEmpty()) return new String[]{""};
         char first = s.charAt(0);
@@ -28,7 +24,6 @@ public class Q37_Permutations {
     }
 
     // Pick each character as prefix and recurse on the remainder
-    /** Returns the permute2. */
     public static String[] permute2(String s) {
         if (s.isEmpty()) return new String[]{""};
         int count = factorial(s.length());
@@ -49,10 +44,9 @@ public class Q37_Permutations {
         return f;
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         String s = "abc";
-        String[] perms = permute2(s);
-        for (String p : perms) System.out.println(p);
+        System.out.println("Insert everywhere: " + String.join(" ", permute(s)));
+        System.out.println("Pick a prefix:     " + String.join(" ", permute2(s)));
     }
 }

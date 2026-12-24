@@ -1,46 +1,48 @@
 package com.org.java.collections;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
+/** Methods Java 8 added to List and Collection. Each replaces a hand-written loop. */
 public class ArrayListEnhancements {
 
-    static List<String> names = Arrays.asList("Dave", "Jessie", "Alex", "Dan");
+    static void listForEach(List<String> names){
 
-
-   static void listForEach(){
-
-       for(String s : names){
-           System.out.println(s);
-       }
-       names.forEach((s) -> System.out.println(s));
-
-       names.forEach(s -> System.out.println(s));
-
-       List<String> strings = Arrays.asList("one", "two","three","four");
-       AtomicInteger count= new AtomicInteger();
-       strings.forEach((name) -> {
-           System.out.println("name : " + name);
-           System.out.println(count.getAndIncrement());
-       });
-
-
-   }
-
-    static void replaceAll(){
-
-        for(String s : names){
+        for(String s : names){ // before Java 8
             System.out.println(s);
         }
+
+        names.forEach(s -> System.out.println(s));
     }
 
+    /** Changes every element in place. */
+    static void replaceAll(List<String> names){
 
-    /** Application entry point. */
+        names.replaceAll(String::toUpperCase);
+        System.out.println("replaceAll : " + names);
+    }
+
+    /** Safe removal: removing inside a for-each loop throws ConcurrentModificationException. */
+    static void removeIf(List<String> names){
+
+        names.removeIf(name -> name.length()>4);
+        System.out.println("removeIf : " + names);
+    }
+
+    static void sort(List<String> names){
+
+        names.sort(Comparator.naturalOrder());
+        System.out.println("sort : " + names);
+    }
+
     public static void main(String[] args) {
 
+        List<String> names = new ArrayList<>(List.of("Dave", "Jessie", "Alex", "Dan"));
 
-        listForEach();
-
+        listForEach(names);
+        replaceAll(names);
+        removeIf(names);
+        sort(names);
     }
 }

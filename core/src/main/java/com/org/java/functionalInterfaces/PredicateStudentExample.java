@@ -6,7 +6,6 @@ import com.org.java.data.StudentDataBase;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 public class PredicateStudentExample {
 
@@ -14,18 +13,14 @@ public class PredicateStudentExample {
 
     static Predicate<Student> p2 = (s) -> s.getGpa()>=3.9;
 
+    // A function that returns a predicate: the limit is chosen when it is called
     static Function<Integer,Predicate<Integer>> gradePredicate = (toCompare) -> (number) -> number > toCompare;
     static Function<Double,Predicate<Double>>  gpaPredicate = (toCompare) -> (number) -> number > toCompare;
 
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         List<Student> studentList = StudentDataBase.getAllStudents();
-
-        studentList.stream()
-                .filter(PredicateStudentExample.p1)
-                .collect(Collectors.toList());
 
         studentList.forEach((student -> {
             if(p1.test(student)){

@@ -1,14 +1,13 @@
-// FILE 14: src/test/java/com/org/java23/ScopedValuesTest.java
 package com.org.java23;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.concurrent.StructuredTaskScope;
+import java.util.concurrent.StructuredTaskScope; // still a preview API in Java 27
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("ScopedValue (Java 23+)")
+@DisplayName("ScopedValue (preview in Java 21-24, final in Java 25)")
 class ScopedValuesTest {
 
     // ScopedValue provides an immutable, thread-local-like value that is

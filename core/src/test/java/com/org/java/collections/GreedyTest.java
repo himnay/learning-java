@@ -34,13 +34,18 @@ class GreedyTest {
         void minimizeLateness() {
             // Each job: {duration, deadline}; schedule by earliest deadline
             int[][] jobs = {{2,4},{3,6},{1,3}};
+            assertEquals(3, maxLateness(jobs)); // in the given order the last job is 3 late
             Arrays.sort(jobs, (a, b) -> a[1] - b[1]);
+            assertEquals(0, maxLateness(jobs)); // earliest deadline first: every job is on time
+        }
+
+        private int maxLateness(int[][] jobs) {
             int time = 0, maxLateness = 0;
             for (int[] job : jobs) {
                 time += job[0];
                 maxLateness = Math.max(maxLateness, time - job[1]);
             }
-            assertTrue(maxLateness >= 0); // computed; ordering minimizes this
+            return maxLateness;
         }
 
         @Test
@@ -62,6 +67,18 @@ class GreedyTest {
                 else { totalValue += r[0] * capacity; break; }
             }
             assertEquals(240.0, totalValue, 0.001);
+        }
+
+        @Test
+        @DisplayName("Assign cookies greedily  →  O(n log n)")
+        void assignCookies() {
+            int[] greed = {1,2,3}, cookies = {1,1};
+            Arrays.sort(greed); Arrays.sort(cookies);
+            int contentChildren = 0, j = 0;
+            for (int i = 0; i < greed.length && j < cookies.length; j++) {
+                if (cookies[j] >= greed[i]) { contentChildren++; i++; }
+            }
+            assertEquals(1, contentChildren);
         }
     }
 
@@ -113,18 +130,6 @@ class GreedyTest {
                 if (tank < 0) { start = i + 1; tank = 0; }
             }
             assertEquals(3, total >= 0 ? start : -1);
-        }
-
-        @Test
-        @DisplayName("Assign cookies greedily  →  O(n log n)")
-        void assignCookies() {
-            int[] greed = {1,2,3}, cookies = {1,1};
-            Arrays.sort(greed); Arrays.sort(cookies);
-            int contentChildren = 0, j = 0;
-            for (int i = 0; i < greed.length && j < cookies.length; j++) {
-                if (cookies[j] >= greed[i]) { contentChildren++; i++; }
-            }
-            assertEquals(1, contentChildren);
         }
     }
 }

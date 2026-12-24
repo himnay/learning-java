@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Comparator;
 import java.util.function.BinaryOperator;
+import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,9 +35,8 @@ class FunctionBinaryOperatorTest {
     @Test
     void andThen_chainsOperatorsSequentially() {
         BinaryOperator<Integer> add = Integer::sum;
-        // add(2,3)=5, then multiply result by itself isn't directly chainable via andThen
-        // but compose/andThen on Function<T,T> works:
-        java.util.function.Function<Integer, Integer> doubler = x -> x * 2;
+        // andThen takes a Function of one argument: it receives the operator's result
+        Function<Integer, Integer> doubler = x -> x * 2;
         assertEquals(10, add.andThen(doubler).apply(2, 3)); // (2+3)*2
     }
 }

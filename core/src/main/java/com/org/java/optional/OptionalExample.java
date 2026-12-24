@@ -7,10 +7,9 @@ import java.util.Optional;
 
 public class OptionalExample {
 
-    public static String getStudentName(){
+    /** Before Optional: the caller cannot see from the signature that null may come back. */
+    public static String getStudentName(Student student){
 
-       // Student student = StudentDataBase.studentSupplier.get();
-        Student student = null;
         if(student!=null){
             return  student.getName();
         }else{
@@ -18,27 +17,20 @@ public class OptionalExample {
         }
     }
 
-    public static Optional<String> getStudentNameOptional(){
+    /** With Optional: the return type says that the name may be missing. map does nothing when it is empty. */
+    public static Optional<String> getStudentNameOptional(Student student){
 
-        Optional<Student> student = Optional.ofNullable(StudentDataBase.studentSupplier.get());
-        //Optional<Student> student = Optional.ofNullable(null);
-
-        if(student.isPresent()){
-            return  student.map(Student::getName); // don't get confused this with streams map method. Both are different.
-        }
-        return Optional.empty();
+        return Optional.ofNullable(student).map(Student::getName);
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
+        Student student = StudentDataBase.studentSupplier.get();
 
-        if(getStudentNameOptional().isPresent()){
-            System.out.println(getStudentNameOptional().get());
-        }else{
-            System.out.println("Name is returned as empty.");
-        }
+        System.out.println(getStudentName(student));
+        System.out.println(getStudentName(null)); // null: calling a method on it would throw
 
-
+        System.out.println(getStudentNameOptional(student).orElse("Name is returned as empty."));
+        System.out.println(getStudentNameOptional(null).orElse("Name is returned as empty."));
     }
 }

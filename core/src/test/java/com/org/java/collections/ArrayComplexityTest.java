@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Array - Complexity Reference")
 class ArrayComplexityTest {
 
-    private final int[] arr = {5, 2, 8, 1, 9, 3, 7, 4, 6, 0};
 
     // ─────────────────────────────────────────────────────────────
     @Nested

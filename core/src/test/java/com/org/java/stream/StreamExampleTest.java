@@ -56,11 +56,8 @@ class StreamExampleTest {
         List<Student> sorted = getAllStudents().stream()
                 .filter(gpaPredicate).filter(gradePredicate)
                 .sorted(Comparator.comparing(Student::getName))
-                .distinct()
                 .collect(Collectors.toList());
-        for (int i = 1; i < sorted.size(); i++) {
-            assertTrue(sorted.get(i - 1).getName().compareTo(sorted.get(i).getName()) <= 0);
-        }
+        assertEquals(List.of("Dave", "Emily", "James"), sorted.stream().map(Student::getName).toList());
     }
 
     @Test
@@ -115,8 +112,7 @@ class StreamExampleTest {
         Optional<Student> first = getAllStudents().stream()
                 .filter(s -> s.getGpa() >= 3.9)
                 .findFirst();
-        assertTrue(first.isPresent());
-        assertTrue(first.get().getGpa() >= 3.9);
+        assertEquals("Emily", first.orElseThrow().getName());
     }
 
     @Test

@@ -23,21 +23,12 @@ public class PredicateAndConsumerExample {
         }
     };
 
-    Consumer<Student> studentConsumer1 = ((student) -> {
-
-        if(p1.and(p2).test(student)){
-            studentBiConsumer.accept(student.getName(),student.getActivities());
-        }
-    });
-
-    /** Prints nameand activities. */
     public void printNameandActivities(List<Student> studentList){
 
         studentList.forEach(studentConsumer);
 
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         List<Student> studentList = StudentDataBase.getAllStudents();

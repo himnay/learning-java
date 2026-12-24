@@ -69,7 +69,7 @@ class TwoPointerTest {
                     else hi--;
                 }
             }
-            assertTrue(count > 0); // e.g., (-3,0,3), (-2,-1,3), (-2,0,2), (-1,0,1), (-1,1,0)
+            assertEquals(5, count); // (-3,0,3), (-3,1,2), (-2,-1,3), (-2,0,2), (-1,0,1)
         }
 
         private boolean isTwoPointerPalindrome(String s) {

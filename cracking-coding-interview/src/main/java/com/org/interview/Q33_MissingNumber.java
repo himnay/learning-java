@@ -10,18 +10,8 @@ public class Q33_MissingNumber {
         return (a[i] >> j) & 1;
     }
 
-    // Reconstruct element from bit fetches
-    private static int get(int[] a, int i) {
-        int ret = 0;
-        for (int j = 30; j >= 0; j--) {
-            ret = (ret << 1) | fetch(a, i, j);
-        }
-        return ret;
-    }
-
     // O(n) approach: for each bit position, count how many numbers have that bit set.
     // Compare with expected count to narrow down the missing number bit by bit.
-    /** Finds missing. */
     public static int findMissing(int[] a) {
         return findMissingHelper(a, 0, a.length - 1, 0);
     }
@@ -46,7 +36,6 @@ public class Q33_MissingNumber {
         }
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         // Array contains 0-10, missing 7
         int[] a = {0, 1, 2, 3, 4, 5, 6, 8, 9, 10};

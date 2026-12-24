@@ -160,7 +160,7 @@ class DynamicProgramming1DTest {
         }
 
         @Test
-        @DisplayName("Word break (dictionary)  →  O(n² * m) where m=avg word length")
+        @DisplayName("Word break (dictionary)  →  O(n³): n² splits, and each substring costs up to n to copy and hash")
         void wordBreak() {
             assertTrue(wordBreak("leetcode", new String[]{"leet", "code"}));
             assertFalse(wordBreak("catsandog", new String[]{"cats", "dog", "sand", "and", "cat"}));

@@ -1,4 +1,3 @@
-// FILE 11: src/test/java/com/org/java21/RecordPatternsTest.java
 package com.org.java21;
 
 import org.junit.jupiter.api.DisplayName;

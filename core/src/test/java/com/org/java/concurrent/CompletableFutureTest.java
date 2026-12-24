@@ -21,9 +21,9 @@ class CompletableFutureTest {
     void thenAccept_consumesResultWhenDone() throws ExecutionException, InterruptedException {
         StringBuilder sb = new StringBuilder();
         CompletableFuture<String> future = new CompletableFuture<>();
-        future.thenAccept(sb::append);
+        CompletableFuture<Void> consumed = future.thenAccept(sb::append);
         future.complete("hello");
-        future.get(); // ensure chain is done
+        consumed.get(); // wait for the consumer, not only for the value
         assertEquals("hello", sb.toString());
     }
 
@@ -53,7 +53,7 @@ class CompletableFutureTest {
     void exceptionally_handlesFutureFailure() throws ExecutionException, InterruptedException {
         CompletableFuture<String> future = CompletableFuture
                 .<String>supplyAsync(() -> { throw new RuntimeException("oops"); })
-                .exceptionally(ex -> "recovered: " + ex.getMessage());
-        assertTrue(future.get().contains("recovered"));
+                .exceptionally(ex -> "recovered: " + ex.getCause().getMessage()); // ex is a CompletionException around ours
+        assertEquals("recovered: oops", future.get());
     }
 }

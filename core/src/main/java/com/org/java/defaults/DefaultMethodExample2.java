@@ -3,6 +3,7 @@ package com.org.java.defaults;
 import com.org.java.data.Student;
 import com.org.java.data.StudentDataBase;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
@@ -15,16 +16,13 @@ public class DefaultMethodExample2 {
     static Comparator<Student> gradeComparator = Comparator.comparing(Student::getGradeLevel);
     static Consumer<Student> studentConsumer = student -> System.out.println("student : " + student);
 
-    /** Sorts by name. */
     public static void sortByName(List<Student> studentList){
 
-        studentList.sort(Comparator.comparing(Student::getName)); // inline
-        studentList.sort(nameComparator); // Using a reference
+        studentList.sort(nameComparator);
         System.out.println("After Sort BY Name : ");
         studentList.forEach(studentConsumer);
     }
 
-    /** Sorts by gpa. */
     public static void sortByGPA(List<Student> studentList){
 
         studentList.sort(gpaComparator);
@@ -32,19 +30,18 @@ public class DefaultMethodExample2 {
         studentList.forEach(studentConsumer);
     }
 
-    /** Sorts by gender. */
-    public static void sortByGender(){
+    /** nullsFirst puts null students at the front instead of throwing NullPointerException. */
+    public static void sortByGenderNullsFirst(){
 
-        List<Student> studentList = StudentDataBase.getAllStudents();
-        Comparator<Student> nullLast = Comparator.nullsFirst(genderComparator);
-        studentList.sort(nullLast);
-        System.out.println("After Sort By Gender : ");
+        List<Student> studentList = new ArrayList<>(StudentDataBase.getAllStudents());
+        studentList.add(null);
+        studentList.sort(Comparator.nullsFirst(genderComparator));
+        System.out.println("After Sort By Gender, nulls first : ");
         studentList.forEach(studentConsumer);
 
     }
 
 
-    /** Handles comparator chaining. */
     public static void comparatorChaining(){
 
         List<Student> studentList = StudentDataBase.getAllStudents();
@@ -53,15 +50,13 @@ public class DefaultMethodExample2 {
         studentList.forEach(studentConsumer);
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
         List<Student> studentList = StudentDataBase.getAllStudents();
         System.out.println("Original List");
         studentList.forEach(student -> System.out.println("student : " + student));
-        /*sortByGender();
         sortByName(studentList);
-        sortByGPA(studentList);*/
+        sortByGPA(studentList);
+        sortByGenderNullsFirst();
         comparatorChaining();
-
     }
 }

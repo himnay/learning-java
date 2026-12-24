@@ -1,4 +1,3 @@
-// FILE 9: src/test/java/com/org/java21/VirtualThreadsTest.java
 package com.org.java21;
 
 import org.junit.jupiter.api.DisplayName;
@@ -133,7 +132,7 @@ class VirtualThreadsTest {
     }
 
     @Test
-    @DisplayName("newVirtualThreadPerTaskExecutor() tasks run sequentially can carry a result")
+    @DisplayName("A task submitted to newVirtualThreadPerTaskExecutor() can return a result")
     void virtualThreadPerTaskExecutorWithResult() throws Exception {
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
             Future<Integer> f = executor.submit(() -> {
@@ -150,19 +149,27 @@ class VirtualThreadsTest {
     // ---------------------------------------------------------------------------
 
     @Test
-    @DisplayName("Virtual thread survives sleep() without blocking platform thread")
-    void virtualThreadCanSleep() throws InterruptedException {
-        AtomicInteger counter = new AtomicInteger(0);
-        Thread vt = Thread.ofVirtual().start(() -> {
-            try {
-                Thread.sleep(1); // minimal sleep
-                counter.incrementAndGet();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        });
-        vt.join(2000); // wait up to 2 s
-        assertEquals(1, counter.get());
+    @DisplayName("Many more virtual threads can block at once than there are carrier threads")
+    void blockedVirtualThreadsFreeTheirCarriers() throws InterruptedException {
+        int count = Runtime.getRuntime().availableProcessors() * 100;
+        CountDownLatch allBlocked = new CountDownLatch(count);
+        CountDownLatch release = new CountDownLatch(1);
+        List<Thread> threads = new ArrayList<>();
+
+        for (int i = 0; i < count; i++) {
+            threads.add(Thread.startVirtualThread(() -> {
+                allBlocked.countDown();
+                try {
+                    release.await(); // unmounts: the carrier is free to run the next virtual thread
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }));
+        }
+
+        assertTrue(allBlocked.await(10, TimeUnit.SECONDS), "every thread reached the blocking call");
+        release.countDown();
+        for (Thread t : threads) t.join();
     }
 
     // ---------------------------------------------------------------------------

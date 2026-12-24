@@ -1,4 +1,3 @@
-// FILE 8: src/test/java/com/org/java17/RandomGeneratorTest.java
 package com.org.java17;
 
 import org.junit.jupiter.api.DisplayName;

@@ -1,4 +1,3 @@
-// FILE 16: src/test/java/com/org/java24/StreamGatherersTest.java
 package com.org.java24;
 
 import org.junit.jupiter.api.DisplayName;

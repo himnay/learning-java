@@ -1,8 +1,5 @@
 package com.org.java.defaults;
 
-/**
- * Created by z001qgd on 8/2/18.
- */
 public interface Interface3 extends Interface1,Interface2 {
 
     default void methodC(){

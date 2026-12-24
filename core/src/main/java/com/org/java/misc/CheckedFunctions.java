@@ -5,7 +5,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Utilities for hassle-free usage of lambda expressions who throw checked exceptions.
+ * Lets a lambda that throws a checked exception be used where Function, Predicate or Consumer is expected.
  *
  * @author Himansu Nayak
  */
@@ -27,61 +27,45 @@ public final class CheckedFunctions {
     }
 
     /**
-     * Return a function which rethrows possible checked exceptions as runtime exception.
-     *
-     * @param function
-     * @param <F>
-     * @param <T>
-     * @return
+     * Return a function which wraps checked exceptions in a RuntimeException.
      */
     public static <F, T> Function<F, T> function(CheckedFunction<F, T> function) {
         return input -> {
             try {
                 return function.apply(input);
+            } catch (RuntimeException e) {
+                throw e; // already unchecked: pass it on as it is
             } catch (Exception e) {
-                if (e instanceof RuntimeException) {
-                    throw (RuntimeException) e;
-                }
                 throw new RuntimeException(e);
             }
         };
     }
 
     /**
-     * Return a predicate which rethrows possible checked exceptions as runtime exception.
-     *
-     * @param predicate
-     * @param <T>
-     * @return
+     * Return a predicate which wraps checked exceptions in a RuntimeException.
      */
     public static <T> Predicate<T> predicate(CheckedPredicate<T> predicate) {
         return input -> {
             try {
                 return predicate.test(input);
+            } catch (RuntimeException e) {
+                throw e; // already unchecked: pass it on as it is
             } catch (Exception e) {
-                if (e instanceof RuntimeException) {
-                    throw (RuntimeException) e;
-                }
                 throw new RuntimeException(e);
             }
         };
     }
 
     /**
-     * Return a consumer which rethrows possible checked exceptions as runtime exception.
-     *
-     * @param consumer
-     * @param <T>
-     * @return
+     * Return a consumer which wraps checked exceptions in a RuntimeException.
      */
     public static <T> Consumer<T> consumer(CheckedConsumer<T> consumer) {
         return input -> {
             try {
                 consumer.accept(input);
+            } catch (RuntimeException e) {
+                throw e; // already unchecked: pass it on as it is
             } catch (Exception e) {
-                if (e instanceof RuntimeException) {
-                    throw (RuntimeException) e;
-                }
                 throw new RuntimeException(e);
             }
         };

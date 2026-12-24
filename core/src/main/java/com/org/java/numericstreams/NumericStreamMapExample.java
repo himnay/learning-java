@@ -3,26 +3,21 @@ package com.org.java.numericstreams;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import static java.util.stream.Collectors.reducing;
 import static java.util.stream.Collectors.toList;
 
 public class NumericStreamMapExample {
 
-
-    /** Maps to obj. */
+    /** int to object: each int becomes an Integer. boxed() is the shortcut for exactly this. */
     public static List<Integer> mapToObj(){
 
         List<Integer> integerList = IntStream.rangeClosed(1,5)
-                .mapToObj((i)-> {
-                    return new Integer(i);
-                })
+                .mapToObj(Integer::valueOf)
                 .collect(toList());
 
         return integerList;
 
     }
 
-    /** Maps to double. */
     public static double mapToDouble(){
 
       return   IntStream.rangeClosed(1,5)
@@ -31,7 +26,6 @@ public class NumericStreamMapExample {
 
     }
 
-    /** Maps to long. */
     public static long mapToLong(){
 
         return   IntStream.rangeClosed(1,5)
@@ -40,7 +34,6 @@ public class NumericStreamMapExample {
 
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         System.out.println("mapToObj : " + mapToObj());

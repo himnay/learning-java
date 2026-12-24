@@ -1,36 +1,41 @@
 package com.org.java.optional;
 
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 public class OptionalOfEmptyNullableExample {
 
-    /** Returns the of nullable. */
-    public static Optional<String> ofNullable(){
-
-       return  Optional.ofNullable("Hello");
-
+    /** Use when the value may be null: null becomes an empty Optional. */
+    public static Optional<String> ofNullable(String value){
+        return Optional.ofNullable(value);
     }
 
-    /** Returns the of. */
-    public static Optional<String> of(){
-
-        return  Optional.of("Hello");
-       // return  Optional.of(null);
-
+    /** Use when the value must not be null: null throws NullPointerException. */
+    public static Optional<String> of(String value){
+        return Optional.of(value);
     }
 
-    /** Returns the empty. */
     public static Optional<String> empty(){
-
-        return  Optional.empty();
-        // return  Optional.of(null);
-
+        return Optional.empty();
     }
-    /** Application entry point. */
+
     public static void main(String[] args) {
 
-        System.out.println(ofNullable().get());
-        System.out.println(of());
-        System.out.println(empty().get());
+        System.out.println(ofNullable("Hello")); // Optional[Hello]
+        System.out.println(ofNullable(null));    // Optional.empty
+        System.out.println(of("Hello"));         // Optional[Hello]
+
+        try {
+            of(null);
+        } catch (NullPointerException e) {
+            System.out.println("Optional.of(null) throws " + e.getClass().getSimpleName());
+        }
+
+        // Wrong way: get() on an empty Optional. Prefer orElse, orElseGet or ifPresent.
+        try {
+            empty().get();
+        } catch (NoSuchElementException e) {
+            System.out.println("empty().get() throws " + e);
+        }
     }
 }

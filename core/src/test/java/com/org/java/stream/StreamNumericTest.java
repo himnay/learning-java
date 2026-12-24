@@ -72,11 +72,11 @@ class StreamNumericTest {
     }
 
     @Test
-    void mapToObj_wrapsEachIntInDummy() {
-        List<Object> result = IntStream.range(1, 4)
-                .mapToObj(i -> new Object())
+    void mapToObj_turnsEachIntIntoAnObject() {
+        List<String> result = IntStream.range(1, 4)
+                .mapToObj(i -> "item " + i)
                 .collect(toList());
-        assertEquals(3, result.size());
+        assertEquals(List.of("item 1", "item 2", "item 3"), result);
     }
 
     @Test

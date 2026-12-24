@@ -59,6 +59,13 @@ class Java11StringTest {
     }
 
     @Test
+    @DisplayName("lines splits on \\n, \\r and \\r\\n only")
+    void lines_mixedEndings() {
+        assertEquals(4, "one\ntwo\rthree\r\nfour".lines().count());
+        assertEquals(1, "one\u2028two".lines().count()); // LINE SEPARATOR is not a terminator here
+    }
+
+    @Test
     @DisplayName("repeat duplicates the string n times")
     void repeat_duplicatesString() {
         assertEquals("abcabcabc", "abc".repeat(3));

@@ -5,9 +5,6 @@ import java.time.temporal.*;
 
 public class LocalDateExample {
 
-
-
-    /** Application entry point. */
     public static void main(String[] args) {
 
         LocalDate localDate = LocalDate.now();
@@ -17,8 +14,6 @@ public class LocalDateExample {
         System.out.println(localDate1);
 
         System.out.println("Year Day Date " + LocalDate.ofYearDay(2018,365));
-
-        //System.out.println("Epoch Day " + LocalDate.ofEpochDay(1));
 
 
         /**
@@ -43,20 +38,21 @@ public class LocalDateExample {
         System.out.println("With Year : " + localDate.withYear(2019));
         System.out.println("With Year Chrono Field : " + localDate.with(ChronoField.YEAR , 2019));
         System.out.println("With Temporal Adjusters : " + localDate.with(TemporalAdjusters.lastDayOfMonth()));
-        System.out.println("With Temporal Adjusters : " + localDate.with(TemporalAdjusters.dayOfWeekInMonth(1, DayOfWeek.FRIDAY))); // maps to the first friday of the week
+        System.out.println("With Temporal Adjusters : " + localDate.with(TemporalAdjusters.dayOfWeekInMonth(1, DayOfWeek.FRIDAY))); // the first Friday of the month
 
         /**
          * Unsupported Scenarios
          */
-        //  System.out.println("Chrono Unit : " + localDate.minus(2, ChronoUnit.SECONDS));
-        System.out.println("is Supported : " + localDate.isSupported(ChronoUnit.DAYS));
+        // localDate.minus(2, ChronoUnit.SECONDS) throws UnsupportedTemporalTypeException: a date has no seconds
+        System.out.println("is DAYS supported : " + localDate.isSupported(ChronoUnit.DAYS));
+        System.out.println("is SECONDS supported : " + localDate.isSupported(ChronoUnit.SECONDS));
 
         /**
          * Additional Support Methods
          */
-        System.out.println("Not a Leap Year : " + localDate.isLeapYear());
+        System.out.println("2018 is a leap year : " + localDate1.isLeapYear());
         LocalDate  localDate2 = LocalDate.of(2020,01,31);
-        System.out.println("Leap Year : " +  localDate2.isLeapYear());
+        System.out.println("2020 is a leap year : " +  localDate2.isLeapYear());
 
         System.out.println("isBefore : " + localDate1.isBefore(localDate));
         System.out.println("isAfter : " + localDate1.isAfter(localDate));

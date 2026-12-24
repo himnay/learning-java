@@ -52,10 +52,9 @@ class ExecutorsTest {
         List<Callable<String>> tasks = Arrays.asList(
                 () -> "task1", () -> "task2", () -> "task3");
         List<Future<String>> futures = executor.invokeAll(tasks);
-        assertEquals(3, futures.size());
-        for (Future<String> f : futures) {
-            assertTrue(f.isDone());
-        }
+        // invokeAll returns when every task is done, in the order of the input list
+        assertTrue(futures.stream().allMatch(Future::isDone));
+        assertEquals(List.of("task1", "task2", "task3"), futures.stream().map(Future::resultNow).toList());
         executor.shutdown();
     }
 

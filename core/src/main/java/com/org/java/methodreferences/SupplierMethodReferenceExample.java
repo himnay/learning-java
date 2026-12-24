@@ -4,14 +4,13 @@ import com.org.java.data.Student;
 
 import java.util.function.Supplier;
 
+/** Class::new is a constructor reference. The Supplier takes no argument, so it picks the no-argument constructor. */
 public class SupplierMethodReferenceExample {
 
-    Supplier<Student> studentSupplier = Student::new;
+    static Supplier<Student> studentSupplier = Student::new;
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
-        System.out.println();
-
+        System.out.println(studentSupplier.get());
     }
 }

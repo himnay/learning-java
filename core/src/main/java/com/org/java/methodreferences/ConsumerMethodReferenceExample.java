@@ -8,18 +8,17 @@ import java.util.function.Consumer;
 public class ConsumerMethodReferenceExample {
 
     /**
-     * Class::instancemethod
+     * instance::instancemethod - the instance is System.out, the student is the argument
      */
     static Consumer<Student>  c1= System.out::println;
 
 
     /**
-     * instance::instancemethod
+     * Class::instancemethod - the student itself is the instance. c2 and c3 do the same.
      */
     static Consumer<Student> c2 = (student -> student.printListOfActivities());
     static Consumer<Student> c3 = (Student::printListOfActivities);
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         StudentDataBase.getAllStudents().forEach(c1);

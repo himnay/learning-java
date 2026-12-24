@@ -2,9 +2,6 @@ package com.org.java.defaults;
 
 import java.util.List;
 
-/**
- * Created by z001qgd on 7/31/18.
- */
 public interface Multiplier {
 
     int multiply(List<Integer> integerList);
@@ -18,4 +15,4 @@ public interface Multiplier {
 
         return integerList!=null && integerList.size()==0;
     }
-};
+}

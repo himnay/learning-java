@@ -4,7 +4,6 @@ import java.time.*;
 
 public class ZonedDateTimeExample {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
         ZonedDateTime zonedDateTime = ZonedDateTime.now(); //gets you this machines TimeZone
@@ -16,31 +15,18 @@ public class ZonedDateTimeExample {
         ZoneId zoneId = zonedDateTime.getZone();
         System.out.println("zoneId : " + zoneId.getId());
 
-        // System.out.println("getAvailableZoneIds : " + ZoneId.getAvailableZoneIds());
-
-        /*ZoneId.getAvailableZoneIds()
-                .forEach(zone -> {
-                    System.out.println("zone : " + zone);
-                });*/
         System.out.println("no Of Zones : " + ZoneId.getAvailableZoneIds().size());
 
-
-        //America/Chicago
-        //America/Detroit
-        //America/Los_Angeles
-        //America/Phoenix
-
         /**
-         * Times in each zone
+         * The same moment in each zone. Use region names, not CST or EST: a region knows when it switches
+         * to daylight saving time.
          */
-        System.out.println("Chicago CST     : " + ZonedDateTime.now(ZoneId.of("America/Chicago")));
-        System.out.println("Detroit EST     : " + ZonedDateTime.now(ZoneId.of("America/Detroit")));
-        System.out.println("LA PST : "  + ZonedDateTime.now(ZoneId.of("America/Los_Angeles")));
-        System.out.println("Denver MST     : "  + ZonedDateTime.now(ZoneId.of("America/Denver")));
+        System.out.println("Chicago : " + ZonedDateTime.now(ZoneId.of("America/Chicago")));
+        System.out.println("Detroit : " + ZonedDateTime.now(ZoneId.of("America/Detroit")));
+        System.out.println("Los Angeles : "  + ZonedDateTime.now(ZoneId.of("America/Los_Angeles")));
+        System.out.println("Denver : "  + ZonedDateTime.now(ZoneId.of("America/Denver")));
 
-        /**
-         *
-         */
+        // A Clock can be replaced by a fixed one in tests
         System.out.println("ZonedDate Time using Clock : "
                 + ZonedDateTime.now(Clock.system(ZoneId.of("America/Denver"))));
 
@@ -48,7 +34,7 @@ public class ZonedDateTimeExample {
         /**
          * Local Date time using Zone Id.
          */
-        System.out.println("Current Time of the Machine CST: " + LocalDateTime.now());
+        System.out.println("Current Time of the Machine : " + LocalDateTime.now());
 
         LocalDateTime localDateTime = LocalDateTime.now(ZoneId.of("America/Detroit"));
         System.out.println("Detroit : " + localDateTime);
@@ -64,18 +50,19 @@ public class ZonedDateTimeExample {
 
 
         /**
-         * Convert LocalDateTime to ZonedDateTime
+         * Convert LocalDateTime to ZonedDateTime. atZone only attaches the zone, it does not shift the clock time,
+         * so use the zone the local time was taken in.
          */
-        ZonedDateTime  zonedDateTime1 = localDateTime.atZone(ZoneId.of("America/Chicago"));
+        ZonedDateTime  zonedDateTime1 = localDateTime.atZone(ZoneId.of("America/Detroit"));
         System.out.println("LocalDateTime to Zoned : " + zonedDateTime1);
 
         ZonedDateTime zonedDateTime2 = Instant.now().atZone(ZoneId.of("America/Chicago"));
         System.out.println("Instant to Zoned : " + zonedDateTime2);
 
         /**
-         * Convert LocalDateTime to OffsetDateTime
+         * Convert LocalDateTime to OffsetDateTime. A fixed offset does not follow daylight saving time.
          */
-        OffsetDateTime offsetDateTime = localDateTime.atOffset(ZoneOffset.ofHours(-6));
+        OffsetDateTime offsetDateTime = localDateTime.atOffset(ZoneOffset.ofHours(-5));
         System.out.println("offsetDateTime : " + offsetDateTime);
 
 

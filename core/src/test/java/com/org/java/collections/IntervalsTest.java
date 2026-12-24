@@ -84,7 +84,7 @@ class IntervalsTest {
 
     // ─────────────────────────────────────────────────────────────
     @Nested
-    @DisplayName("O(n) — Sweep line / event-based")
+    @DisplayName("O(n log n) — Sweep line: sort the events, then one pass")
     class SweepLine {
 
         @Test

@@ -14,10 +14,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class MethodReferenceTest {
 
-    public static void write(String s) {
-        // used via static method reference
-    }
-
     public static boolean isSeniorCitizen(int age) {
         return age >= 60;
     }

@@ -5,6 +5,7 @@ import com.org.java.defaultInterface.diamond.Interface1;
 import com.org.java.defaultInterface.diamond.Interface2;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -25,22 +26,21 @@ class DefaultInterfaceTest {
 
     @Test
     void sortStudentsByName_withNullsLast() {
-        List<Student> students = getAllStudents();
-        Comparator<Student> byName = Comparator.nullsLast(comparing(Student::getName));
-        students.sort(byName);
-        // First student alphabetically: Adam
-        assertEquals("Adam", students.get(0).getName());
+        List<Student> students = new ArrayList<>(getAllStudents());
+        students.addFirst(null);
+        students.sort(Comparator.nullsLast(comparing(Student::getName)));
+        assertEquals("Adam", students.getFirst().getName()); // first alphabetically
+        assertNull(students.getLast()); // without nullsLast the sort throws NullPointerException
     }
 
     @Test
-    void chainedComparators_byNameThenGender() {
+    void chainedComparators_byGenderThenName() {
         List<Student> students = getAllStudents();
-        Comparator<Student> byName   = Comparator.nullsLast(comparing(Student::getName));
         Comparator<Student> byGender = comparing(Student::getGender);
-        students.sort(byName.thenComparing(byGender));
-        // Adam appears twice; both have same name → gender tiebreak (male == male)
-        assertEquals("Adam", students.get(0).getName());
-        assertEquals("Adam", students.get(1).getName());
+        students.sort(byGender.thenComparing(Student::getName));
+        // females first, and inside each gender by name
+        assertEquals(List.of("Emily", "Jenny", "Sophia", "Adam", "Adam", "Dave", "James"),
+                students.stream().map(Student::getName).toList());
     }
 
     @Test
@@ -49,17 +49,16 @@ class DefaultInterfaceTest {
         // it MUST override to resolve ambiguity.
         class Client implements Interface1, Interface2 {
             @Override
-            public void methodA() {
-                Interface1.super.methodA(); // explicitly delegate to Interface1
+            public String methodA() {
+                return Interface1.super.methodA() + " chosen by Client"; // picks one side explicitly
             }
         }
-        Client c = new Client();
-        assertDoesNotThrow(c::methodA);
+        assertEquals("Interface1 chosen by Client", new Client().methodA());
     }
 
     @Test
     void defaultMethod_canBeCalledViaInterface() {
         Interface1 impl = new Interface1() {}; // anonymous impl using default
-        assertDoesNotThrow(impl::methodA);
+        assertEquals("Interface1", impl.methodA());
     }
 }

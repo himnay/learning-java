@@ -1,4 +1,3 @@
-// FILE 7: src/test/java/com/org/java17/SealedClassesTest.java
 package com.org.java17;
 
 import org.junit.jupiter.api.DisplayName;
@@ -165,6 +164,23 @@ class SealedClassesTest {
             case Cat c -> c.speak();
         };
         assertEquals("Meow", catResult);
+    }
+
+    // ---------------------------------------------------------------------------
+    // Every permitted class must say how the hierarchy goes on: final, sealed or non-sealed
+    // ---------------------------------------------------------------------------
+
+    sealed interface Payment permits Card, Custom {}
+    record Card(String number) implements Payment {}      // records are final
+    non-sealed static class Custom implements Payment {}  // open again: anyone may extend it
+    static class Voucher extends Custom {}                // not in the permits list, and allowed
+
+    @Test
+    @DisplayName("non-sealed reopens one branch of a sealed hierarchy")
+    void nonSealedReopensABranch() {
+        assertTrue(Payment.class.isSealed());
+        assertFalse(Custom.class.isSealed());
+        assertInstanceOf(Payment.class, new Voucher());
     }
 
     // ---------------------------------------------------------------------------

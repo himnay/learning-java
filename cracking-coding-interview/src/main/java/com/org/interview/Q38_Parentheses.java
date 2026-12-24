@@ -4,29 +4,27 @@ package com.org.interview;
 // Example: input 3 -> ((())), (()()), (())(), ()(()), ()()()
 public class Q38_Parentheses {
 
-    private static char[] buffer;
+    public static void printParentheses(int n) {
+        printParentheses(n, n, new char[n * 2], 0);
+    }
 
-    /** Prints parentheses. */
-    public static void printParentheses(int left, int right, int cnt) {
-        if (left < 0 || right < left) return;
+    // left and right are the brackets still to place. A ')' fits only while more ')' than '(' are left.
+    private static void printParentheses(int left, int right, char[] buffer, int cnt) {
         if (left == 0 && right == 0) {
             System.out.println(new String(buffer, 0, cnt));
         } else {
             if (left > 0) {
                 buffer[cnt] = '(';
-                printParentheses(left - 1, right, cnt + 1);
+                printParentheses(left - 1, right, buffer, cnt + 1);
             }
             if (right > left) {
                 buffer[cnt] = ')';
-                printParentheses(left, right - 1, cnt + 1);
+                printParentheses(left, right - 1, buffer, cnt + 1);
             }
         }
     }
 
-    /** Application entry point. */
     public static void main(String[] args) {
-        int n = 3;
-        buffer = new char[n * 2];
-        printParentheses(n, n, 0);
+        printParentheses(3);
     }
 }

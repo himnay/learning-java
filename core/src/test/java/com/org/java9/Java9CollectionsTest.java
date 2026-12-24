@@ -68,14 +68,4 @@ class Java9CollectionsTest {
         assertEquals(42, entry.getValue());
         assertThrows(UnsupportedOperationException.class, () -> entry.setValue(0));
     }
-
-    @Test
-    @DisplayName("List.copyOf produces an unmodifiable copy")
-    void listCopyOf_isUnmodifiable() {
-        List<String> original = new ArrayList<>(List.of("a", "b", "c"));
-        List<String> copy = List.copyOf(original);
-        original.add("d");
-        assertEquals(3, copy.size()); // copy is independent
-        assertThrows(UnsupportedOperationException.class, () -> copy.add("e"));
-    }
 }

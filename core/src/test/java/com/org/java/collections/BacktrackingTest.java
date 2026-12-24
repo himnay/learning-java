@@ -15,7 +15,7 @@ class BacktrackingTest {
 
     // ─────────────────────────────────────────────────────────────
     @Nested
-    @DisplayName("O(n!) — Permutations")
+    @DisplayName("Permutations O(n!) and letter combinations O(4^n)")
     class Permutations {
 
         @Test
@@ -49,8 +49,8 @@ class BacktrackingTest {
         void letterCombinations() {
             String[] phone = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
             List<String> result = new ArrayList<>();
-            if (!("23").isEmpty()) letterCombine("23", 0, "", phone, result);
-            assertEquals(9, result.size()); // 3*3 = 9
+            letterCombine("23", 0, "", phone, result);
+            assertEquals(List.of("ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"), result);
         }
 
         private void letterCombine(String digits, int idx, String cur,
@@ -67,7 +67,7 @@ class BacktrackingTest {
     class SubsetsCombinations {
 
         @Test
-        @DisplayName("All subsets  →  O(2^n) time and space")
+        @DisplayName("All subsets  →  2^n subsets, O(n * 2^n) time and space to copy them")
         void allSubsets() {
             List<List<Integer>> result = new ArrayList<>();
             subsets(new int[]{1, 2, 3}, 0, new ArrayList<>(), result);

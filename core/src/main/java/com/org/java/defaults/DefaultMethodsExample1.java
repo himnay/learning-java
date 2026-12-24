@@ -6,17 +6,12 @@ import java.util.List;
 
 public class DefaultMethodsExample1 {
 
-    /** Application entry point. */
     public static void main(String[] args) {
 
 
         List<String> stringList  = Arrays.asList("Adam", "Jenny", "Alex","Eric","Mike");
 
-       /* Collections.sort(stringList);
-
-        System.out.println("Sorted list : " +  stringList);
-       */
-
+        // List.sort is itself a default method, added to the List interface in Java 8
         stringList.sort(Comparator.naturalOrder());
 
         System.out.println("Sorted list : " +  stringList);
