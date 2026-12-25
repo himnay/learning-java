@@ -1,0 +1,4 @@
+flowchart LR
+    app["com.org.jpms.app<br/>uses Greeter"] -->|requires| api["com.org.jpms.api<br/>exports com.org.jpms.api"]
+    service["com.org.jpms.service<br/>provides Greeter"] -->|requires| api
+    app -.->|"ServiceLoader binds it at run time"| service

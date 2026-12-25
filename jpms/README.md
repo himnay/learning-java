@@ -14,12 +14,7 @@ implementations through [`ServiceLoader.load(Greeter.class)`][ServiceLoader], an
 module resolver pulls `jpms-service` into the module graph at run time
 because it provides a service the app `uses`.
 
-```mermaid
-flowchart LR
-    app["com.org.jpms.app<br/>uses Greeter"] -->|requires| api["com.org.jpms.api<br/>exports com.org.jpms.api"]
-    service["com.org.jpms.service<br/>provides Greeter"] -->|requires| api
-    app -.->|"ServiceLoader binds it at run time"| service
-```
+<img src="images/diagrams/readme-01-jpms-example-java-platform-module-system.jpg" width="1000" alt="JPMS example (Java Platform Module System)">
 
 `com.org.jpms.service.internal` holds a public class (`GreetingFormatter`) that
 is never `exports`ed. Code inside the module can use it. Any other module, `jpms-app` included, can neither
