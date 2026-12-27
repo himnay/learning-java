@@ -7,6 +7,11 @@ This repository explains Java by running it. Each class shows one idea, and it c
 - An **example** has a `main` method. Run it and read what it prints.
 - A **test** states a rule in its name and proves it with an assertion. If the rule were wrong, the build would fail.
 
+<img src="images/tables/README/learning-java-java-8-to-java-26.webp" width="700" alt="Table: Learning Java — Java 8 to Java 26 (learn lambdas, streams, Optional, dates from the start, understand threads, locks and virtual threads, see what a newer release added, look up the cost of a data structure or …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Learning Java — Java 8 to Java 26 -->
 | You want to…                                              | Go to                                                              |
 |-----------------------------------------------------------|--------------------------------------------------------------------|
 | learn lambdas, streams, `Optional`, dates from the start  | [3. Java 8 topics](#java-8-topics)                                 |
@@ -15,6 +20,8 @@ This repository explains Java by running it. Each class shows one idea, and it c
 | look up the cost of a data structure or algorithm         | [6. Algorithms and complexity](#algorithms-and-complexity)         |
 | practise interview questions                              | [7. Interview questions](#interview-questions)                     |
 | see a modular application                                 | [the JPMS example](jpms/README.md)                                 |
+
+</details>
 
 <a id="table-of-contents"></a>
 ## <span style="color:hsl(2,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
@@ -71,6 +78,11 @@ A **preview feature** is finished enough to try but can still change or disappea
 
 Java 8 made it possible to pass behaviour around as a value. The topics below build on each other, so read them in this order.
 
+<img src="images/tables/README/java-8-topics.webp" width="671" alt="Table: Java 8 topics (From loops to streams, Lambda, Lambda scope, Exceptions in lambdas, Predicate, Consumer, Function, Operator, Supplier, Method reference, Constructor reference, Streams: first look, Streams: …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 8 topics -->
 | Topic | The idea | Run | Test |
 |-------|----------|-----|------|
 | **From loops to streams** | Say what you want instead of how to loop | [ImperativeVsDeclarativeExample1](core/src/main/java/com/org/java/imperativevsdeclarative/ImperativeVsDeclarativeExample1.java), [ImperativeVsDeclarativeExample2](core/src/main/java/com/org/java/imperativevsdeclarative/ImperativeVsDeclarativeExample2.java) | |
@@ -101,11 +113,18 @@ Java 8 made it possible to pass behaviour around as a value. The topics below bu
 | **Formatting and the old `Date`** | Patterns, and converting to and from `java.util.Date` | [FormattingLocalDateExample](core/src/main/java/com/org/java/dates/FormattingLocalDateExample.java), [FormattingLocalTimeExample](core/src/main/java/com/org/java/dates/FormattingLocalTimeExample.java), [FormattingLocalDateTimeExample](core/src/main/java/com/org/java/dates/FormattingLocalDateTimeExample.java), [DatetoLocalDateExample](core/src/main/java/com/org/java/dates/DatetoLocalDateExample.java) | [DateConversionTest](core/src/test/java/com/org/java/dateTime/DateConversionTest.java) |
 | **Smaller additions** | New methods on `List`, `Map`, `String`, `Math` and `Files`; repeatable annotations | [ArrayListEnhancements](core/src/main/java/com/org/java/collections/ArrayListEnhancements.java) | [MapsTest](core/src/test/java/com/org/java/misc/MapsTest.java), [StringTest](core/src/test/java/com/org/java/misc/StringTest.java), [MathTest](core/src/test/java/com/org/java/misc/MathTest.java), [FilesTest](core/src/test/java/com/org/java/misc/FilesTest.java), [AnnotationsTest](core/src/test/java/com/org/java/misc/AnnotationsTest.java) |
 
+</details>
+
 <a id="concurrency"></a>
 ## <span style="color:hsl(192,80%,58%)">4. 🧵 <a name="h-04-concurrency"><img src="images/icons/heading/README/04-concurrency.svg" height="36" align="middle" alt="Concurrency"></a></span>
 
 The question behind all of these is the same: what happens when two threads touch the same data? Read them from top to bottom, from plain threads to structured concurrency.
 
+<img src="images/tables/README/concurrency.webp" width="860" alt="Table: Concurrency (Threads, synchronized, Atomics, Locks, Semaphore, Concurrent map, Executors and futures, CompletableFuture, Virtual threads (Java 21), Virtual threads and synchronized (Java 24), Scoped values …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Concurrency -->
 | Topic | The idea | Test |
 |-------|----------|------|
 | **Threads** | Start a thread and wait for it | [ThreadsTest](core/src/test/java/com/org/java/concurrent/ThreadsTest.java) |
@@ -121,6 +140,8 @@ The question behind all of these is the same: what happens when two threads touc
 | **Scoped values** (Java 25) | Share a value with everything called inside a block. It is gone when the block ends | [ScopedValuesTest](core/src/test/java/com/org/java23/ScopedValuesTest.java) |
 | **Structured concurrency** (preview) | Subtasks belong to a block: it ends only when all of them have finished or been cancelled | [StructuredConcurrencyTest](core/src/test/java/com/org/java23/StructuredConcurrencyTest.java) |
 
+</details>
+
 [SumClient](core/src/main/java/com/org/java/parallelstreams/SumClient.java) shows the opposite: a deliberate lost update, next to the correct version.
 
 <a id="feature-coverage"></a>
@@ -130,6 +151,11 @@ One package per release. A feature usually sits in the package of the release th
 
 ### <span style="color:hsl(80,80%,50%)">Java 9 (September 2017)</span>
 
+<img src="images/tables/README/java-9-september-2017.webp" width="700" alt="Table: Java 9 (September 2017) (Java9CollectionsTest, Java9StreamTest, Java9OptionalAndInterfaceTest, JPMS example)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 9 (September 2017) -->
 | Test | Shows |
 |------|-------|
 | [Java9CollectionsTest](core/src/test/java/com/org/java9/Java9CollectionsTest.java) | [`List.of`][List], [`Set.of`][Set], [`Map.of`][Map], `Map.ofEntries`, `Map.entry` |
@@ -137,72 +163,128 @@ One package per release. A feature usually sits in the package of the release th
 | [Java9OptionalAndInterfaceTest](core/src/test/java/com/org/java9/Java9OptionalAndInterfaceTest.java) | [`Optional.ifPresentOrElse`][Optional], `or`, `stream`; private methods in interfaces |
 | [JPMS example](jpms/README.md) | Modules: `requires`, `exports`, and services with `uses` and `provides` |
 
+</details>
+
 The factory methods return unmodifiable collections and reject `null`; `Set.of` and `Map.of` also reject duplicates. `takeWhile` stops at the first element that doesn't match, while `dropWhile` skips up to that element and then passes everything on.
 
 ### <span style="color:hsl(300,70%,60%)">Java 10 (March 2018)</span>
 
+<img src="images/tables/README/java-10-march-2018.webp" width="700" alt="Table: Java 10 (March 2018) (Java10VarTest, Java10CollectionsTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 10 (March 2018) -->
 | Test | Shows |
 |------|-------|
 | [Java10VarTest](core/src/test/java/com/org/java10/Java10VarTest.java) | `var` for local variables, in loops and with anonymous classes |
 | [Java10CollectionsTest](core/src/test/java/com/org/java10/Java10CollectionsTest.java) | `List.copyOf`, `Set.copyOf`, `Map.copyOf`, [`Collectors.toUnmodifiableList`][Collectors], [`Optional.orElseThrow()`][Optional] |
 
+</details>
+
 `var` is not dynamic typing: the compiler works out the type and checks it as before. It works for local variables only, not for fields, method parameters or return types. `copyOf` takes a snapshot, so later changes to the original don't show up in the copy.
 
 ### <span style="color:hsl(165,80%,45%)">Java 11 (September 2018, LTS)</span>
 
+<img src="images/tables/README/java-11-september-2018-lts.webp" width="700" alt="Table: Java 11 (September 2018, LTS) (Java11StringTest, Java11ApiTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 11 (September 2018, LTS) -->
 | Test | Shows |
 |------|-------|
 | [Java11StringTest](core/src/test/java/com/org/java11/Java11StringTest.java) | [`isBlank`][String], `strip`, `lines`, `repeat` |
 | [Java11ApiTest](core/src/test/java/com/org/java11/Java11ApiTest.java) | [`Files.readString`][Files], `writeString`, [`Path.of`][Path], [`Predicate.not`][Predicate], [`Optional.isEmpty`][Optional], [`Collection.toArray`][Collection] with a generator |
 
+</details>
+
 `strip` removes whitespace as [`Character.isWhitespace`][Character] defines it, for example the em space `\u2003`. The older `trim` only removes characters up to U+0020. Neither removes the no-break space `\u00A0`, because Java doesn't count it as whitespace.
 
 ### <span style="color:hsl(45,80%,50%)">Java 12 (March 2019)</span>
 
+<img src="images/tables/README/java-12-march-2019.webp" width="700" alt="Table: Java 12 (March 2019) (Java12FeaturesTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 12 (March 2019) -->
 | Test | Shows |
 |------|-------|
 | [Java12FeaturesTest](core/src/test/java/com/org/java12/Java12FeaturesTest.java) | [`String.indent`][String], `transform`, [`Collectors.teeing`][Collectors], [`Files.mismatch`][Files] |
+
+</details>
 
 `teeing` feeds one stream into two collectors and merges their results, so you get two answers, such as minimum and maximum, from one pass. `indent` always ends a non-empty text with a newline.
 
 ### <span style="color:hsl(260,60%,65%)">Java 14 (March 2020)</span>
 
+<img src="images/tables/README/java-14-march-2020.webp" width="700" alt="Table: Java 14 (March 2020) (SwitchExpressionsTest, PatternMatchingInstanceofTest, StringFormattedTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 14 (March 2020) -->
 | Test | Shows |
 |------|-------|
 | [SwitchExpressionsTest](core/src/test/java/com/org/java14/SwitchExpressionsTest.java) | `switch` that returns a value, `->`, `yield`, several labels per case |
 | [PatternMatchingInstanceofTest](core/src/test/java/com/org/java14/PatternMatchingInstanceofTest.java) | `obj instanceof String s`: test and cast in one step (preview in 14, final in 16) |
 | [StringFormattedTest](core/src/test/java/com/org/java14/StringFormattedTest.java) | Helpful `NullPointerException` messages; also [`String.formatted`][String], which became final in Java 15 |
 
+</details>
+
 An arrow case never falls through to the next one. A `switch` used as an expression must cover every possible value. The variable in `instanceof String s` is in scope wherever the match is certain, which can be after the `if`.
 
 ### <span style="color:hsl(120,60%,45%)">Java 15 (September 2020)</span>
 
+<img src="images/tables/README/java-15-september-2020.webp" width="700" alt="Table: Java 15 (September 2020) (TextBlocksTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 15 (September 2020) -->
 | Test | Shows |
 |------|-------|
 | [TextBlocksTest](core/src/test/java/com/org/java15/TextBlocksTest.java) | Text blocks `"""…"""`, `\` and `\s`, `stripIndent`, `translateEscapes` |
+
+</details>
 
 The compiler removes the indentation that all lines share. The position of the closing `"""` counts too, so you can use it to keep some indentation. `\` at the end of a line joins it with the next one, and `\s` keeps a trailing space.
 
 ### <span style="color:hsl(30,80%,55%)">Java 16 (March 2021)</span>
 
+<img src="images/tables/README/java-16-march-2021.webp" width="700" alt="Table: Java 16 (March 2021) (RecordsTest, StreamEnhancementsTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 16 (March 2021) -->
 | Test | Shows |
 |------|-------|
 | [RecordsTest](core/src/test/java/com/org/java16/RecordsTest.java) | Records: generated accessors, `equals`, `hashCode` and `toString`; checks in the compact constructor |
 | [StreamEnhancementsTest](core/src/test/java/com/org/java16/StreamEnhancementsTest.java) | [`Stream.toList`][Stream], `mapMulti` |
 
+</details>
+
 A record is a class that only carries data. Its fields are final and it can't extend another class, but it can implement interfaces. `Stream.toList()` always returns an unmodifiable list, while `Collectors.toList()` promises nothing about that.
 
 ### <span style="color:hsl(340,70%,60%)">Java 17 (September 2021, LTS)</span>
 
+<img src="images/tables/README/java-17-september-2021-lts.webp" width="700" alt="Table: Java 17 (September 2021, LTS) (SealedClassesTest, RandomGeneratorTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 17 (September 2021, LTS) -->
 | Test | Shows |
 |------|-------|
 | [SealedClassesTest](core/src/test/java/com/org/java17/SealedClassesTest.java) | `sealed` and `permits`, `final` and `non-sealed` subtypes, a `switch` that needs no `default` |
 | [RandomGeneratorTest](core/src/test/java/com/org/java17/RandomGeneratorTest.java) | [`RandomGenerator`][RandomGenerator], choosing an algorithm with [`RandomGeneratorFactory`][RandomGeneratorFactory], seeds, jumping ahead |
 
+</details>
+
 A sealed type lists the classes that may extend it. Because the compiler knows them all, it can check that a `switch` handles each one. The `switch` over types itself only became final in Java 21.
 
 ### <span style="color:hsl(0,70%,60%)">Java 21 (September 2023, LTS)</span>
 
+<img src="images/tables/README/java-21-september-2023-lts.webp" width="700" alt="Table: Java 21 (September 2023, LTS) (VirtualThreadsTest, PatternMatchingSwitchTest, RecordPatternsTest, SequencedCollectionsTest, MathClampTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 21 (September 2023, LTS) -->
 | Test | Shows |
 |------|-------|
 | [VirtualThreadsTest](core/src/test/java/com/org/java21/VirtualThreadsTest.java) | [`Thread.ofVirtual`][Thread], [`Executors.newVirtualThreadPerTaskExecutor`][Executors], many blocked threads on few platform threads |
@@ -211,44 +293,81 @@ A sealed type lists the classes that may extend it. Because the compiler knows t
 | [SequencedCollectionsTest](core/src/test/java/com/org/java21/SequencedCollectionsTest.java) | [`getFirst`][SequencedCollection], `getLast`, `reversed` on lists, deques and [linked maps][SequencedMap] |
 | [MathClampTest](core/src/test/java/com/org/java21/MathClampTest.java) | [`Math.clamp`][Math] keeps a value inside a range |
 
+</details>
+
 ### <span style="color:hsl(20,80%,58%)">Java 22 (March 2024)</span>
 
+<img src="images/tables/README/java-22-march-2024.webp" width="700" alt="Table: Java 22 (March 2024) (UnnamedVariablesTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 22 (March 2024) -->
 | Test | Shows |
 |------|-------|
 | [UnnamedVariablesTest](core/src/test/java/com/org/java22/UnnamedVariablesTest.java) | `_` for a variable you must declare but don't need, in `catch`, loops, lambdas and patterns |
 
+</details>
+
 ### <span style="color:hsl(80,80%,50%)">Java 23 (September 2024)</span>
 
+<img src="images/tables/README/java-23-september-2024.webp" width="700" alt="Table: Java 23 (September 2024) (PrimitivePatternsTest, StructuredConcurrencyTest, ScopedValuesTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 23 (September 2024) -->
 | Test | Shows |
 |------|-------|
 | [PrimitivePatternsTest](core/src/test/java/com/org/java23/PrimitivePatternsTest.java) | **Preview.** Primitive types in patterns: `case int i`, and `x instanceof byte b` as a check that nothing is lost |
 | [StructuredConcurrencyTest](core/src/test/java/com/org/java23/StructuredConcurrencyTest.java) | **Preview**, first in Java 21. [`StructuredTaskScope.open`][StructuredTaskScope] with its joiners, in the JDK 27 form |
 | [ScopedValuesTest](core/src/test/java/com/org/java23/ScopedValuesTest.java) | First a preview in Java 21, final since Java 25. [`ScopedValue.where(…).run(…)`][ScopedValue], nesting, inheritance by subtasks |
 
+</details>
+
 A scoped value replaces many uses of [`ThreadLocal`][ThreadLocal]. It can't be changed and it can't be forgotten, because the binding ends with the block. Subtasks forked in a `StructuredTaskScope` inherit it. Threads you start yourself don't.
 
 ### <span style="color:hsl(300,70%,60%)">Java 24 (March 2025)</span>
 
+<img src="images/tables/README/java-24-march-2025.webp" width="700" alt="Table: Java 24 (March 2025) (StreamGatherersTest, SynchronizedVirtualThreadsTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 24 (March 2025) -->
 | Test | Shows |
 |------|-------|
 | [StreamGatherersTest](core/src/test/java/com/org/java24/StreamGatherersTest.java) | [`Stream.gather`][Stream] with the built-in [`Gatherers`][Gatherers] `windowFixed`, `windowSliding`, `scan`, `fold`, `mapConcurrent`, and a [`Gatherer`][Gatherer] of your own |
 | [SynchronizedVirtualThreadsTest](core/src/test/java/com/org/java24/SynchronizedVirtualThreadsTest.java) | Virtual threads that block inside `synchronized` no longer hold on to their platform thread |
 
+</details>
+
 A gatherer is to the middle of a stream what a collector is to its end: you can add your own step. It has up to four parts: create the state, handle one element, combine states when running in parallel, and finish.
 
 ### <span style="color:hsl(165,80%,45%)">Java 25 (September 2025, LTS)</span>
 
+<img src="images/tables/README/java-25-september-2025-lts.webp" width="700" alt="Table: Java 25 (September 2025, LTS) (Java25FeaturesTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 25 (September 2025, LTS) -->
 | Test | Shows |
 |------|-------|
 | [Java25FeaturesTest](core/src/test/java/com/org/java25/Java25FeaturesTest.java) | Statements before `super(…)`, and `import module java.base` |
+
+</details>
 
 Code before `super(…)` can check arguments or set fields, but it can't use the object yet. One module import replaces the imports of every package that the module exports.
 
 ### <span style="color:hsl(45,80%,50%)">Java 26 (March 2026)</span>
 
+<img src="images/tables/README/java-26-march-2026.webp" width="700" alt="Table: Java 26 (March 2026) (Java26FeaturesTest)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java 26 (March 2026) -->
 | Test | Shows |
 |------|-------|
 | [Java26FeaturesTest](core/src/test/java/com/org/java26/Java26FeaturesTest.java) | **Preview:** `LazyConstant` and `List.ofLazy`. Final: `UUID.ofEpochMillis`, `Comparator.max` and `min`, HTTP/3 in `HttpClient` |
+
+</details>
 
 A lazy constant is computed on first use, at most once, even when several threads ask at the same time. HTTP/3 is used only if you ask for it; the default stays HTTP/2.
 
@@ -259,6 +378,11 @@ Java 27 has no test package yet. The build runs on it, and [section 8](#java-ver
 
 Each test names its cost in big-O notation, and most classes group their tests by that cost. Read a class from top to bottom and you have a cheat sheet.
 
+<img src="images/tables/README/algorithms-and-complexity.webp" width="700" alt="Table: Algorithms and complexity (Data structures, Scanning a sequence, Trying possibilities, Bits)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Algorithms and complexity -->
 | Kind | Tests |
 |------|-------|
 | **Data structures** | [ArrayComplexityTest](core/src/test/java/com/org/java/collections/ArrayComplexityTest.java), [StringComplexityTest](core/src/test/java/com/org/java/collections/StringComplexityTest.java), [LinkedListComplexityTest](core/src/test/java/com/org/java/collections/LinkedListComplexityTest.java), [StackComplexityTest](core/src/test/java/com/org/java/collections/StackComplexityTest.java), [QueueComplexityTest](core/src/test/java/com/org/java/collections/QueueComplexityTest.java), [HashingComplexityTest](core/src/test/java/com/org/java/collections/HashingComplexityTest.java), [HeapPriorityQueueTest](core/src/test/java/com/org/java/collections/HeapPriorityQueueTest.java), [TreeComplexityTest](core/src/test/java/com/org/java/collections/TreeComplexityTest.java), [TrieTest](core/src/test/java/com/org/java/collections/TrieTest.java), [GraphTest](core/src/test/java/com/org/java/collections/GraphTest.java) |
@@ -266,11 +390,18 @@ Each test names its cost in big-O notation, and most classes group their tests b
 | **Trying possibilities** | [RecursionTest](core/src/test/java/com/org/java/collections/RecursionTest.java), [BacktrackingTest](core/src/test/java/com/org/java/collections/BacktrackingTest.java), [GreedyTest](core/src/test/java/com/org/java/collections/GreedyTest.java), [DynamicProgramming1DTest](core/src/test/java/com/org/java/collections/DynamicProgramming1DTest.java), [DynamicProgramming2DTest](core/src/test/java/com/org/java/collections/DynamicProgramming2DTest.java) |
 | **Bits** | [BitManipulationTest](core/src/test/java/com/org/java/collections/BitManipulationTest.java) |
 
+</details>
+
 <a id="interview-questions"></a>
 ## <span style="color:hsl(165,80%,58%)">7. 💼 <a name="h-07-interview-questions"><img src="images/icons/heading/README/07-interview-questions.svg" height="36" align="middle" alt="Interview questions"></a></span>
 
 47 solutions to questions from *Cracking the Coding Interview*, written mostly without library classes so that the algorithm stays visible. The question is the comment at the top of each class. ✅ means that [InterviewSolutionsTest](cracking-coding-interview/src/test/java/com/org/interview/InterviewSolutionsTest.java) checks the result; the others only have a `main` method.
 
+<img src="images/tables/README/interview-questions.webp" width="700" alt="Table: Interview questions (Strings and arrays, Linked lists, Stacks and queues, Trees and graphs, Bits, Recursion and dynamic programming, Sorting and searching)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Interview questions -->
 | Topic | Solutions |
 |-------|-----------|
 | **Strings and arrays** | [Q1 Unique characters](cracking-coding-interview/src/main/java/com/org/interview/Q1_UniqueCharacters.java) ✅, [Q2 Reverse string](cracking-coding-interview/src/main/java/com/org/interview/Q2_ReverseString.java), [Q3 Remove duplicates](cracking-coding-interview/src/main/java/com/org/interview/Q3_RemoveDuplicates.java), [Q4 Anagram](cracking-coding-interview/src/main/java/com/org/interview/Q4_Anagram.java) ✅, [Q5 Replace spaces](cracking-coding-interview/src/main/java/com/org/interview/Q5_ReplaceSpaces.java), [Q6 Rotate matrix](cracking-coding-interview/src/main/java/com/org/interview/Q6_RotateMatrix.java) ✅, [Q7 Zero matrix](cracking-coding-interview/src/main/java/com/org/interview/Q7_ZeroMatrix.java), [Q8 String rotation](cracking-coding-interview/src/main/java/com/org/interview/Q8_StringRotation.java) ✅ |
@@ -281,11 +412,18 @@ Each test names its cost in big-O notation, and most classes group their tests b
 | **Recursion and dynamic programming** | [Q34 Fibonacci](cracking-coding-interview/src/main/java/com/org/interview/Q34_Fibonacci.java) ✅, [Q35 Robot paths](cracking-coding-interview/src/main/java/com/org/interview/Q35_RobotPaths.java) ✅, [Q36 Subsets](cracking-coding-interview/src/main/java/com/org/interview/Q36_Subsets.java), [Q37 Permutations](cracking-coding-interview/src/main/java/com/org/interview/Q37_Permutations.java), [Q38 Parentheses](cracking-coding-interview/src/main/java/com/org/interview/Q38_Parentheses.java), [Q39 Paint fill](cracking-coding-interview/src/main/java/com/org/interview/Q39_PaintFill.java), [Q40 Coin change](cracking-coding-interview/src/main/java/com/org/interview/Q40_CoinChange.java) ✅, [Q41 Eight queens](cracking-coding-interview/src/main/java/com/org/interview/Q41_EightQueens.java) |
 | **Sorting and searching** | [Q42 Merge sorted](cracking-coding-interview/src/main/java/com/org/interview/Q42_MergeSorted.java), [Q43 Anagram sort](cracking-coding-interview/src/main/java/com/org/interview/Q43_AnagramSort.java), [Q44 Rotated array search](cracking-coding-interview/src/main/java/com/org/interview/Q44_RotatedArraySearch.java), [Q45 Sparse search](cracking-coding-interview/src/main/java/com/org/interview/Q45_SparseSearch.java), [Q46 Sorted matrix search](cracking-coding-interview/src/main/java/com/org/interview/Q46_SortedMatrixSearch.java), [Q47 Circus tower](cracking-coding-interview/src/main/java/com/org/interview/Q47_CircusTower.java) |
 
+</details>
+
 <a id="java-version-quick-reference"></a>
 ## <span style="color:hsl(192,80%,58%)">8. 📚 <a name="h-08-java-version-quick-reference"><img src="images/icons/heading/README/08-java-version-quick-reference.svg" height="36" align="middle" alt="Java Version Quick Reference"></a></span>
 
 As of 2026. *Incubator* and *preview* features need a flag to use; everything else is final.
 
+<img src="images/tables/README/java-version-quick-reference.webp" width="671" alt="Table: Java Version Quick Reference (Java 8 (LTS), Java 9, Java 10, Java 11 (LTS), Java 12, Java 13, Java 14, Java 15, Java 16, Java 17 (LTS), Java 18, Java 19, Java 20, Java 21 (LTS), Java 22, Java 23, Java 24, Java …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Java Version Quick Reference -->
 | Version | Release | Main features |
 |---------|---------|---------------|
 | **Java 8** (LTS) | Mar 2014 | Lambdas, streams, `Optional`, default methods, date/time API, `CompletableFuture` |
@@ -308,6 +446,8 @@ As of 2026. *Incubator* and *preview* features need a flag to use; everything el
 | **Java 25** (LTS) | Sep 2025 | Scoped values, module imports, statements before `super()`. Preview: stable values |
 | **Java 26** | Mar 2026 | HTTP/3 in the HTTP client, `UUID.ofEpochMillis`. Preview: lazy constants, the new name for stable values |
 | **Java 27** | Sep 2026 | Compact object headers on by default, `String.encodedLength`. Still in preview: structured concurrency, primitive types in patterns, lazy constants |
+
+</details>
 
 <a id="design-decisions"></a>
 ## <span style="color:hsl(329,80%,58%)">9. 🧭 <a name="h-09-design-decisions"><img src="images/icons/heading/README/09-design-decisions.svg" height="36" align="middle" alt="Design Decisions"></a></span>
