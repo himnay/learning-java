@@ -22,7 +22,7 @@ public class OptionalOrElseExample {
         return student.map(Student::getName).orElseThrow(()->new IllegalStateException("No Data available"));
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Optional<Student> noStudent = Optional.empty();
 

@@ -39,7 +39,7 @@ public class Q26_CheckSubtree {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a1 = {0, 1, 2, 3, 4, 5, 6};
         int[] a2 = {0, 1, 2};
         Node r1 = createMinimalTree(a1, 0, a1.length - 1);

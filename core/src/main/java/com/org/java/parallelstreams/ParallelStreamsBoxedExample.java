@@ -35,7 +35,7 @@ public class ParallelStreamsBoxedExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         List<Integer> integerList = IntStream.rangeClosed(1,1000)
                                     .boxed()

@@ -26,7 +26,7 @@ public class Q28_Insertion {
         return new String(bits, start, 32 - start);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int n = 1 << 10; // 10000000000
         int m = 21;      // 10101
         int ans = updateBits(n, m, 2, 6);

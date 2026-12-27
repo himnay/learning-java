@@ -22,7 +22,7 @@ public class StreamsMaxMinExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         List<Integer> integers = Arrays.asList(6,7,8,9,10);
         Optional<Integer> maxValue =maxValue(integers);
         int max = maxValue.isPresent() ? maxValue.get():0;

@@ -59,7 +59,7 @@ public class Q34_Fibonacci {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.print("Recursive: ");
         for (int i = 1; i <= 15; i++) System.out.print(fibRecursive(i) + " ");
         System.out.println();

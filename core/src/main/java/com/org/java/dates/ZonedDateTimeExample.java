@@ -4,7 +4,7 @@ import java.time.*;
 
 public class ZonedDateTimeExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         ZonedDateTime zonedDateTime = ZonedDateTime.now(); //gets you this machines TimeZone
         System.out.println("zonedDateTime : " + zonedDateTime);

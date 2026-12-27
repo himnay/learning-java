@@ -10,7 +10,7 @@ import java.util.ServiceLoader;
  */
 public final class Main {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String name = args.length > 0 ? args[0] : "World";
 
         ServiceLoader<Greeter> greeters = ServiceLoader.load(Greeter.class);

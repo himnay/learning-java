@@ -2,7 +2,7 @@ package com.org.java.lambda;
 
 public class RunnableLambdaExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         /**
          * Prior Java 8

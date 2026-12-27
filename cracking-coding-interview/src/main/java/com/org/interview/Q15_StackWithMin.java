@@ -55,7 +55,7 @@ public class Q15_StackWithMin {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         StackWithMin2 myStack = new StackWithMin2(1000);
         for (int i = 0; i < 20; i++) myStack.push(i);
         System.out.println("min=" + myStack.min() + " top=" + myStack.peek());

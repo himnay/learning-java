@@ -29,7 +29,7 @@ public class StreamsSumAvgExample {
 
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
 
         System.out.println("Total no of Notebooks : " + sum());

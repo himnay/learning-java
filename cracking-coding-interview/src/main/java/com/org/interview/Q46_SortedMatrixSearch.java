@@ -16,7 +16,7 @@ public class Q46_SortedMatrixSearch {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[][] d = {
             { 1,  5,  7, 10},
             { 2,  6, 11, 13},

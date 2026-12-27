@@ -32,7 +32,7 @@ public class Q35_RobotPaths {
         return false;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println("Count paths 3x3: " + countPaths(3, 3)); // 6
         System.out.println("Count paths 4x4: " + countPaths(4, 4)); // 20
 

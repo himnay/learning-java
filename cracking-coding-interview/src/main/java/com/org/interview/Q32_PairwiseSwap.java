@@ -21,7 +21,7 @@ public class Q32_PairwiseSwap {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int x = 0b10110010; // 178
         System.out.println("Original: " + toBinaryString32(x));
         System.out.println("Swapped:  " + toBinaryString32(swapBits(x)));

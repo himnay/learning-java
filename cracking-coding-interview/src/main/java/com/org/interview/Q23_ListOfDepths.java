@@ -74,7 +74,7 @@ public class Q23_ListOfDepths {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {0, 1, 2, 3, 4, 5, 6};
         Node root = createMinimalTree(a, 0, a.length - 1);
         ListHead[] lists = findLevelLists(root, 10);

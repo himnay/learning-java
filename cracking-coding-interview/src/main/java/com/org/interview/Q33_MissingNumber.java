@@ -36,7 +36,7 @@ public class Q33_MissingNumber {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         // Array contains 0-10, missing 7
         int[] a = {0, 1, 2, 3, 4, 5, 6, 8, 9, 10};
         System.out.println("Missing: " + findMissing(a)); // 7

@@ -33,7 +33,7 @@ public class Q21_RouteBetweenNodes {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int n = 7;
         boolean[][] g = new boolean[n][n];
         int[][] edges = {{0,1},{1,2},{2,3},{3,4},{0,5},{5,6}};

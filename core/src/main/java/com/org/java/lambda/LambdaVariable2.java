@@ -7,7 +7,7 @@ public class LambdaVariable2 {
 
     static int value =4;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         int local=10; // effectively final: assigned once
 

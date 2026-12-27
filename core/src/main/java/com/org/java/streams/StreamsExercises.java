@@ -98,7 +98,7 @@ public class StreamsExercises {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         List<Student> students = StudentDataBase.getAllStudents();
         System.out.println("Names with GPA: " + namesWithGpa(students));
         System.out.println("Unique Activities: " + uniqueActivities(students));

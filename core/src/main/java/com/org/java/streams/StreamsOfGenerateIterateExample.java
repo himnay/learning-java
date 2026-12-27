@@ -13,7 +13,7 @@ public class StreamsOfGenerateIterateExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Stream<String> stringStream = Stream.of("adam","dan","jenny","dave");
         stringStream.forEach(System.out::println);

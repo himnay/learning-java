@@ -40,7 +40,7 @@ public class Q24_InorderSuccessor {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
         Node root = createMinimalTree(a, null, 0, a.length - 1);
         System.out.println("Root: " + root.key);

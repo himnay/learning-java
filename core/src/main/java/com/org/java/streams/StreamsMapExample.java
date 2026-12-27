@@ -36,7 +36,7 @@ public class StreamsMapExample {
                 .collect(toMap(String::toString,String::length)); // returns Map
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         ArrayList<String> names = new ArrayList<>();
         names.add("adam");

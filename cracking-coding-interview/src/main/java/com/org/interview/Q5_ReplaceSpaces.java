@@ -38,7 +38,7 @@ public class Q5_ReplaceSpaces {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String s = "Mr John Smith";
         System.out.println(replace1(s));
         System.out.println(replace2(s));

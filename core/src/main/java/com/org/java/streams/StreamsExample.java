@@ -13,7 +13,7 @@ public class StreamsExample {
     private StreamsExample() {
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Predicate<Student> gpaPredicate = student -> student.getGpa()>=3.9;
 

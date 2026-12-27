@@ -29,7 +29,7 @@ public class OptionalMapFlatMapExample {
         System.out.println("gpa >= 4.3 : " + student.filter(s -> s.getGpa()>=4.3).map(Student::getName));
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         optionalMap();
         optionalFlatMap();
         optionalFilter();

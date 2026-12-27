@@ -24,7 +24,7 @@ public class StreamsFindAnyFirstExample {
                 .findFirst();
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Optional<Student> findAnyStudent = findAny();
         if(findAnyStudent.isPresent()){

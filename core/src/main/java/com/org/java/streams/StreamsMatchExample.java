@@ -26,7 +26,7 @@ public class StreamsMatchExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println("Result of allMatch : " + allMatch());
         System.out.println("Result of anyMatch : " + anyMatch());

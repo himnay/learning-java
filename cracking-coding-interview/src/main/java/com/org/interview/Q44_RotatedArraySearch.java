@@ -23,7 +23,7 @@ public class Q44_RotatedArraySearch {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {15, 16, 19, 20, 25, 1, 3, 4, 5, 7, 10, 14};
         System.out.println("Index of 5:  " + search(a, 0, a.length - 1, 5));  // 8
         System.out.println("Index of 3:  " + search(a, 0, a.length - 1, 3));  // 6

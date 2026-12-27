@@ -5,7 +5,7 @@ import java.util.function.Consumer;
 /** A lambda shares the scope of the method around it, so it cannot declare the same variable name again. */
 public class LambdaVariable1 {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         int i=0;
 

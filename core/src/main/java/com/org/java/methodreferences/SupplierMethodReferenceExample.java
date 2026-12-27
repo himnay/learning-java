@@ -9,7 +9,7 @@ public class SupplierMethodReferenceExample {
 
     static Supplier<Student> studentSupplier = Student::new;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println(studentSupplier.get());
     }

@@ -34,7 +34,7 @@ public class NumericStreamMapExample {
 
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println("mapToObj : " + mapToObj());
 

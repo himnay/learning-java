@@ -31,7 +31,7 @@ public class Q42_MergeSorted {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = new int[10];
         int[] aVals = {1, 3, 7, 8, 9};
         int[] b = {2, 4, 5, 6, 10};

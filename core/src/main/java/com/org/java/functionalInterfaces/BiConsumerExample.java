@@ -22,7 +22,7 @@ public class BiConsumerExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
 
         BiConsumer<String, String> biConsumer = (a,b) -> {

@@ -8,7 +8,7 @@ public class BinaryOperatorExample {
    static Comparator<Integer> comparator = (a,b) -> a.compareTo(b);
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         BinaryOperator<Integer> binaryOperator = (a,b) -> a*b;
 

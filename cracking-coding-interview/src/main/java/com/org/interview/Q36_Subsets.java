@@ -48,7 +48,7 @@ public class Q36_Subsets {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {1, 2, 3};
         System.out.println("=== Bit manipulation ===");
         printSubsets(getSubsets(a));

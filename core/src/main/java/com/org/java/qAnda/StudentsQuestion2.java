@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 public class StudentsQuestion2 {
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         long start = System.currentTimeMillis();
 
         List<Integer> intList =  Arrays.asList(1,2,3,4,3,2,3,5,6,6,7,3,4);

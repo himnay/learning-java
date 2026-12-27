@@ -41,7 +41,7 @@ public class Q27_PathsWithSum {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {4, 3, 8, 5, 2, 1, 6};
         Node root = createTree(a, 0, a.length - 1);
         System.out.println("Paths summing to 8:");

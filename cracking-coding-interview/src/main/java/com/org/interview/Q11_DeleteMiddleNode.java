@@ -40,7 +40,7 @@ public class Q11_DeleteMiddleNode {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Node head = buildList(9, 2, 3, 1, 5, 6, 1, 2, 3, 6);
         // get 3rd node
         Node c = head;

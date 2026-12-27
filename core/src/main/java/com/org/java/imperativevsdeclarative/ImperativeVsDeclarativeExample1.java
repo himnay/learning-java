@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 
 public class ImperativeVsDeclarativeExample1 {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         // sum of integers for the range from 0 to 100
         /**

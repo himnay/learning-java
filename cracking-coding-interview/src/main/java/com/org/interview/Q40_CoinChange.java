@@ -32,7 +32,7 @@ public class Q40_CoinChange {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int n = 10;
         System.out.println("Ways to make " + n + "c (recursive): " + makeChange(n, 0));
         System.out.println("Ways to make " + n + "c (DP):        " + makeChangeDP(n));

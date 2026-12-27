@@ -31,7 +31,7 @@ public class ParallelStreamExample {
                 .sum(); // sums each part, then adds the partial sums
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println("processors : " + Runtime.getRuntime().availableProcessors());
         System.out.println("sequential sum : " + sum_sequential_stream());

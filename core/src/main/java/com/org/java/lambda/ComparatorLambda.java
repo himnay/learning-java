@@ -10,7 +10,7 @@ public class ComparatorLambda {
         return comparator.compare(a,b);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         /**
          * Prior JAVA 8

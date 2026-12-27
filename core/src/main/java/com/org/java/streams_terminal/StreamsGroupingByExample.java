@@ -92,7 +92,7 @@ public class StreamsGroupingByExample {
         System.out.println("least gpa : " + studentMap);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         groupingByGender();
         customizedGroupingBy();

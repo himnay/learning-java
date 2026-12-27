@@ -19,7 +19,7 @@ public class Q2_ReverseString {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String s = "1234567890asdfghjkl";
         System.out.println(reverse(s));
     }

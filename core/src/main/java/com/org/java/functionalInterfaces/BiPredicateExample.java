@@ -26,7 +26,7 @@ public class BiPredicateExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         filterStudents();
     }
 

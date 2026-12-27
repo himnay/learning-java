@@ -5,7 +5,7 @@ import java.time.Period;
 
 public class ComparingDatesPeriodExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         LocalDate  localDate = LocalDate.of(2018,01,01);
         LocalDate  localDate1 = LocalDate.of(2018,12,31);

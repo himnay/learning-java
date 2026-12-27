@@ -54,7 +54,7 @@ public class Q3_RemoveDuplicates {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String[] tests = {"abcde", "aaabbb", "", "abababc", "ccccc"};
         for (String t : tests) {
             System.out.println(removeDuplicate1(t) + " " + removeDuplicate2(t) + " " + removeDuplicate3(t));

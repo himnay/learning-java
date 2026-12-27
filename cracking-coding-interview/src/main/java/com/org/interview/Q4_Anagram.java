@@ -44,7 +44,7 @@ public class Q4_Anagram {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println(isAnagram("aaabbb", "ababab"));  // true
         System.out.println(isAnagram1("aaabbb", "ababab")); // true
         System.out.println(isAnagram("hello", "world"));    // false

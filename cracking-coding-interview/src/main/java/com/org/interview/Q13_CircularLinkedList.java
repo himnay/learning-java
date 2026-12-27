@@ -42,7 +42,7 @@ public class Q13_CircularLinkedList {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {3, 2, 1, 4, 5, 6, 7, 8, 9, 1};
         Node head = buildCircularList(a, 9);
         Node loopNode = findLoopStart(head);

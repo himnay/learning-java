@@ -42,7 +42,7 @@ public class StreamFlatMapExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println("Student Activities : " + printStudentActivities());
         System.out.println("Unique Student Activities : " + printUniqueStudentActivities());
         System.out.println("Unique Student Activities Count: " + getStudentActivitiesCount());

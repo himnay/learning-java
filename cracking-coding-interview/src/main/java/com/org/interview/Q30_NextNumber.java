@@ -42,7 +42,7 @@ public class Q30_NextNumber {
         return n;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int a = 948;
         System.out.println("Original:  " + Integer.toBinaryString(a) + " (" + a + ")");
         System.out.println("Next:      " + Integer.toBinaryString(getNext(a)) + " (" + getNext(a) + ")");

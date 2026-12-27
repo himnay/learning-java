@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 
 public class SumClient {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         // Wrong way: many threads update one shared field. total += input is read, add, write,
         // so two threads can read the same total and one update is lost.

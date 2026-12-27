@@ -50,7 +50,7 @@ public class DefaultMethodExample2 {
         studentList.forEach(studentConsumer);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         List<Student> studentList = StudentDataBase.getAllStudents();
         System.out.println("Original List");
         studentList.forEach(student -> System.out.println("student : " + student));

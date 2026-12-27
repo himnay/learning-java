@@ -32,7 +32,7 @@ public class Q39_PaintFill {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int m = 5, n = 5;
         Color[][] screen = {
             {Color.RED,    Color.RED,    Color.BLUE,   Color.BLUE,   Color.GREEN},

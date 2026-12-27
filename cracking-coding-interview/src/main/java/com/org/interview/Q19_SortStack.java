@@ -30,7 +30,7 @@ public class Q19_SortStack {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         IntStack s = new IntStack(20);
         int[] vals = {5, 1, 9, 3, 7, 2, 8, 4, 6, 0};
         for (int v : vals) s.push(v);

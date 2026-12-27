@@ -23,7 +23,7 @@ public class StreamsFilterMapReduceExample {
                 .reduce(0,Integer::sum); //summing the notebooks.
     }
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println("Total No of NoteBooks are : " + noOfNoteBooks());
     }

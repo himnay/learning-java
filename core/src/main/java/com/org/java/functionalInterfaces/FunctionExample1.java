@@ -8,7 +8,7 @@ public class FunctionExample1 {
         return FunctionExample.addSomeString.apply(input);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println(appendDefault("hello "));
     }

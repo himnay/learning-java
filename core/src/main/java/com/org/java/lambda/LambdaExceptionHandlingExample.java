@@ -29,7 +29,7 @@ public class LambdaExceptionHandlingExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         List<Student> studentList= new ArrayList<>();
         studentList.add(new Student());

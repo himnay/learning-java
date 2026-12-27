@@ -39,7 +39,7 @@ public class Q43_AnagramSort {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String[] s = {"axyz", "zyxa", "evil", "live", "god", "dog"};
         sortByAnagram(s);
         for (String str : s) System.out.println(str);

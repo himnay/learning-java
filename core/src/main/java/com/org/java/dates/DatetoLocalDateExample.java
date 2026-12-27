@@ -7,7 +7,7 @@ import java.util.Date;
 
 public class DatetoLocalDateExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         /**
          *  java.util.Date to LocalDate and vice versa

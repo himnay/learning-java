@@ -25,7 +25,7 @@ public class RefactorMethodReferenceExample {
         return student.getGradeLevel() >grade;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println(predicateUsingLambda.test(StudentDataBase.studentSupplier.get()));
         System.out.println(predicateUsingMetRef.test(StudentDataBase.studentSupplier.get()));

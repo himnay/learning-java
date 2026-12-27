@@ -6,7 +6,7 @@ import java.time.temporal.UnsupportedTemporalTypeException;
 
 public class ComparingTimesDurationExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         LocalTime localTime = LocalTime.of(7,20);
 

@@ -9,7 +9,7 @@ import java.util.stream.LongStream;
 public class NumericStreamAggregateExample {
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
 
         int sum = IntStream.rangeClosed(1,50).sum();

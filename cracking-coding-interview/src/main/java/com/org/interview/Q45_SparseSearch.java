@@ -22,7 +22,7 @@ public class Q45_SparseSearch {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String[] s = {"at", "", "", "", "ball", "", "", "car", "", "", "dad", "", ""};
         System.out.println("'ball' at index: " + search(s, 0, s.length - 1, "ball")); // 4
         System.out.println("'car' at index:  " + search(s, 0, s.length - 1, "car"));  // 7

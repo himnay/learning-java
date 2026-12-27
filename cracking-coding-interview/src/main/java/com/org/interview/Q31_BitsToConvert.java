@@ -19,7 +19,7 @@ public class Q31_BitsToConvert {
         return countOnes(a ^ b);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println(bitsToConvert(31, 14)); // 2
         System.out.println(bitsToConvert(7, 14));  // 2 (0111 ^ 1110 = 1001)
     }

@@ -38,7 +38,7 @@ public class StreamsComparatorExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println("Students sorted by NAME");
         sortStudentsByName().forEach(System.out::println);
         System.out.println("Students sorted by GPA");

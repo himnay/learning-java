@@ -6,7 +6,7 @@ import java.util.List;
 public class MultiplierClient {
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Multiplier multiplier = new MultiplierImpl();
         List<Integer> inputList = Arrays.asList(1,3,5);

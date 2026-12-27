@@ -45,7 +45,7 @@ public class Q17_TowersOfHanoi {
         hanoiRecursive(n - 1, bri, src, dst);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int n = 3;
         System.out.println("=== Iterative ===");
         hanoiIterative(n, 'A', 'B', 'C');

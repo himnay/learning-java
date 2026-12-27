@@ -62,7 +62,7 @@ public class Q25_FirstCommonAncestor {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {0, 1, 2, 3, 4, 5, 6};
         Node root = createMinimalTree(a, null, 0, a.length - 1);
         Node n1 = findNode(root, 0);

@@ -33,7 +33,7 @@ public class Q7_ZeroMatrix {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[][] a = {
             {1, 2, 3, 4},
             {5, 0, 7, 8},

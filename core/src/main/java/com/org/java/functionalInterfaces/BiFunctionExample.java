@@ -25,7 +25,7 @@ public class BiFunctionExample {
 
     };
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println(biFunction.apply(StudentDataBase.getAllStudents(),PredicateStudentExample.p2));
     }

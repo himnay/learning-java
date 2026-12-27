@@ -51,7 +51,7 @@ public class FormattingLocalTimeExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         parseTime();
         formatTime();
 

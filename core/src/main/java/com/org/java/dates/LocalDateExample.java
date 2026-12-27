@@ -5,7 +5,7 @@ import java.time.temporal.*;
 
 public class LocalDateExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         LocalDate localDate = LocalDate.now();
         System.out.println("Current Date is " + localDate);

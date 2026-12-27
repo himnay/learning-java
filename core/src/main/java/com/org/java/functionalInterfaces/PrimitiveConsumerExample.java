@@ -9,7 +9,7 @@ public class PrimitiveConsumerExample {
     static DoubleConsumer doublec2 = c -> System.out.println(c*c);
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         intc1.accept(3);
         doublec2.accept(3.0);

@@ -48,7 +48,7 @@ public class Q10_NthToLast {
         return seenFromEnd[0] == n ? node : found;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Node head = buildList(9, 2, 1, 6, 5, 4, 5, 7, 2, 1);
         Node p = findNthToLast(head, 6);
         System.out.println(p != null ? p.data : "list too short");

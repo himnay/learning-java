@@ -48,7 +48,7 @@ public class Q47_CircusTower {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Person[] people = {
             new Person(65, 100), new Person(70, 150), new Person(56, 90),
             new Person(75, 190), new Person(60, 95),  new Person(68, 110)

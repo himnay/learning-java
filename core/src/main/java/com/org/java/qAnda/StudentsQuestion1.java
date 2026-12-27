@@ -11,7 +11,7 @@ import static java.util.stream.Collectors.groupingBy;
 /** Question: which word occurs most often in a list, and which least often? */
 public class StudentsQuestion1 {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         List<String> words = Arrays.asList("Zohne", "Redy", "Zohne", "Redy", "Stome","Redy");
 

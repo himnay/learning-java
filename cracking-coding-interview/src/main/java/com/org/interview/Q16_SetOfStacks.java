@@ -61,7 +61,7 @@ public class Q16_SetOfStacks {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SetOfStacks ss = new SetOfStacks(100, 10);
         for (int i = 0; i < 301; i++) ss.push(i);
         System.out.println("Top: " + ss.peek());

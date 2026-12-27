@@ -24,7 +24,7 @@ public class Q38_Parentheses {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         printParentheses(3);
     }
 }

@@ -70,7 +70,7 @@ public class Q14_ThreeStacks {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         ThreeStacksFlexible mystack = new ThreeStacksFlexible(900);
         for (int i = 0; i < 10; i++) mystack.push(0, i);
         for (int i = 0; i < 20; i++) mystack.push(1, i);

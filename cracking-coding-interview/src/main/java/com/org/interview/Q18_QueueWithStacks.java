@@ -51,7 +51,7 @@ public class Q18_QueueWithStacks {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         MyQueue q = new MyQueue(20);
         for (int i = 0; i < 10; i++) q.push(i);
         System.out.println("front=" + q.front() + " back=" + q.back() + " size=" + q.size());

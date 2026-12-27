@@ -67,7 +67,7 @@ public class Q9_RemoveDuplicates {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Node head1 = buildList(3, 2, 1, 3, 5, 6, 2, 6, 3, 1);
         print(head1);
         removeDuplicates(head1);

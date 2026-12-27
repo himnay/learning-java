@@ -43,7 +43,7 @@ public class ConsumerExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Consumer<String> c1 = (s) -> System.out.println(s.toUpperCase());
 

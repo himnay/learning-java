@@ -29,7 +29,7 @@ public class Q1_UniqueCharacters {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String s1 = "Hello World!";
         String s2 = "asdfghjkl";
         System.out.println(isUnique1(s1) + " " + isUnique1(s2));

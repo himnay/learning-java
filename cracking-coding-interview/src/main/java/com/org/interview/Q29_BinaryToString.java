@@ -46,7 +46,7 @@ public class Q29_BinaryToString {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println(printBinary("19.25")); // 10011.01
         System.out.println(printBinary("3.72"));  // ERROR
     }

@@ -19,7 +19,7 @@ public class OptionalOfEmptyNullableExample {
         return Optional.empty();
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println(ofNullable("Hello")); // Optional[Hello]
         System.out.println(ofNullable(null));    // Optional.empty

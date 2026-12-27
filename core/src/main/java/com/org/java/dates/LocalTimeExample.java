@@ -7,7 +7,7 @@ import java.time.temporal.ChronoUnit;
 public class LocalTimeExample {
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         LocalTime localTime = LocalTime.now();
         System.out.println(localTime);

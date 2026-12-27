@@ -49,7 +49,7 @@ public class Q12_AddNumbers {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Node p = buildList(1, 2, 9, 3); // 3921
         Node q = buildList(8, 8, 4);    // 488
         print(p);

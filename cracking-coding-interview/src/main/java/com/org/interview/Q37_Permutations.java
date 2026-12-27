@@ -44,7 +44,7 @@ public class Q37_Permutations {
         return f;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String s = "abc";
         System.out.println("Insert everywhere: " + String.join(" ", permute(s)));
         System.out.println("Pick a prefix:     " + String.join(" ", permute2(s)));

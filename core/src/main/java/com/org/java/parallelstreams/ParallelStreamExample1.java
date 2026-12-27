@@ -45,7 +45,7 @@ public class ParallelStreamExample1 {
 
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
 
         System.out.println("sequentialStream : " + sequentialStream());

@@ -39,7 +39,7 @@ public class Q41_EightQueens {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         search(0);
         System.out.println("Total solutions: " + count); // 92
     }

@@ -24,7 +24,7 @@ public class NumericStreamsExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         List<Integer> integerList = Arrays.asList(1,2,3,4,5,6);
 

@@ -14,7 +14,7 @@ public class Q8_StringRotation {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println(isRotation("apple", "pleap"));       // true
         System.out.println(isRotation("waterbottle", "erbottlewat")); // true
         System.out.println(isRotation("hello", "world"));       // false

@@ -51,7 +51,7 @@ public class StreamsMinByMaxByExample {
 
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println(minBy());
 

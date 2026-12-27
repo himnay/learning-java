@@ -4,7 +4,7 @@ import java.time.*;
 
 public class InstantExample {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Instant instant = Instant.now(); // a point on the UTC time line, meant for machines
         System.out.println(instant);

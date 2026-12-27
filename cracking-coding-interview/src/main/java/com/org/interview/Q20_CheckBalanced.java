@@ -54,7 +54,7 @@ public class Q20_CheckBalanced {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int[] a = {5, 3, 8, 1, 4, 7, 10, 2, 6, 9, 11, 12};
         Node root = null;
         for (int v : a) root = insert(root, v, null);

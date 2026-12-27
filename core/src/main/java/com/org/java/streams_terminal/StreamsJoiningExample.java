@@ -32,7 +32,7 @@ public class StreamsJoiningExample {
     }
 
     /** Application entry point. */
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         System.out.println("Names : "+ joining());
         System.out.println("Names With Delimiter : "+ joiningWithDelimiter());

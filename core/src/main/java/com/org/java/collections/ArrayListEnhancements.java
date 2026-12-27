@@ -36,7 +36,7 @@ public class ArrayListEnhancements {
         System.out.println("sort : " + names);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         List<String> names = new ArrayList<>(List.of("Dave", "Jessie", "Alex", "Dan"));
 
